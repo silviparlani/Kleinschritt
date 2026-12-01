@@ -27,6 +27,7 @@ class Settings:
     allowed_emails: frozenset = frozenset()
     allowed_uids: frozenset = frozenset()
     credentials_path: str = ''
+    credentials_json: str = ''
     auth_emulator: str = ''
     firestore_emulator: str = ''
 
@@ -49,6 +50,7 @@ class Settings:
             allowed_emails=frozenset(x.strip().casefold() for x in env.get('FIREBASE_ALLOWED_EMAILS', '').split(',') if x.strip()),
             allowed_uids=frozenset(x.strip() for x in env.get('FIREBASE_ALLOWED_UIDS', '').split(',') if x.strip()),
             credentials_path=env.get('GOOGLE_APPLICATION_CREDENTIALS', ''),
+            credentials_json=env.get('FIREBASE_SERVICE_ACCOUNT_JSON', ''),
             auth_emulator=env.get('FIREBASE_AUTH_EMULATOR_HOST', ''),
             firestore_emulator=env.get('FIRESTORE_EMULATOR_HOST', ''))
         settings.validate()

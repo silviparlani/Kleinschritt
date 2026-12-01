@@ -1,5 +1,6 @@
 """Firebase identity, server sessions and per-account learning services."""
 import hashlib
+import json
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
@@ -30,6 +31,13 @@ class FirebaseRuntime:
             os.environ['FIREBASE_AUTH_EMULATOR_HOST'] = settings.auth_emulator
             os.environ['FIRESTORE_EMULATOR_HOST'] = settings.firestore_emulator
             credential = EmulatorCredentials()
+        elif settings.credentials_json:
+            try:
+                credential = credentials.Certificate(json.loads(settings.credentials_json))
+            except (TypeError, ValueError) as error:
+                raise ValueError('FIREBASE_SERVICE_ACCOUNT_JSON must contain one valid service-account JSON object.') from error
+            if credential.project_id != settings.project_id:
+                raise ValueError('Service-account project must match the selected Firebase project.')
         elif settings.credentials_path:
             credential = credentials.Certificate(settings.credentials_path)
             if credential.project_id != settings.project_id:

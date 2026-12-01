@@ -1,0 +1,11 @@
+[project]
+name = "kleinschritt"
+version = "0.1.0"
+description = "A small-step German learning PWA"
+requires-python = ">=3.14"
+
+[tool.vercel]
+entrypoint = "app:app"
+
+[tool.vercel.scripts]
+build = "npm --prefix frontend ci && npm --prefix frontend run build"
