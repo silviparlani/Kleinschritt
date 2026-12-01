@@ -1,0 +1,3458 @@
+{
+  "courseVersion": "2026-11-28-draft-2",
+  "counts": {
+    "units": 40,
+    "topics": 326,
+    "sourceChecks": 3
+  },
+  "levels": {
+    "A1": {
+      "topics": 160,
+      "draftTopics": 14,
+      "reviewedTopics": 0,
+      "sourceAudit": "partial",
+      "complete": false
+    },
+    "A2": {
+      "topics": 85,
+      "draftTopics": 0,
+      "reviewedTopics": 0,
+      "sourceAudit": "partial",
+      "complete": false
+    },
+    "B1": {
+      "topics": 81,
+      "draftTopics": 0,
+      "reviewedTopics": 0,
+      "sourceAudit": "partial",
+      "complete": false
+    }
+  },
+  "topics": [
+    {
+      "id": "a1-contact-communication-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-03",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-04",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-05",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-06",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-07",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-08",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-contact-communication-09",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "present-ich",
+          "skill": "reading",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich",
+          "skill": "listening",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-03",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-04",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-05",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-vocabulary-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-communication-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-time-communication-02",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-communication-03",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-time-grammar-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "time-prepositions",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "time-prepositions",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-grammar-02",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-vocabulary-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-vocabulary-02",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-time-vocabulary-03",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-communication-01",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-communication-02",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-communication-03",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-grammar-01",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-grammar-02",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-vocabulary-01",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-vocabulary-02",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-communication-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-communication-02",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-communication-03",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-02",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-03",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-04",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-05",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-06",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-07",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-vocabulary-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-vocabulary-02",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-communication-01",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-communication-02",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-communication-03",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-grammar-01",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-grammar-02",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-grammar-03",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-vocabulary-01",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-communication-01",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-communication-02",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-communication-03",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-grammar-01",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-grammar-02",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-grammar-03",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-vocabulary-01",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-vocabulary-02",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-vocabulary-03",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-01",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-02",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-03",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-04",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-01",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-02",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-03",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-04",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-01",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-02",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-03",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-01",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-02",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-03",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-04",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-grammar-01",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-grammar-02",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-vocabulary-01",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-vocabulary-02",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-communication-01",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-communication-02",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-communication-03",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-grammar-01",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-grammar-02",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-grammar-03",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-vocabulary-01",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-vocabulary-02",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-vocabulary-03",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-communication-01",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-communication-02",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-grammar-01",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-grammar-02",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-vocabulary-01",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-communication-01",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-communication-02",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-communication-03",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-01",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-02",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-03",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-04",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-vocabulary-01",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-vocabulary-02",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-communication-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-communication-02",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-communication-03",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-grammar-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-grammar-02",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-vocabulary-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-vocabulary-02",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-communication-01",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-01",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-02",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-03",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-04",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-vocabulary-01",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-communication-01",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-communication-02",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-communication-03",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-grammar-01",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-grammar-02",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-grammar-03",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-vocabulary-01",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-vocabulary-02",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-communication-01",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-communication-02",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-communication-03",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-01",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-02",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-03",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-vocabulary-01",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-vocabulary-02",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-communication-01",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-communication-02",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-communication-03",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-grammar-01",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-grammar-02",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-grammar-03",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-vocabulary-01",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-vocabulary-02",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-communication-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-communication-02",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-communication-03",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-02",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-03",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-04",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-vocabulary-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-vocabulary-02",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-communication-01",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-communication-02",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-communication-03",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-grammar-01",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-grammar-02",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-vocabulary-01",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-communication-01",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-communication-02",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-communication-03",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-grammar-01",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-grammar-02",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-grammar-03",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-vocabulary-01",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-communication-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-communication-02",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-communication-03",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-grammar-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-grammar-02",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-vocabulary-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-communication-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-communication-02",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-communication-03",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-grammar-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-grammar-02",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-vocabulary-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-communication-01",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-communication-02",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-grammar-01",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-grammar-02",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-vocabulary-01",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-communication-01",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-communication-02",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-communication-03",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-grammar-01",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-grammar-02",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-grammar-03",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-vocabulary-01",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-communication-01",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-communication-02",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-01",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-02",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-03",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-vocabulary-01",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-communication-01",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-communication-02",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-communication-03",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-01",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-02",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-03",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-vocabulary-01",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-communication-01",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-communication-02",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-grammar-01",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-grammar-02",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-vocabulary-01",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-communication-01",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-communication-02",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-01",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-02",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-03",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-04",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-05",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-vocabulary-01",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-communication-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-02",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-03",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-vocabulary-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-communication-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-communication-02",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-grammar-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-grammar-02",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-vocabulary-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-communication-01",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-communication-02",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-01",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-02",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-03",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-vocabulary-01",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-communication-01",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-communication-02",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-grammar-01",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-grammar-02",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-grammar-03",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-vocabulary-01",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-communication-01",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-communication-02",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-communication-03",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-grammar-01",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-grammar-02",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-grammar-03",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-vocabulary-01",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-communication-01",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-communication-02",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-01",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-02",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-03",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-vocabulary-01",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-communication-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-communication-02",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-communication-03",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-grammar-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-grammar-02",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-grammar-03",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-vocabulary-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-communication-01",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-communication-02",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-01",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-02",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-03",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-04",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-vocabulary-01",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-communication-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-communication-02",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-communication-03",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-02",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-03",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-vocabulary-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-communication-01",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-communication-02",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-01",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-02",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-03",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-vocabulary-01",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-communication-01",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-communication-02",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-grammar-01",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-grammar-02",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-vocabulary-01",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-communication-01",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-communication-02",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-01",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-02",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-03",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-04",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-vocabulary-01",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-communication-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-communication-02",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-communication-03",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-grammar-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-vocabulary-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-pronunciation-extra-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-pronunciation-extra-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-strategy-extra-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "spell-name",
+          "skill": "reading",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "spell-name",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "spell-name",
+          "skill": "writing",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "spell-name",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-vocabulary-extra-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "name-noun",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "reading",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "reading",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "listening",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "listening",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-pronunciation-extra-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-extra-08",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-pronunciation-extra-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-strategy-extra-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-strategy-extra-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-pronunciation-extra-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-grammar-extra-03",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-strategy-extra-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-strategy-extra-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-pronunciation-extra-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-strategy-extra-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-pronunciation-extra-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-strategy-extra-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-pronunciation-extra-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-strategy-extra-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-supplement-09",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-grammar-supplement-03",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-supplement-04",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-supplement-04",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-vocabulary-supplement-03",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-supplement-04",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-supplement-04",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-supplement-04",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-supplement-05",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-supplement-05",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-supplement-04",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-grammar-supplement-03",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-supplement-05",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-supplement-05",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-supplement-04",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-supplement-04",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-supplement-04",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-vocabulary-supplement-02",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-vocabulary-supplement-02",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    }
+  ],
+  "note": "Authoring coverage only. Linked target coverage may cover only part of a broad topic. No learner progress or CEFR certification is implied."
+}

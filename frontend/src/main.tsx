@@ -1,0 +1,451 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BookOpen, Headphones, Mic, PenLine, Sprout, Layers3, Check, BookMarked, Pause, Play, Lightbulb, ListChecks, ChevronDown, LogOut, Square, Rabbit, Turtle } from 'lucide-react'
+import { api, ApiError } from './api'
+import type { Block, Concepts, Home, Unit, Topic, Introduction, TutorMessage } from './types'
+import { AuthGate } from './auth'
+import './styles.css'
+
+type Pending = { path: string; body: object; destination: 'lesson' | 'home' }
+const practiceSections = [
+  { name: 'Reading', icon: BookOpen },
+  { name: 'Listening', icon: Headphones },
+  { name: 'Writing', icon: PenLine },
+  { name: 'Speaking', icon: Mic },
+]
+
+function routePath(path: string) {
+  if (path === '/settings') return '/'
+  if (path === '/course' || path === '/progress') return '/lessons'
+  return path
+}
+
+function topicProgress(topic: Topic) {
+  if (topic.checked) return { state: 'mastered', label: 'Mastered' }
+  if (topic.state === 'introduced' || topic.state === 'practising') return { state: 'practising', label: 'In progress' }
+  return { state: 'not-started', label: 'Not started' }
+}
+
+function App({ signOut }: { signOut?: () => Promise<void> }) {
+  const [path, setPath] = useState(routePath(window.location.pathname))
+  const [home, setHome] = useState<Home | null>(null)
+  const [block, setBlock] = useState<Block | null>(null)
+  const [course, setCourse] = useState<Unit[]>([])
+  const [concepts, setConcepts] = useState<Concepts | null>(null)
+  const [introduction, setIntroduction] = useState<Introduction | null>(null)
+  const [tutorOpen, setTutorOpen] = useState(false)
+  const [tutorQuestion, setTutorQuestion] = useState('')
+  const [tutorError, setTutorError] = useState('')
+  const tutorPending = useRef<{ requestId: string; lessonId: string; question: string } | null>(null)
+  const tutorInput = useRef<HTMLTextAreaElement>(null)
+  const [answer, setAnswer] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [refresh, setRefresh] = useState(0)
+  const [level, setLevel] = useState('A1')
+  const [recording, setRecording] = useState(false)
+  const [speechError, setSpeechError] = useState('')
+  const pending = useRef<Pending | null>(null)
+  const busyRef = useRef(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const answerInput = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null)
+  const mediaRecorder = useRef<MediaRecorder | null>(null)
+  const mediaStream = useRef<MediaStream | null>(null)
+  const audioChunks = useRef<Blob[]>([])
+  const recordingTimer = useRef<number | null>(null)
+  const audioUrlRef = useRef('')
+  const discardRecording = useRef(false)
+  const [recordedAudio, setRecordedAudio] = useState<Blob | null>(null)
+  const [recordedAudioUrl, setRecordedAudioUrl] = useState('')
+  const isLesson = path.startsWith('/lesson/')
+  const isIntroduction = path.startsWith('/topics/')
+
+  function go(next: string) {
+    if (next !== path) window.history.pushState({}, '', next)
+    setPath(next)
+    setError('')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  useEffect(() => {
+    const back = () => {
+      const next = routePath(window.location.pathname)
+      if (next !== window.location.pathname) window.history.replaceState({}, '', next)
+      setPath(next); setError('')
+    }
+    const initial = routePath(window.location.pathname)
+    if (initial !== window.location.pathname) window.history.replaceState({}, '', initial)
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
+  }, [])
+  useEffect(() => {
+    let active = true
+    setLoading(true); setError('')
+    async function load() {
+      try {
+        const h = await api<Home>('/home')
+        if (!active) return
+        setHome(h)
+        if (path.startsWith('/lesson/')) {
+          const b = await api<Block>(`/blocks/${path.split('/')[2]}`)
+          if (active) { setBlock(b); setAnswer(b.draft) }
+        } else if (path.startsWith('/topics/')) {
+          const topicId = path.split('/')[2]
+          let data = await api<Introduction>(`/topics/${topicId}/introduction`)
+          if (!active) return
+          if (!data.lesson) data = await api<Introduction>(`/topics/${topicId}/introduction/prepare`, { requestId: crypto.randomUUID() })
+          if (active) { setIntroduction(data); setLevel(data.level) }
+        } else if (path === '/lessons') {
+          const data = await api<{ units: Unit[] }>('/course')
+          if (active) setCourse(data.units)
+        } else if (['/grammar', '/vocabulary'].includes(path)) {
+          const data = await api<Concepts>('/concepts')
+          if (active) setConcepts(data)
+        }
+      } catch (e) { if (active) setError((e as Error).message) }
+      finally { if (active) setLoading(false) }
+    }
+    void load()
+    return () => { active = false }
+  }, [path, refresh])
+  useEffect(() => {
+    if (!loading) heading.current?.focus({ preventScroll: true })
+  }, [path, loading, block?.phase, block?.cursor])
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (isLesson && block?.phase === 'answering' && answer !== block.draft) { e.preventDefault() }
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [isLesson, block, answer])
+  useEffect(() => {
+    setIntroduction(null); setTutorOpen(false); setTutorQuestion(''); setTutorError(''); tutorPending.current = null
+  }, [path])
+  useEffect(() => {
+    setSpeechError(''); setRecording(false)
+    if (recordingTimer.current !== null) window.clearTimeout(recordingTimer.current)
+    discardRecording.current = true
+    if (mediaRecorder.current?.state === 'recording') mediaRecorder.current.stop()
+    mediaRecorder.current = null
+    mediaStream.current?.getTracks().forEach(track => track.stop()); mediaStream.current = null
+    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current)
+    audioUrlRef.current = ''; setRecordedAudio(null); setRecordedAudioUrl('')
+  }, [path, block?.id, block?.cursor])
+  useEffect(() => { if (tutorOpen) tutorInput.current?.focus() }, [tutorOpen])
+
+  async function completeIntroduction() {
+    if (!introduction?.lesson || busyRef.current) return
+    busyRef.current = true; setBusy(true); setError('')
+    try {
+      const data = await api<Introduction>(`/topics/${introduction.topicId}/introduction/complete`, {
+        requestId: crypto.randomUUID(), lessonId: introduction.lesson.id,
+      })
+      setIntroduction(data)
+    } catch (e) { setError((e as Error).message) }
+    finally { busyRef.current = false; setBusy(false) }
+  }
+
+  function startTopicPractice() {
+    if (!introduction?.completed) return
+    void perform({ path: `/topics/${introduction.topicId}/practice/plan`,
+      body: { requestId: crypto.randomUUID() }, destination: 'lesson' })
+  }
+
+  async function askTutor() {
+    if (!introduction?.lesson || busyRef.current || (!tutorQuestion.trim() && !tutorPending.current)) return
+    busyRef.current = true; setBusy(true); setTutorError('')
+    const body = tutorPending.current || { requestId: crypto.randomUUID(), lessonId: introduction.lesson.id, question: tutorQuestion.trim() }
+    tutorPending.current = body
+    try {
+      const data = await api<{ answer: string; messages: TutorMessage[] }>(`/topics/${introduction.topicId}/introduction/ask`, body)
+      setIntroduction(current => current ? { ...current, messages: data.messages } : current)
+      setTutorQuestion(''); tutorPending.current = null
+    } catch (e) {
+      setTutorError((e as Error).message)
+      if (!(e instanceof ApiError) || !['CONNECTION', 'STORE_CONFLICT'].includes(e.code)) tutorPending.current = null
+    } finally { busyRef.current = false; setBusy(false) }
+  }
+
+  async function perform(request: Pending) {
+    if (busyRef.current) return
+    busyRef.current = true; setBusy(true); setError(''); pending.current = request
+    try {
+      const b = await api<Block>(request.path, request.body)
+      pending.current = null; setBlock(b); setAnswer(b.draft)
+      if (request.destination === 'home') { go('/'); setRefresh(n => n + 1) }
+      else go(`/lesson/${b.id}`)
+    } catch (e) {
+      setError((e as Error).message)
+      if (!(e instanceof ApiError) || !['CONNECTION', 'STORE_CONFLICT', 'READING_UNAVAILABLE'].includes(e.code)) pending.current = null
+    } finally { setBusy(false); busyRef.current = false }
+  }
+  function start() { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID() }, destination: 'lesson' }) }
+  function startSkill(skill: string) {
+    void perform({ path: `/practice/${skill}/plan`, body: { requestId: crypto.randomUUID() }, destination: 'lesson' })
+  }
+  function restartCurrent() {
+    if (!block || block.skill === 'reading') start()
+    else startSkill(block.skill)
+  }
+  function playGerman(text?: string, rate = 1) {
+    if (!text || !('speechSynthesis' in window)) { setSpeechError('Audio playback is not available in this browser.'); return }
+    window.speechSynthesis.cancel()
+    const spokenText = rate < 1 ? text.split(/\s+/).reduce<string[]>((groups, word, index) => {
+      const group = Math.floor(index / 3)
+      groups[group] = groups[group] ? `${groups[group]} ${word}` : word
+      return groups
+    }, []).join(', ') : text
+    const utterance = new SpeechSynthesisUtterance(spokenText)
+    utterance.lang = 'de-DE'; utterance.rate = rate
+    const voice = window.speechSynthesis.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de'))
+    if (voice) utterance.voice = voice
+    window.speechSynthesis.speak(utterance)
+  }
+  function stopRecording() {
+    if (recordingTimer.current !== null) window.clearTimeout(recordingTimer.current)
+    if (mediaRecorder.current?.state === 'recording') mediaRecorder.current.stop()
+    setRecording(false)
+  }
+  async function toggleRecording() {
+    if (recording) {
+      stopRecording()
+      return
+    }
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setSpeechError('Audio recording is not available in this browser. You can use keyboard dictation or type your answer.')
+      return
+    }
+    try {
+      setSpeechError('')
+      discardRecording.current = false
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current)
+      audioUrlRef.current = ''; setRecordedAudio(null); setRecordedAudioUrl('')
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      mediaStream.current = stream; audioChunks.current = []
+      const supported = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm']
+        .find(type => MediaRecorder.isTypeSupported(type))
+      const recorder = supported ? new MediaRecorder(stream, { mimeType: supported }) : new MediaRecorder(stream)
+      recorder.ondataavailable = event => { if (event.data.size) audioChunks.current.push(event.data) }
+      recorder.onerror = () => { setSpeechError('Recording stopped unexpectedly. Try again.'); setRecording(false) }
+      recorder.onstop = () => {
+        stream.getTracks().forEach(track => track.stop()); mediaStream.current = null
+        if (discardRecording.current) return
+        const blob = new Blob(audioChunks.current, { type: recorder.mimeType || 'audio/webm' })
+        if (blob.size < 200) { setSpeechError('The recording was empty. Try again.'); return }
+        const url = URL.createObjectURL(blob); audioUrlRef.current = url
+        setRecordedAudio(blob); setRecordedAudioUrl(url); setRecording(false)
+      }
+      mediaRecorder.current = recorder; recorder.start(250); setRecording(true)
+      recordingTimer.current = window.setTimeout(stopRecording, 30_000)
+    } catch {
+      mediaStream.current?.getTracks().forEach(track => track.stop()); mediaStream.current = null
+      setRecording(false)
+      setSpeechError('Microphone access was not available. Allow it for this site, or use keyboard dictation.')
+    }
+  }
+  function audioBase64(blob: Blob) {
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '')
+      reader.onerror = () => reject(new Error('The recording could not be prepared.'))
+      reader.readAsDataURL(blob)
+    })
+  }
+  async function submitActivity(event: React.FormEvent) {
+    event.preventDefault()
+    if (!block?.task) return
+    const extra: Record<string, unknown> = { opportunityId: block.opportunityId,
+      answers: { [block.task.responseKeys[0]]: answer } }
+    if (block.skill === 'speaking' && recordedAudio) {
+      try {
+        extra.audioBase64 = await audioBase64(recordedAudio)
+        extra.audioMimeType = recordedAudio.type.split(';')[0] || 'audio/webm'
+      } catch (reason) { setSpeechError((reason as Error).message); return }
+    }
+    act('submit', extra)
+  }
+  function insertGermanCharacter(character: string) {
+    const input = answerInput.current
+    const start = input?.selectionStart ?? answer.length
+    const end = input?.selectionEnd ?? start
+    setAnswer(answer.slice(0, start) + character + answer.slice(end))
+    window.requestAnimationFrame(() => {
+      input?.focus(); input?.setSelectionRange(start + character.length, start + character.length)
+    })
+  }
+  function act(operation: string, extra: object = {}, destination: 'lesson' | 'home' = 'lesson') {
+    if (!block) return
+    void perform({ path: `/blocks/${block.id}/${operation}`, body: { requestId: crypto.randomUUID(), expectedVersion: block.version, ...extra }, destination })
+  }
+  function resumeSaved(saved: Block) {
+    void perform({ path: `/blocks/${saved.id}/resume`,
+      body: { requestId: crypto.randomUUID(), expectedVersion: saved.version }, destination: 'lesson' })
+  }
+  async function navigate(next: string) {
+    if (busyRef.current) return
+    if (isLesson && block && !['finished', 'expired'].includes(block.status) && block.phase !== 'complete') {
+      if (busyRef.current) return
+      busyRef.current = true; setBusy(true)
+      try {
+        const b = await api<Block>(`/blocks/${block.id}/pause`, { requestId: crypto.randomUUID(), expectedVersion: block.version, draft: answer })
+        setBlock(b); go(next)
+      } catch (e) { setError((e as Error).message) }
+      finally { busyRef.current = false; setBusy(false) }
+    } else go(next)
+  }
+  async function leaveAccount() {
+    if (!signOut || busyRef.current) return
+    busyRef.current = true; setBusy(true); setError('')
+    try {
+      if (isLesson && block && !['finished', 'expired'].includes(block.status) && block.phase !== 'complete') {
+        const saved = await api<Block>(`/blocks/${block.id}/pause`, { requestId: crypto.randomUUID(), expectedVersion: block.version, draft: answer })
+        setBlock(saved)
+      }
+      await signOut()
+    } catch (e) { setError((e as Error).message) }
+    finally { busyRef.current = false; setBusy(false) }
+  }
+  function section(name: string) {
+    if (name === 'Reading') start()
+    else if (name === 'Lessons') go('/lessons')
+    else startSkill(name.toLowerCase())
+  }
+  // A failed request remains available for the Retry button, but must never
+  // lock the learner out of every other section.
+  const disabled = busy
+  const isChecklist = path === '/lessons'
+  const savedLessons = home?.saved ?? []
+  const levelTopics = course.filter(unit => unit.level === level).flatMap(unit => unit.topics)
+  const masteredTopics = levelTopics.filter(topic => topic.checked).length
+  const masteredPercent = levelTopics.length ? Math.round(masteredTopics / levelTopics.length * 100) : 0
+
+  return <>
+    <a className="skip-link" href="#content">Skip to content</a>
+    <header className="app-header">
+      <button className="brand" onClick={() => void navigate('/')} aria-label="Kleinschritt home"><Sprout size={28} /><span>Kleinschritt</span></button>
+      {signOut && <button className="icon-button" aria-label="Sign out" title="Sign out" disabled={busy} onClick={() => void leaveAccount()}><LogOut size={21}/></button>}
+    </header>
+    <main id="content" className={path === '/' ? 'home' : ''}>
+      {error && <div className="error" role="alert"><p>{error}</p><button disabled={busy} onClick={() => pending.current ? void perform(pending.current) : setRefresh(n => n + 1)}>{pending.current ? 'Retry' : 'Reload'}</button></div>}
+      {loading ? <p className="loading" role="status">{isIntroduction ? 'Preparing introduction…' : 'Loading…'}</p> : <>
+        {path === '/' && home?.resume && <button className="resume-choice" onClick={() => go(`/lesson/${home.resume!.id}`)} disabled={disabled}>
+          <span className="resume-icon"><Play size={20} fill="currentColor" /></span>
+          <span><strong>Resume saved lesson</strong><small>{home.resume.practiceTopic ? `${home.resume.practiceTopic} · Reading` : home.resume.title}</small></span>
+        </button>}
+        {path === '/' && savedLessons.length > 0 && <section className="saved-lessons" aria-labelledby="saved-heading"><h2 id="saved-heading">Saved practice</h2>{savedLessons.map(saved => <button className="resume-choice saved-choice" key={saved.id} onClick={() => resumeSaved(saved)} disabled={disabled}><span className="resume-icon"><Play size={18} fill="currentColor" /></span><span><strong>{saved.title}</strong><small>{saved.practiceTopic || 'Continue where you stopped'}</small></span></button>)}</section>}
+        {path === '/' && busy && <p className="generation-status" role="status">Preparing activity…</p>}
+        {path === '/' && <div className="home-actions">
+          <button className="wide-choice choice-lessons" onClick={() => section('Lessons')} disabled={disabled}><span className="choice-icon"><Layers3 size={27} strokeWidth={1.8} /></span><span className="choice-name">Start a new lesson</span></button>
+          <section className="practice-section" aria-labelledby="practice-heading">
+            <h2 id="practice-heading">Practice</h2>
+            <div className="practice-grid">
+              {practiceSections.map(({ name, icon: Icon }) => <button className={`choice choice-${name.toLowerCase()}`} key={name} onClick={() => section(name)} disabled={disabled} title={name === 'Reading' && home?.resume ? 'Resume reading' : undefined}><span className="choice-icon"><Icon size={29} strokeWidth={1.8} /></span><span className="choice-name">{name}</span></button>)}
+            </div>
+          </section>
+          <button className="wide-choice choice-vocabulary" onClick={() => section('Vocabulary')} disabled={disabled}><span className="choice-icon"><BookMarked size={27} strokeWidth={1.8} /></span><span className="choice-name">Vocabulary practice</span></button>
+        </div>}
+
+        {isChecklist && <section className="checklist">
+          <h1 ref={heading} tabIndex={-1}>Lessons</h1>
+          <div className="level-tabs" role="group" aria-label="CEFR level">{['A1', 'A2', 'B1'].map(l => <button key={l} aria-pressed={level === l} className={level === l ? 'selected' : ''} onClick={() => setLevel(l)}>{l}</button>)}</div>
+          <div className="level-progress">
+            <div className="progress-label"><span>{level} topics mastered</span><strong>{masteredPercent}%</strong></div>
+            <div className="progress-track" role="progressbar" aria-label={`${level} topics mastered`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={masteredPercent}><span style={{ width: `${masteredPercent}%` }} /></div>
+          </div>
+          {course.filter(u => u.level === level).map(unit => <details key={unit.id} open={unit.available || undefined} className="unit">
+            <summary><span>{unit.title}</span><ChevronDown size={17} /></summary>
+            <ul>{unit.topics.map(topic => {
+              const status = topicProgress(topic)
+              return <li key={topic.id}><div className="topic-row">
+                <span className="topic-status" data-state={status.state} role="checkbox" aria-checked={topic.checked ? true : status.state === 'practising' ? 'mixed' : false} aria-readonly="true" aria-label={`${topic.label}: ${status.label}`} tabIndex={0} title={status.label}></span>
+                <button className="topic-name topic-link" disabled={!unit.available} onClick={() => void navigate(`/topics/${topic.id}`)}>{topic.label}</button>
+                <span className="topic-status-label">{unit.available ? status.label : 'Not available'}</span>
+              </div></li>
+            })}</ul>
+          </details>)}
+        </section>}
+
+        {isIntroduction && introduction?.lesson && <section className="introduction">
+          <div className="lesson-toolbar"><button className="text-button" onClick={() => void navigate('/lessons')}>Back to lessons</button><span>{introduction.level} · Introduction</span></div>
+          <article className="lesson-panel introduction-panel">
+            <h1 ref={heading} tabIndex={-1}>{introduction.title}</h1>
+            <p>{introduction.lesson.introduction}</p>
+            <h2>How to use</h2><ul>{introduction.lesson.usage.map((text, i) => <li key={i}>{text}</li>)}</ul>
+            <h2>Examples</h2><div className="intro-examples">{introduction.lesson.examples.map((example, i) => <div className="intro-example" key={i}>
+              <p lang="de">{example.german}</p><p>{example.english}</p><p className="example-note">{example.note}</p>
+            </div>)}</div>
+            <h2>Key notes</h2><ul>{introduction.lesson.notes.map((text, i) => <li key={i}>{text}</li>)}</ul>
+            <div className="actions intro-actions">
+              {introduction.completed && introduction.practiceSkills.length
+                ? <button className="primary" disabled={busy} onClick={startTopicPractice}>{busy ? 'Preparing…' : introduction.practiceSkills.includes('reading') ? 'Start reading practice' : 'Start practicing'}</button>
+                : introduction.completed
+                ? <button className="primary" disabled>Practice not available yet</button>
+                : <button className="primary" disabled={busy} onClick={() => void completeIntroduction()}>Complete introduction</button>}
+              <button className="secondary" aria-expanded={tutorOpen} aria-controls="intro-tutor" onClick={() => setTutorOpen(open => !open)}>Any questions?</button>
+            </div>
+            {tutorOpen && <section id="intro-tutor" className="intro-tutor" aria-labelledby="tutor-heading">
+              <h2 id="tutor-heading">Ask the tutor</h2>
+              <div className="tutor-messages" role="log" aria-label="Tutor conversation" aria-live="polite">{introduction.messages.map((message, i) => <div className={`tutor-message ${message.role}`} key={i}><strong>{message.role === 'user' ? 'You' : 'Tutor'}</strong><p>{message.text}</p></div>)}</div>
+              <form onSubmit={event => { event.preventDefault(); void askTutor() }}>
+                <label className="answer-label" htmlFor="tutor-question">Your question</label>
+                <textarea ref={tutorInput} id="tutor-question" className="answer-input" rows={3} maxLength={1200} value={tutorQuestion} onChange={event => setTutorQuestion(event.target.value)} disabled={busy || Boolean(tutorPending.current)} />
+                {tutorError && <p className="tutor-error" role="alert">{tutorError}</p>}
+                <button className="primary" type="submit" disabled={busy || (!tutorQuestion.trim() && !tutorPending.current)}>{busy ? 'Thinking…' : tutorPending.current ? 'Retry' : 'Send'}</button>
+              </form>
+            </section>}
+          </article>
+        </section>}
+
+        {isLesson && block && <section className="lesson">
+          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span>{!['finished', 'expired'].includes(block.status) && <button className="text-button" disabled={disabled} onClick={() => act('pause', { draft: answer }, 'home')}><Pause size={16} />Save & pause</button>}</div>
+          {['expired', 'finished'].includes(block.status) ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>{block.status === 'expired' ? 'Lesson expired' : 'Lesson complete'}</h1><button className="primary" onClick={restartCurrent} disabled={disabled}>Start lesson</button></div>
+          : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>Lesson complete</h1><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button><button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue'}</button></div></div>
+          : block.phase === 'reading' && block.reading ? <article className="lesson-panel reading-panel">
+            <h1 ref={heading} tabIndex={-1} lang="de">{block.reading.title}</h1>
+            <div className="reading-passage" lang="de">{block.reading.passage}</div>
+            <button className="primary" disabled={disabled} onClick={() => act('advance')}>Practice</button>
+          </article>
+          : <div className="lesson-panel">
+            <div className="question-number">{block.cursor + 1} / {block.total}</div>
+            {block.phase === 'teaching' && block.teaching ? <>
+              <h1 ref={heading} tabIndex={-1}>{block.teaching.title}</h1><p>{block.teaching.explanation}</p><div className="passage" lang="de">{block.teaching.example}</div><button className="primary" disabled={disabled} onClick={() => act('advance')}>Practise</button>
+            </> : <>
+              <h1 ref={heading} tabIndex={-1}>{block.task?.prompt}</h1>
+              {block.reading ? <details className="passage-reference"><summary>Passage</summary><div className="reading-passage" lang="de">{block.reading.passage}</div></details>
+                : block.skill === 'listening' ? <div className="audio-practice"><div><strong>Play audio</strong><small>Listen as many times as you need.</small></div><div className="audio-speed-buttons"><button className="secondary" type="button" onClick={() => playGerman(block.task?.audioText, 1)}><Rabbit size={19} />Normal 1×</button><button className="secondary" type="button" onClick={() => playGerman(block.task?.audioText, .65)}><Turtle size={19} />Slow 0.65×</button></div></div>
+                : block.skill === 'speaking' ? <div className="speaking-prompt"><p lang="de">{block.task?.tutorPrompt}</p><div className="audio-player"><strong>Play audio</strong><div className="audio-speed-buttons"><button className="text-button" type="button" onClick={() => playGerman(block.task?.tutorPrompt, 1)}><Rabbit size={18} />Normal 1×</button><button className="text-button" type="button" onClick={() => playGerman(block.task?.tutorPrompt, .65)}><Turtle size={18} />Slow 0.65×</button></div></div></div>
+                : block.task?.stimulus ? <div className="passage" lang="de">{block.task.stimulus}</div> : null}
+              {block.phase === 'answering' && <form onSubmit={submitActivity}>
+                {block.assisted && block.teaching && <aside className="hint" role="status"><Lightbulb size={19} /><div><p>{block.teaching.explanation}</p>{block.reading && <p lang="de">{block.teaching.example}</p>}</div></aside>}
+                {block.skill === 'speaking' && <><div className="recording-controls"><button className={recording ? 'record-button recording' : 'record-button'} type="button" disabled={disabled} onClick={() => void toggleRecording()}>{recording ? <Square size={17} fill="currentColor" /> : <Mic size={19} />}{recording ? 'Stop recording' : recordedAudio ? 'Record again' : 'Record answer'}</button><small>{recording ? 'Listening… speak now, then press Stop.' : 'Record up to 30 seconds. Your audio is assessed, then discarded.'}</small></div>{recordedAudioUrl && <div className="recording-preview"><span>Your recording</span><audio controls src={recordedAudioUrl} /></div>}</>}
+                <label className="answer-label" htmlFor="answer">{block.skill === 'speaking' ? 'Optional transcript or notes' : 'Answer'}</label>
+                {block.skill === 'writing' || block.skill === 'speaking'
+                  ? <textarea ref={element => { answerInput.current = element }} className="answer-input" id="answer" name="answer" rows={4} autoComplete="off" maxLength={2000} value={answer} onChange={e => setAnswer(e.target.value)} disabled={disabled} />
+                  : <input ref={element => { answerInput.current = element }} className="answer-input" id="answer" name="answer" autoComplete="off" maxLength={2000} value={answer} onChange={e => setAnswer(e.target.value)} disabled={disabled} />}
+                <div className="german-keys" aria-label="German characters">{['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(character => <button type="button" key={character} disabled={disabled} onClick={() => insertGermanCharacter(character)} aria-label={`Insert ${character}`}>{character}</button>)}</div>
+                {speechError && <p className="speech-error" role="status">{speechError}</p>}
+                <div className="draft-status">{answer && answer !== block.draft ? 'Unsaved draft' : block.draft ? 'Draft saved' : '\u00a0'}</div>
+                <div className="actions"><button className="primary" disabled={disabled || recording || (!answer.trim() && !recordedAudio)} type="submit">{busy ? 'Checking…' : 'Check'}</button>{block.teaching && <button className="text-button" type="button" disabled={disabled || block.assisted} onClick={() => act('hint')}><Lightbulb size={17} />Hint</button>}</div>
+              </form>}
+              {block.phase === 'feedback' && block.feedback && <div className="feedback" role="status"><h2>{block.feedback.tone === 'success' ? <><Check size={20} />Correct</> : block.feedback.title}</h2><p>{block.feedback.message}</p>{block.feedback.example && <p className="feedback-example" lang="de">{block.feedback.example}</p>}{block.feedback.assisted && <small>Supported practice</small>}<button className="primary" disabled={disabled} onClick={() => act('advance')}>{block.hasMore ? 'Next' : 'Complete'}</button></div>}
+            </>}
+            {block.hasMore && <button className="text-button smaller" disabled={disabled} onClick={() => act('smaller')}>Make lesson shorter</button>}
+          </div>}
+        </section>}
+
+        {path === '/vocabulary' && concepts && <section className="reference"><h1 ref={heading} tabIndex={-1}>Vocabulary</h1><ul className="word-list">{concepts.vocabulary.map(w => <li key={w.id}><div><strong lang="de">{w.form}</strong><span>{w.meaning}</span></div><div className="plural"><span>Plural</span><span lang="de">{w.plural}</span></div></li>)}</ul></section>}
+        {path === '/grammar' && concepts && <section className="reference"><h1 ref={heading} tabIndex={-1}>Grammar</h1>{concepts.grammar.map(g => <article key={g.id} className="grammar-item"><h2>{g.title}</h2><p>{g.description}</p></article>)}</section>}
+
+        {!['/', '/lessons', '/grammar', '/vocabulary'].includes(path) && !isLesson && !isIntroduction && <button className="primary" onClick={() => go('/')}>Home</button>}
+      </>}
+    </main>
+    <nav className="bottom-nav" aria-label="Main navigation">
+      <div className="bottom-nav-inner">
+        <button className={!isChecklist && !isIntroduction ? 'active' : ''} onClick={() => void navigate('/')} aria-current={!isChecklist && !isIntroduction ? 'page' : undefined}><BookOpen size={23} /><span>Learn</span></button>
+        <button className={isChecklist || isIntroduction ? 'active' : ''} onClick={() => void navigate('/lessons')} aria-current={isChecklist || isIntroduction ? 'page' : undefined}><ListChecks size={23} /><span>Lessons</span></button>
+      </div>
+    </nav>
+  </>
+}
+
+createRoot(document.getElementById('root')!).render(<AuthGate>{actions => <App {...actions}/>}</AuthGate>)

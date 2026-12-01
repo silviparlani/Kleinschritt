@@ -1,0 +1,700 @@
+"""Local learning service: generated lessons, tutor, assessments and progress."""
+import hashlib
+import inspect
+import json
+from threading import Lock
+from datetime import datetime, timedelta, timezone
+from uuid import uuid4
+
+from tools.compile_unit import ROOT, compile_unit
+from tools.lesson_runtime import grade_fixed, learner_payload
+from backend.app.learning import introduced, readiness, schedule, study_day, mastered_target, topic_mastery
+from backend.app.reading import ReadingUnavailable, generate_reading
+from backend.app.introductions import IntroductionUnavailable, generate_introduction, answer_introduction_question
+from backend.app.assessment import AssessmentUnavailable, grade_audio_response, grade_open_response
+
+OWNER = 'local-preview'
+TEACHING = {
+    'greet-read': ('Hello and goodbye', 'Hallo and Guten Tag begin an exchange. Tschüs and Auf Wiedersehen are ways to say goodbye.', 'Hallo, Lea! · Tschüs, bis bald!'),
+    'residence-read': ('Where someone lives', 'Look for wohnen to find where someone lives. Ich wohne in … means “I live in …”.', 'Ich wohne in Berlin.'),
+    'language-read': ('A little German', 'Spricht means “speaks”. Ein bisschen means “a little”. Look for the language next to that phrase.', 'Ich spreche ein bisschen Deutsch.'),
+    'wellbeing-read': ('How are you?', 'Gut means “well”. Nicht so gut means “not so well”. A short answer is enough.', 'Wie geht es dir? · Gut, danke.'),
+    'register-read': ('Polite introductions', 'Use Sie for formal address. Du is informal, for someone you know or when you agree to use it.', 'Wie heißen Sie? · Wie heißt du?'),
+    'reference-read': ('Following who is speaking', 'Er means “he”; sie can mean “she”. Follow the named person and the context in the passage.', 'Das ist Lena. Sie wohnt in Hamburg.'),
+    'repair-read': ('Ask for a slower pace', 'You can ask someone to slow down with Bitte langsamer. You do not need to understand everything at once.', 'Bitte langsamer. · Können Sie das wiederholen?'),
+}
+
+LISTENING_AUDIO = {
+    'greet-listen': (
+        'Auf Wiedersehen! Bis morgen.',
+        'Der Kurs ist jetzt zu Ende. Auf Wiedersehen, und bis morgen!',
+        'Es war schön, dich kennenzulernen. Ich muss jetzt gehen. Auf Wiedersehen und einen schönen Abend!'),
+    'origin-listen': (
+        'Ich wohne in Köln. Ich komme aus Indien.',
+        'Hallo, ich heiße Nila. Ich wohne jetzt in Köln, aber ich komme aus Indien.',
+        'Ich lebe seit kurzem in Köln. Meine Familie wohnt noch in Delhi, denn ich komme ursprünglich aus Indien.'),
+    'wellbeing-listen': (
+        'Hallo! Wie geht es dir? Es geht.',
+        'Guten Morgen! Wie geht es dir heute? Es geht, aber ich bin ein bisschen müde.',
+        'Danke der Nachfrage. Heute geht es, obwohl ich schlecht geschlafen habe. Morgen ist es bestimmt besser.'),
+    'question-listen': (
+        'Hallo! Woher kommst du?',
+        'Schön, dich kennenzulernen. Woher kommst du?',
+        'Ich wohne in Hamburg und komme aus Spanien. Und du, woher kommst du?'),
+    'alphabet-listen': (
+        'Mein Name ist Mila. Ich buchstabiere: M, I, L, A.',
+        'Der Vorname ist Mila. Bitte schreiben Sie: M, I, L, A.',
+        'Ich buchstabiere meinen Vornamen langsam für das Formular: M, I, L, A.'),
+    'digits-listen': (
+        'Die ersten Ziffern sind null, zwei, eins.',
+        'Bitte notieren Sie drei Ziffern: null, zwei, eins.',
+        'Für die Telefonnummer fehlen noch die ersten drei Ziffern. Sie lauten null, zwei, eins.'),
+    'phone-listen': (
+        'Meine Nummer ist null, eins, zwei, zwei, eins, null.',
+        'Bitte notieren Sie meine Telefonnummer: null, eins, zwei, zwei, eins, null.',
+        'Ich wiederhole die Telefonnummer noch einmal langsam: null, eins, zwei, zwei, eins, null.'),
+    'email-listen': (
+        'Meine E-Mail-Adresse ist mila Punkt rao at example Punkt com.',
+        'Bitte schreiben Sie an mila Punkt rao at example Punkt com.',
+        'Für die Anmeldung brauchen Sie meine Adresse. Sie lautet mila Punkt rao at example Punkt com.'),
+    'sound-listen': (
+        'Sie.',
+        'Entschuldigung, kommen Sie bitte herein.',
+        'Guten Morgen. Kommen Sie bitte herein und nehmen Sie Platz.'),
+    'repair-listen': (
+        'Entschuldigung. Können Sie das bitte buchstabieren?',
+        'Ich habe den Namen nicht verstanden. Können Sie das bitte buchstabieren?',
+        'Der Nachname ist mir noch unklar. Könnten Sie ihn bitte noch einmal langsam buchstabieren?'),
+}
+
+
+class AppError(Exception):
+    def __init__(self, code, message, status=409):
+        self.code, self.message, self.status = code, message, status
+
+
+def identity(target, facet, skill):
+    return f'{target}|{facet}|{skill}'
+
+
+class LearningService:
+    def __init__(self, store, now=None, owner_id=OWNER):
+        self.tutor_generator = answer_introduction_question
+        self.introduction_generator = generate_introduction
+        self.reading_generator = generate_reading
+        self.assessment_generator = grade_open_response
+        self.audio_assessment_generator = grade_audio_response
+        self.generation_lock = Lock()
+        self.owner_id = owner_id
+        self.store = store
+        self.now = now or (lambda: datetime.now(timezone.utc))
+        spec, base, inventory = [json.loads((ROOT / p).read_text()) for p in (
+            'curriculum/units/a1-contact.spec.json', 'curriculum/course.v1.json', 'curriculum/inventory.v1.json')]
+        self.course, self.inventory = compile_unit(spec, base, inventory)
+        self.spec = spec
+        self.bps = {b['id']: b for b in self.course['blueprints']}
+        self.targets = {t['id']: t for t in self.course['targets']}
+        self.pool = [self.bps['a1-contact-' + key] for key in TEACHING]
+        self.skill_pools = {
+            skill: [bp for bp in self.course['blueprints']
+                    if bp['id'].startswith('a1-contact-') and bp['kind'] == 'practice' and bp['skill'] == skill]
+            for skill in ('listening', 'writing', 'speaking')
+        }
+        self.skill_pools['vocabulary'] = [self.bps[bid] for bid in (
+            'a1-contact-noun-gender', 'a1-contact-noun-plural')]
+
+    def cleanup(self, tx):
+        now = self.now()
+        for collection in ('introChats', 'introTutorRequests'):
+            for record in tx.all(collection):
+                if datetime.fromisoformat(record['expiresAt']) <= now:
+                    tx.delete(collection, record['id'])
+        for block in tx.all('blocks'):
+            obsolete_reading = block.get('reading') and block['reading'].get('schemaVersion') != 2
+            if block['status'] not in {'finished', 'expired'} and (datetime.fromisoformat(block['expiresAt']) <= now or obsolete_reading):
+                block.update(status='expired', draft='', feedback=None, version=block['version'] + 1)
+                block.pop('reading', None)
+                tx.put('blocks', block['id'], block)
+
+    def get_block(self, tx, bid):
+        block = tx.get('blocks', bid)
+        if not block or block['ownerId'] != self.owner_id:
+            raise AppError('NOT_FOUND', 'This lesson could not be found.', 404)
+        if block['curriculumVersion'] != self.course['version']:
+            raise AppError('CURRICULUM_CHANGED', 'The preview curriculum changed. Start a new lesson; your recorded practice is safe.')
+        return block
+
+    def public_block(self, block):
+        result = {k: block[k] for k in ('id', 'sessionId', 'version', 'status', 'phase', 'cursor', 'draft', 'reason', 'expiresAt')}
+        skill = block.get('skill', 'reading')
+        titles = {'reading': 'Reading practice', 'listening': 'Listening practice',
+                  'writing': 'Writing practice', 'speaking': 'Speaking practice',
+                  'vocabulary': 'Vocabulary practice'}
+        result.update(total=len(block['blueprintIds']), title=titles.get(skill, 'Practice'), skill=skill, estimatedMinutes=5,
+                      completed=block['cursor'] + (1 if block['phase'] == 'feedback' else 0), feedback=block.get('feedback'),
+                      hasMore=block['cursor'] + 1 < len(block['blueprintIds']))
+        if block.get('topicId'):
+            topic, _ = self.introduction_topic(block['topicId'])
+            result.update(practiceTopic=topic['label'], practiceLevel=topic['level'])
+        reading = block.get('reading')
+        if reading and block['status'] not in {'finished', 'expired'}:
+            result['title'] = reading['title']
+            result['reading'] = {k: reading[k] for k in ('title', 'passage', 'source', 'level')}
+        if block['status'] not in {'finished', 'expired'} and block['phase'] not in {'complete', 'reading'}:
+            bp = self.blueprint(block)
+            result['task'] = learner_payload(bp)
+            if not result['task'].get('responseKeys'):
+                result['task']['responseKeys'] = ['answer']
+            if bp['skill'] == 'listening':
+                stage = block.get('audioStage', 0)
+                variants = LISTENING_AUDIO.get(bp['content']['id'])
+                result['task']['audioText'] = variants[stage] if variants else bp['content']['stimulus']
+                result['task']['audioStage'] = stage
+            if bp['skill'] == 'speaking':
+                # The authored two-turn tutor side forms a short, natural prompt.
+                # The learner still controls when to play it and when to answer.
+                result['task']['tutorPrompt'] = ' '.join(bp['content']['tutorPrompts'])
+            result['opportunityId'] = f'{block["id"]}:{block["cursor"]}'
+            teaching = None
+            if bp['content']['id'] in TEACHING:
+                title, explanation, example = TEACHING[bp['content']['id']]
+                if reading:
+                    explanation = 'Look at this part of the passage.'
+                    example = bp['content']['serverOnly']['evidence']
+                teaching = {'title': title, 'explanation': explanation, 'example': example}
+            result['teaching'] = teaching if block['phase'] == 'teaching' or block.get('assisted') else None
+            result['assisted'] = block.get('assisted', False)
+        return result
+
+    def blueprint(self, block):
+        bid = block['blueprintIds'][block['cursor']]
+        return block['reading']['blueprints'][bid] if block.get('reading') else self.bps[bid]
+
+    def introduce_targets(self, tx, bp):
+        for rule in bp['targetRubrics']:
+            key = identity(rule['targetId'], rule['facet'], bp['skill'])
+            if not tx.get('targets', key):
+                tx.put('targets', key, {'id': key, 'ownerId': self.owner_id, 'targetId': rule['targetId'],
+                    'facet': rule['facet'], 'skill': bp['skill'], 'introducedAt': self.now().isoformat(),
+                    'review': introduced(self.now()), 'state': 'introduced', 'evidence': []})
+
+
+    def current(self, tx):
+        profile = tx.get('profiles', self.owner_id) or {}
+        bid = profile.get('currentBlockId')
+        block = tx.get('blocks', bid) if bid else None
+        if block and block['status'] in {'active', 'paused'} and block['curriculumVersion'] == self.course['version']:
+            return block
+        return None
+
+    def pick(self, tx, count=3):
+        attempts = tx.all('attempts')
+        practiced = {a['blueprintId'] for a in attempts}
+        states = {r['id']: r for r in tx.all('targets')}
+        now = self.now()
+        ordered_due = []
+        for bp in self.pool:
+            due = [states.get(identity(r['targetId'], r['facet'], bp['skill'])) for r in bp['targetRubrics']]
+            dates = [s['review']['dueAt'] for s in due if s and s.get('review') and datetime.fromisoformat(s['review']['dueAt']) <= now]
+            if dates:
+                ordered_due.append((min(dates), bp['id']))
+        due_ids = [bid for _, bid in sorted(ordered_due)]
+        new_ids = [b['id'] for b in self.pool if b['id'] not in practiced]
+        recent = {a['blueprintId']: a['createdAt'] for a in reversed(attempts)}
+        consolidation = sorted([b['id'] for b in self.pool], key=lambda bid: recent.get(bid, ''))
+        profile = tx.get('profiles', self.owner_id) or {}
+        slot = profile.get('completedTasks', 0)
+        selected = []
+        for i in range(count):
+            choices = (due_ids, new_ids) if (slot+i) % 3 != 2 else (new_ids, due_ids)
+            chosen = next((bid for pool in (*choices, consolidation) for bid in pool if bid not in selected), None)
+            if chosen:
+                selected.append(chosen)
+        reason = 'A gentle review of familiar language.' if selected and selected[0] in due_ids else 'A small next step in everyday introductions.' if new_ids else 'Revisit familiar language. Repetition is practice, not a test.'
+        return selected, reason
+
+    def pick_skill(self, tx, skill, count):
+        pool = self.skill_pools[skill]
+        attempts = tx.all('attempts')
+        practiced = {attempt['blueprintId'] for attempt in attempts}
+        states = {record['id']: record for record in tx.all('targets')}
+        now = self.now()
+        due = []
+        for bp in pool:
+            dates = []
+            for rule in bp['targetRubrics']:
+                state = states.get(identity(rule['targetId'], rule['facet'], bp['skill']))
+                if state and state.get('review') and datetime.fromisoformat(state['review']['dueAt']) <= now:
+                    dates.append(state['review']['dueAt'])
+            if dates:
+                due.append((min(dates), bp['id']))
+        due_ids = [bid for _, bid in sorted(due)]
+        new_ids = [bp['id'] for bp in pool if bp['id'] not in practiced]
+        recent = {attempt['blueprintId']: attempt['createdAt'] for attempt in reversed(attempts)}
+        consolidation = sorted((bp['id'] for bp in pool), key=lambda bid: recent.get(bid, ''))
+        selected = []
+        for candidates in (due_ids, new_ids, consolidation):
+            for candidate in candidates:
+                if candidate not in selected:
+                    selected.append(candidate)
+                if len(selected) == count:
+                    break
+            if len(selected) == count:
+                break
+        reason = ('A due review comes first.' if selected and selected[0] in due_ids else
+                  'A small next step in this skill.' if new_ids else
+                  'Revisit familiar material to strengthen recall.')
+        return selected, reason
+
+    def topic_reading_blueprints(self, topic):
+        targets = set(topic.get('targetIds', []))
+        return [blueprint for blueprint in self.pool
+                if any(rule['targetId'] in targets for rule in blueprint['targetRubrics'])][:5]
+
+    def new_block(self, tx, session_id=None, reading=None):
+        ids, reason = self.pick(tx)
+        now, bid = self.now(), str(uuid4())
+        block = {'id': bid, 'ownerId': self.owner_id, 'sessionId': session_id or str(uuid4()),
+            'curriculumVersion': self.course['version'], 'blueprintIds': ids, 'cursor': 0,
+            'version': 1, 'status': 'active', 'phase': 'teaching', 'draft': '', 'assisted': False,
+            'reason': reason, 'createdAt': now.isoformat(), 'expiresAt': (now+timedelta(hours=24)).isoformat()}
+        if reading:
+            block.update(reading=reading, kind='generated-reading', phase='reading', blueprintIds=list(reading['blueprints']))
+            if reading.get('topicId'):
+                block['topicId'] = reading['topicId']
+        tx.put('blocks', bid, block)
+        profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
+        profile['currentBlockId'] = bid
+        tx.put('profiles', self.owner_id, profile)
+        return block
+
+    def new_skill_block(self, tx, skill):
+        count = 2 if skill in {'listening', 'vocabulary'} else 1
+        ids, reason = self.pick_skill(tx, skill, count)
+        if not ids:
+            raise AppError('PRACTICE_NOT_READY', 'This practice section has no exercises yet.')
+        now, bid = self.now(), str(uuid4())
+        block = {'id': bid, 'ownerId': self.owner_id, 'sessionId': str(uuid4()),
+            'curriculumVersion': self.course['version'], 'blueprintIds': ids, 'cursor': 0,
+            'version': 1, 'status': 'active', 'phase': 'answering', 'draft': '', 'assisted': False,
+            'reason': reason, 'kind': 'skill-practice', 'skill': skill,
+            'createdAt': now.isoformat(), 'expiresAt': (now + timedelta(hours=24)).isoformat()}
+        if skill == 'listening':
+            listening_ids = {bp['id'] for bp in self.skill_pools['listening']}
+            completed = sum(attempt['blueprintId'] in listening_ids for attempt in tx.all('attempts'))
+            block['audioStage'] = 0 if completed < 4 else 1 if completed < 10 else 2
+        self.introduce_targets(tx, self.blueprint(block))
+        tx.put('blocks', bid, block)
+        profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
+        profile['currentBlockId'] = bid
+        tx.put('profiles', self.owner_id, profile)
+        return block
+
+    def plan_skill(self, skill, body):
+        if skill not in self.skill_pools:
+            raise AppError('NOT_FOUND', 'This practice section is not available.', 404)
+        payload = dict(body, skill=skill)
+        return self._mutate('plan-skill', payload)
+
+    def mutate(self, operation, body, bid=None):
+        generated = operation == 'plan-reading'
+        requested_topic_id = body.get('topicId')
+        if operation == 'continue':
+            with self.store.transaction() as tx:
+                previous_block = self.get_block(tx, bid)
+                generated = previous_block.get('kind') == 'generated-reading'
+                requested_topic_id = previous_block.get('topicId')
+        if not generated:
+            if operation == 'submit' and bid:
+                payload_hash = self.request_hash(operation, body, bid)
+                with self.store.transaction() as tx:
+                    previous = tx.get('requests', body['requestId'])
+                    if previous:
+                        if previous['payloadHash'] != payload_hash:
+                            raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
+                        return self.public_block(self.get_block(tx, previous['blockId']))
+                    candidate = self.get_block(tx, bid)
+                    bp = self.blueprint(candidate)
+                    needs_assessment = bp['assessment'] == 'model'
+                if needs_assessment:
+                    if (candidate['version'] != body.get('expectedVersion') or candidate['phase'] != 'answering'
+                            or body.get('opportunityId') != f'{candidate["id"]}:{candidate["cursor"]}'):
+                        raise AppError('VERSION_CONFLICT', 'This activity changed. Reload it before submitting.')
+                    if not self.generation_lock.acquire(blocking=False):
+                        raise AppError('ASSESSMENT_BUSY', 'Your answer is being checked. Try again shortly.')
+                    try:
+                        answer = body.get('answers', {}).get('answer', '')
+                        if bp['skill'] == 'speaking' and body.get('audioBase64'):
+                            assessment = self.audio_assessment_generator(
+                                bp, body['audioBase64'], body.get('audioMimeType', ''))
+                        else:
+                            assessment = self.assessment_generator(bp, answer)
+                        return self._mutate(operation, body, bid, model_assessment=assessment)
+                    except AssessmentUnavailable as error:
+                        raise AppError('ASSESSMENT_UNAVAILABLE', str(error), 503) from None
+                    finally:
+                        self.generation_lock.release()
+            return self._mutate(operation, body, bid)
+        # Only one generation in flight for this local learner. Network I/O is
+        # outside the database transaction so reads and saves stay responsive.
+        if not self.generation_lock.acquire(blocking=False):
+            raise AppError('READING_BUSY', 'A passage is being prepared. Try again shortly.')
+        try:
+            payload_hash = self.request_hash(operation, body, bid)
+            with self.store.transaction() as tx:
+                self.cleanup(tx)
+                previous = tx.get('requests', body['requestId'])
+                if previous:
+                    if previous['payloadHash'] != payload_hash:
+                        raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
+                    return self.public_block(self.get_block(tx, previous['blockId']))
+                current = self.current(tx)
+                if (operation == 'plan-reading' and current and current.get('kind') == 'generated-reading'
+                        and current.get('topicId') == requested_topic_id):
+                    needs_generation = False
+                else:
+                    needs_generation = True
+                if operation == 'continue':
+                    old = self.get_block(tx, bid)
+                    if old['version'] != body['expectedVersion'] or old['status'] in {'expired', 'finished'} or old['phase'] != 'complete':
+                        raise AppError('INVALID_STEP', 'Reload this lesson before continuing.')
+                if requested_topic_id:
+                    topic, _ = self.introduction_topic(requested_topic_id)
+                    topic_blueprints = self.topic_reading_blueprints(topic)
+                    if not topic_blueprints:
+                        raise AppError('PRACTICE_NOT_READY', 'Practice exercises for this topic are still being prepared.')
+                    ids = [blueprint['id'] for blueprint in topic_blueprints]
+                else:
+                    ids, _ = self.pick(tx, count=5)
+            context = {'mode': 'topic' if requested_topic_id else 'general', 'level': 'A1',
+                       'topicTitle': 'Everyday introductions'}
+            if requested_topic_id:
+                topic, _ = self.introduction_topic(requested_topic_id)
+                context.update(level=topic['level'], topicId=topic['id'], topicTitle=topic['label'])
+            reading = self.call_reading_generator([self.bps[i] for i in ids], context) if needs_generation else None
+            if reading is not None and requested_topic_id:
+                reading['topicId'] = requested_topic_id
+            return self._mutate(operation, body, bid, reading)
+        except ReadingUnavailable as error:
+            raise AppError('READING_UNAVAILABLE', str(error), 503) from None
+        finally:
+            self.generation_lock.release()
+
+    def call_reading_generator(self, blueprints, context):
+        """Keep injected/local generators compatible while the live adapter accepts context."""
+        callable_target = getattr(self.reading_generator, 'side_effect', None) or self.reading_generator
+        try:
+            parameters = inspect.signature(callable_target).parameters.values()
+            positional = [parameter for parameter in parameters
+                          if parameter.kind in {parameter.POSITIONAL_ONLY, parameter.POSITIONAL_OR_KEYWORD}]
+            variadic = any(parameter.kind == parameter.VAR_POSITIONAL for parameter in parameters)
+        except (TypeError, ValueError):
+            positional, variadic = [None, None], False
+        if not variadic and len(positional) <= 1:
+            return self.reading_generator(blueprints)
+        return self.reading_generator(blueprints, context)
+
+    @staticmethod
+    def request_hash(operation, body, bid):
+        return hashlib.sha256(json.dumps({'operation': operation, 'block': bid, 'body': body}, sort_keys=True).encode()).hexdigest()
+
+    def _mutate(self, operation, body, bid=None, reading=None, model_assessment=None):
+        request_id = body['requestId']
+        payload_hash = self.request_hash(operation, body, bid)
+        with self.store.transaction() as tx:
+            self.cleanup(tx)
+            previous = tx.get('requests', request_id)
+            if previous:
+                if previous['payloadHash'] != payload_hash:
+                    raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
+                return self.public_block(self.get_block(tx, previous['blockId']))
+            if operation in {'plan', 'plan-reading', 'plan-skill'}:
+                block = self.current(tx)
+                if operation == 'plan-skill' and block and (block.get('kind') != 'skill-practice' or block.get('skill') != body['skill']):
+                    block.update(status='paused', version=block['version'] + 1)
+                    tx.put('blocks', block['id'], block)
+                    block = None
+                if (operation == 'plan-reading' and block
+                        and (block.get('kind') != 'generated-reading' or block.get('topicId') != body.get('topicId'))):
+                    # Preserve the old practice record and any saved draft.
+                    block.update(status='paused', version=block['version']+1)
+                    tx.put('blocks', block['id'], block)
+                    block = None
+                if not block:
+                    block = self.new_skill_block(tx, body['skill']) if operation == 'plan-skill' else self.new_block(tx, reading=reading)
+                if block['status'] == 'paused':
+                    block.update(status='active', version=block['version']+1)
+            else:
+                block = self.get_block(tx, bid)
+                if block['status'] in {'expired', 'finished'}:
+                    raise AppError('LESSON_CLOSED', 'This lesson has ended. Your saved practice is safe; start another small lesson.')
+                if block['version'] != body['expectedVersion']:
+                    raise AppError('VERSION_CONFLICT', 'This lesson changed in another tab. Reload the saved lesson before continuing.')
+                if operation == 'resume':
+                    if block['status'] != 'paused':
+                        raise AppError('INVALID_STEP', 'This lesson is not waiting to be resumed.')
+                    current = self.current(tx)
+                    if current and current['id'] != block['id']:
+                        current.update(status='paused', version=current['version'] + 1)
+                        tx.put('blocks', current['id'], current)
+                    block['status'] = 'active'
+                    profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
+                    profile['currentBlockId'] = block['id']
+                    tx.put('profiles', self.owner_id, profile)
+                elif operation == 'continue':
+                    if block['phase'] != 'complete' or block.get('continuedTo'):
+                        raise AppError('NOT_COMPLETE', 'Finish this small block before continuing.')
+                    next_block = (self.new_skill_block(tx, block['skill']) if block.get('kind') == 'skill-practice'
+                                  else self.new_block(tx, block['sessionId'], reading=reading))
+                    block.update(continuedTo=next_block['id'], status='finished', draft='', version=block['version']+1)
+                    block.pop('reading', None)
+                    block['feedback'] = None
+                    tx.put('blocks', block['id'], block)
+                    block = next_block
+                elif operation == 'finish':
+                    block['status'] = 'finished' if block['phase'] == 'complete' else 'paused'
+                    block['draft'] = '' if block['phase'] == 'complete' else body.get('draft', '')
+                    if block['status'] == 'finished':
+                        block.pop('reading', None)
+                        block['feedback'] = None
+                elif operation == 'pause':
+                    block.update(status='paused', draft=body.get('draft', '') if block['phase'] == 'answering' else '')
+                elif operation == 'advance':
+                    if block['phase'] in {'teaching', 'reading'}:
+                        self.introduce_targets(tx, self.blueprint(block))
+                        block.update(phase='answering', status='active')
+                    elif block['phase'] == 'feedback':
+                        block['cursor'] += 1
+                        block.update(phase='complete' if block['cursor'] == len(block['blueprintIds']) else 'answering' if block.get('reading') or block.get('kind') == 'skill-practice' else 'teaching',
+                                     feedback=None, draft='', assisted=False)
+                        if block['phase'] == 'answering':
+                            self.introduce_targets(tx, self.blueprint(block))
+                    else:
+                        raise AppError('INVALID_STEP', 'Answer this question before moving on.')
+                elif operation == 'smaller':
+                    if block['phase'] not in {'reading', 'teaching', 'answering', 'feedback'}:
+                        raise AppError('INVALID_STEP', 'This block is already complete.')
+                    block['blueprintIds'] = block['blueprintIds'][:block['cursor']+1]
+                elif operation == 'hint':
+                    if block['phase'] != 'answering':
+                        raise AppError('INVALID_STEP', 'Hints are available while answering.')
+                    block['assisted'] = True
+                elif operation == 'submit':
+                    self.submit(tx, block, body, model_assessment)
+                else:
+                    raise AppError('UNKNOWN_ACTION', 'This action is not available.', 404)
+                block['version'] += 1
+            block['expiresAt'] = (self.now()+timedelta(hours=24)).isoformat()
+            tx.put('blocks', block['id'], block)
+            tx.put('requests', request_id, {'ownerId': self.owner_id, 'payloadHash': payload_hash, 'blockId': block['id']})
+            return self.public_block(block)
+
+    def submit(self, tx, block, body, model_assessment=None):
+        if block['phase'] != 'answering' or body.get('opportunityId') != f'{block["id"]}:{block["cursor"]}':
+            raise AppError('ALREADY_ANSWERED', 'This question is no longer waiting for an answer.')
+        bp = self.blueprint(block)
+        answers = body['answers']
+        if not any(v.strip() for v in answers.values()) and not body.get('audioBase64'):
+            raise AppError('EMPTY_ANSWER', 'Write a short answer, or pause here.', 422)
+        if bp['assessment'] == 'model':
+            if not model_assessment:
+                raise AppError('ASSESSMENT_REQUIRED', 'This answer still needs to be assessed. Try again.', 503)
+            rows = model_assessment['observations']
+        else:
+            rows = grade_fixed(bp, answers, assisted=block['assisted'])
+        now = self.now()
+        attempt_id = f'{block["id"]}:{block["cursor"]}'
+        events = []
+        for row in rows:
+            key = identity(row['targetId'], row['facet'], row['skill'])
+            state = tx.get('targets', key)
+            observation = dict(row, attemptId=attempt_id, createdAt=now.isoformat(), studyDay=study_day(now),
+                               variantFamilyId=bp['variantFamilyId'], rubricVersion='1')
+            state['review'], reason = schedule(state['review'], row['outcome'], row['assisted'], now)
+            observation['reviewApplied'] = reason == 'applied'
+            if row['outcome'] not in {'uncertain', 'notObserved'}:
+                state['evidence'] = (state['evidence'] + [observation])[-100:]
+                state['state'] = 'secure-for-now' if mastered_target(state) else 'practising'
+            events.append({'targetKey': key, 'reason': reason})
+            tx.put('targets', key, state)
+        tx.put('attempts', attempt_id, {'id': attempt_id, 'ownerId': self.owner_id, 'blueprintId': bp['id'],
+            'objectiveId': bp['objectiveId'], 'curriculumVersion': block['curriculumVersion'],
+            'createdAt': now.isoformat(), 'observations': rows, 'reviewEvents': events,
+            'assessmentKind': 'model' if bp['assessment'] == 'model' else 'deterministic'})
+        profile = tx.get('profiles', self.owner_id)
+        profile['completedTasks'] += 1
+        tx.put('profiles', self.owner_id, profile)
+        correct = all(row['outcome'] == 'correct' for row in rows)
+        answer = '' if bp['assessment'] == 'model' else bp['content']['questions'][0]['acceptedAnswers'][0]
+        feedback_message = (model_assessment['feedback'] if bp['assessment'] == 'model' else
+            'You found the right information.' if correct else
+            'I couldn’t confidently match that answer. Here is one answer this exercise accepts.')
+        block.update(phase='feedback', draft='', feedback={
+            'tone': 'success' if correct else 'support',
+            'title': 'You’ve got it.' if correct else 'Let’s look at it together.',
+            'message': feedback_message,
+            'example': answer, 'assisted': block['assisted'],
+            'reviewNote': 'Saved as practice. Your next review time stays the same.' if all(e['reason'] != 'applied' for e in events) else 'Saved. This will return in a later review.'})
+
+    def block(self, bid):
+        with self.store.transaction() as tx:
+            self.cleanup(tx)
+            return self.public_block(self.get_block(tx, bid))
+
+    def home(self):
+        with self.store.transaction() as tx:
+            self.cleanup(tx)
+            current = self.current(tx)
+            states = tx.all('targets')
+            count = (tx.get('profiles', self.owner_id) or {}).get('completedTasks', 0)
+            saved = [self.public_block(block) for block in tx.all('blocks')
+                     if block['status'] == 'paused' and (not current or block['id'] != current['id'])
+                     and block['curriculumVersion'] == self.course['version']][:4]
+            return {'mode': 'firebase' if getattr(self.store, 'is_cloud', False) else 'local-preview', 'curriculumStatus': 'draft', 'syncConnected': bool(getattr(self.store, 'is_cloud', False)),
+                'resume': self.public_block(current) if current else None, 'saved': saved,
+                'practiced': count, 'introduced': len(states),
+                'due': sum(bool(s.get('review')) and datetime.fromisoformat(s['review']['dueAt']) <= self.now() for s in states),
+                'recommendation': {'title': 'Getting to know someone', 'description': 'Read a few everyday introductions. Find a name, a place, or a little shared language.',
+                    'skill': 'Reading', 'level': 'A1 foundations', 'estimatedMinutes': 5}}
+
+    def progress(self):
+        with self.store.transaction() as tx:
+            states = tx.all('targets')
+            attempts = tx.all('attempts')
+            rows = []
+            for state in states:
+                target = self.targets[state['targetId']]
+                rows.append({'id': state['id'], 'label': target.get('label', target.get('title', state['targetId'])),
+                    'facet': state['facet'], 'skill': state['skill'], 'state': state['state'],
+                    'dueAt': state['review']['dueAt'] if state.get('review') else None})
+            return {'targets': rows, 'skills': [{'skill': skill,
+                'attempts': sum(any(o['skill'] == skill for o in a['observations']) for a in attempts),
+                'state': 'practising' if any(s['skill'] == skill and s['state'] != 'introduced' for s in states) else 'not-yet-assessed'}
+                for skill in ('reading', 'listening', 'writing', 'speaking')], 'cefrCertified': False}
+
+    def introduction_topic(self, topic_id):
+        topic = next((t for t in self.inventory['topics'] if t['id'] == topic_id), None)
+        if not topic:
+            raise AppError('NOT_FOUND', 'This topic could not be found.', 404)
+        unit = next(u for u in self.course['units'] if u['id'] == topic['unitId'])
+        return topic, unit
+
+    def introduction_view(self, tx, topic, unit):
+        lesson = tx.get('introLessons', topic['id'])
+        chat = tx.get('introChats', topic['id'])
+        return {'topicId': topic['id'], 'title': topic['label'], 'level': topic['level'], 'unitTitle': unit['title'],
+                'completed': bool(tx.get('topicIntroductions', topic['id'])),
+                'practiceSkills': ['reading'] if self.topic_reading_blueprints(topic) else [],
+                'lesson': {key: lesson[key] for key in ('id', 'introduction', 'usage', 'examples', 'notes')} if lesson else None,
+                'messages': chat['messages'] if chat and lesson and chat['lessonId'] == lesson['id'] else []}
+
+    def introduction(self, topic_id):
+        topic, unit = self.introduction_topic(topic_id)
+        with self.store.transaction() as tx:
+            self.cleanup(tx)
+            return self.introduction_view(tx, topic, unit)
+
+    def prepare_introduction(self, topic_id, body):
+        topic, unit = self.introduction_topic(topic_id)
+        request_id = body['requestId']
+        fingerprint = self.request_hash('intro-prepare', body, topic_id)
+        if not self.generation_lock.acquire(blocking=False):
+            raise AppError('GENERATION_BUSY', 'Another lesson is being prepared. Please try again shortly.')
+        try:
+            with self.store.transaction() as tx:
+                self.cleanup(tx)
+                previous = tx.get('introRequests', request_id)
+                if previous and previous['payloadHash'] != fingerprint:
+                    raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
+                if tx.get('introLessons', topic_id):
+                    tx.put('introRequests', request_id, {'payloadHash': fingerprint, 'topicId': topic_id})
+                    return self.introduction_view(tx, topic, unit)
+                if previous:
+                    raise AppError('INTRO_EXPIRED', 'This introduction is unavailable. Open the topic again.')
+            content = self.introduction_generator(topic, unit)
+            now = self.now()
+            lesson = dict(content, id=str(uuid4()), topicId=topic_id, ownerId=self.owner_id,
+                          createdAt=now.isoformat())
+            with self.store.transaction() as tx:
+                tx.put('introLessons', topic_id, lesson)
+                tx.put('introRequests', request_id, {'payloadHash': fingerprint, 'topicId': topic_id})
+                return self.introduction_view(tx, topic, unit)
+        except IntroductionUnavailable as error:
+            raise AppError('INTRO_UNAVAILABLE', str(error), 503) from None
+        finally:
+            self.generation_lock.release()
+
+    def complete_introduction(self, topic_id, body):
+        topic, unit = self.introduction_topic(topic_id)
+        fingerprint = self.request_hash('intro-complete', body, topic_id)
+        with self.store.transaction() as tx:
+            self.cleanup(tx)
+            previous = tx.get('introRequests', body['requestId'])
+            if previous:
+                if previous['payloadHash'] != fingerprint:
+                    raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
+                return self.introduction_view(tx, topic, unit)
+            lesson = tx.get('introLessons', topic_id)
+            if not lesson or lesson['id'] != body['lessonId']:
+                raise AppError('INTRO_EXPIRED', 'This introduction changed. Reload it before completing.')
+            if not tx.get('topicIntroductions', topic_id):
+                tx.put('topicIntroductions', topic_id, {'topicId': topic_id, 'ownerId': self.owner_id,
+                    'completedAt': self.now().isoformat(), 'lessonId': lesson['id'],
+                    'curriculumVersion': self.course['version']})
+            tx.put('introRequests', body['requestId'], {'payloadHash': fingerprint, 'topicId': topic_id})
+            return self.introduction_view(tx, topic, unit)
+
+    def ask_introduction(self, topic_id, body):
+        topic, unit = self.introduction_topic(topic_id)
+        question = body['question'].strip()
+        if not question:
+            raise AppError('EMPTY_QUESTION', 'Write a question first.', 422)
+        fingerprint = self.request_hash('intro-ask', body, topic_id)
+        request_id = body['requestId']
+        if not self.generation_lock.acquire(blocking=False):
+            raise AppError('GENERATION_BUSY', 'Another response is being prepared. Please try again shortly.')
+        try:
+            with self.store.transaction() as tx:
+                self.cleanup(tx)
+                previous = tx.get('introTutorRequests', request_id)
+                if previous:
+                    if previous['payloadHash'] != fingerprint:
+                        raise AppError('REQUEST_CONFLICT', 'This request was already used for another question.')
+                    return {'answer': previous['answer'], 'messages': previous['messages']}
+                lesson = tx.get('introLessons', topic_id)
+                if not lesson or lesson['id'] != body['lessonId']:
+                    raise AppError('INTRO_CHANGED', 'Reload the introduction before asking a question.')
+                chat = tx.get('introChats', topic_id)
+                history = chat['messages'] if chat and chat['lessonId'] == lesson['id'] else []
+            answer = self.tutor_generator(topic, lesson, history, question)
+            messages = (history + [{'role': 'user', 'text': question}, {'role': 'assistant', 'text': answer}])[-12:]
+            expires = (self.now() + timedelta(hours=24)).isoformat()
+            with self.store.transaction() as tx:
+                tx.put('introChats', topic_id, {'id': topic_id, 'ownerId': self.owner_id, 'lessonId': lesson['id'],
+                                              'messages': messages, 'expiresAt': expires})
+                tx.put('introTutorRequests', request_id, {'id': request_id, 'payloadHash': fingerprint,
+                    'answer': answer, 'messages': messages, 'expiresAt': expires})
+            return {'answer': answer, 'messages': messages}
+        except IntroductionUnavailable as error:
+            raise AppError('TUTOR_UNAVAILABLE', str(error), 503) from None
+        finally:
+            self.generation_lock.release()
+
+    def course_view(self):
+        with self.store.transaction() as tx:
+            states = tx.all('targets')
+            by_requirement = {(s['targetId'], s['facet'], s['skill']): s for s in states}
+            introductions = {intro['topicId'] for intro in tx.all('topicIntroductions')}
+        units = []
+        for unit in self.course['units']:
+            topics = []
+            for topic in self.inventory['topics']:
+                if topic['unitId'] != unit['id']:
+                    continue
+                matched = [s for s in states if s['targetId'] in topic['targetIds']]
+                checked = topic_mastery(topic, by_requirement)
+                topics.append({'id': topic['id'], 'label': topic['label'], 'kind': topic['kind'], 'checked': checked,
+                    'state': 'mastered' if checked else 'practising' if any(s.get('evidence') for s in matched) else 'introduced' if matched or topic['id'] in introductions else 'not-started'})
+            units.append({'id': unit['id'], 'title': unit['title'], 'goal': unit['goal'], 'level': unit['level'],
+                'available': unit['id'] == 'a1-contact', 'topics': topics})
+        return {'units': units, 'note': 'A draft learning path. Practice in this preview covers a small part of Unit 1; no CEFR level has been awarded.'}

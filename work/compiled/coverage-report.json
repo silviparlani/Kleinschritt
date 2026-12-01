@@ -1,0 +1,7026 @@
+{
+  "courseVersion": "2026-11-28-draft-2-unit1-81940b5b22944f75",
+  "counts": {
+    "units": 40,
+    "topics": 326,
+    "sourceChecks": 3
+  },
+  "levels": {
+    "A1": {
+      "topics": 160,
+      "draftTopics": 23,
+      "reviewedTopics": 0,
+      "sourceAudit": "partial",
+      "complete": false
+    },
+    "A2": {
+      "topics": 85,
+      "draftTopics": 0,
+      "reviewedTopics": 0,
+      "sourceAudit": "partial",
+      "complete": false
+    },
+    "B1": {
+      "topics": 81,
+      "draftTopics": 0,
+      "reviewedTopics": 0,
+      "sourceAudit": "partial",
+      "complete": false
+    }
+  },
+  "topics": [
+    {
+      "id": "a1-contact-communication-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "greeting",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "greeting",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "greeting",
+          "skill": "writing",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "greeting",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "a1-contact-farewell",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-farewell",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-farewell",
+          "skill": "writing",
+          "facet": "appropriateness",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-farewell",
+          "skill": "speaking",
+          "facet": "appropriateness",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-03",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "name-introduction",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-introduction",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-introduction",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-04",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "residence",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        },
+        {
+          "targetId": "residence",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": false,
+          "hasCheckpoint": true
+        },
+        {
+          "targetId": "residence",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-05",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "origin",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "origin",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        },
+        {
+          "targetId": "origin",
+          "skill": "writing",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "origin",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-06",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "languages",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        },
+        {
+          "targetId": "languages",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "languages",
+          "skill": "writing",
+          "facet": "production",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        },
+        {
+          "targetId": "languages",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-07",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "a1-contact-wellbeing",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-wellbeing",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-wellbeing",
+          "skill": "writing",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-wellbeing",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-08",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "formal-address",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "formal-address",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "formal-address",
+          "skill": "writing",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "formal-address",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-communication-09",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "a1-contact-email",
+          "skill": "reading",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-email",
+          "skill": "listening",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-email",
+          "skill": "writing",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-email",
+          "skill": "speaking",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-phone",
+          "skill": "reading",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-phone",
+          "skill": "listening",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-phone",
+          "skill": "writing",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "a1-contact-phone",
+          "skill": "speaking",
+          "facet": "exact_sequence",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "present-ich-item-686569c39f656e3a696368",
+          "skill": "reading",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-686569c39f656e3a696368",
+          "skill": "listening",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-686569c39f656e3a696368",
+          "skill": "writing",
+          "facet": "verb_form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-686569c39f656e3a696368",
+          "skill": "speaking",
+          "facet": "verb_form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-776f686e656e3a696368",
+          "skill": "reading",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-776f686e656e3a696368",
+          "skill": "listening",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-776f686e656e3a696368",
+          "skill": "writing",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-ich-item-776f686e656e3a696368",
+          "skill": "speaking",
+          "facet": "verb_form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6475",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6475",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6572",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6572",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-686569c39f656e3a7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6475",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6475",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6572",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6572",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a696368",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a696368",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a696368",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a696368",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-6b6f6d6d656e3a7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6475",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6475",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6572",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6572",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a696368",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a696368",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a696368",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a696368",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-7365696e3a7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6475",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6475",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6572",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6572",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a696368",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a696368",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a696368",
+          "skill": "writing",
+          "facet": "form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a696368",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-737072656368656e3a7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6475",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6475",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6572",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6572",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "present-other-item-776f686e656e3a7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-03",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "question-item-776f",
+          "skill": "reading",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "reading",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "listening",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "listening",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "writing",
+          "facet": "word_choice",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "writing",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "speaking",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f",
+          "skill": "speaking",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "reading",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "reading",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "listening",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "listening",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "writing",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "writing",
+          "facet": "word_order",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "speaking",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f2d766572622d7375626a656374",
+          "skill": "speaking",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "reading",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "reading",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "listening",
+          "facet": "word_choice",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "listening",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "writing",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "writing",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "speaking",
+          "facet": "word_choice",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "question-item-776f686572",
+          "skill": "speaking",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-04",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "statement-item-7375626a6563742d766572622d63697479",
+          "skill": "reading",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "statement-item-7375626a6563742d766572622d63697479",
+          "skill": "listening",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "statement-item-7375626a6563742d766572622d63697479",
+          "skill": "writing",
+          "facet": "word_order",
+          "families": 2,
+          "hasPractice": true,
+          "hasCheckpoint": true
+        },
+        {
+          "targetId": "statement-item-7375626a6563742d766572622d63697479",
+          "skill": "speaking",
+          "facet": "word_order",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-grammar-05",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-5369652d666f726d616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6475",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-6572",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-696368",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "writing",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d706c7572616c",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "writing",
+          "facet": "form",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "reference-item-7369652d73696e67756c6172",
+          "skill": "speaking",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-vocabulary-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "name-noun",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-communication-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-time-communication-02",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-communication-03",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-time-grammar-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "time-prepositions",
+          "skill": "reading",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "time-prepositions",
+          "skill": "listening",
+          "facet": "form",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-grammar-02",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-vocabulary-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-vocabulary-02",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": true
+    },
+    {
+      "id": "a1-time-vocabulary-03",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-communication-01",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-communication-02",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-communication-03",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-grammar-01",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-grammar-02",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-vocabulary-01",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-vocabulary-02",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-communication-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-communication-02",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-communication-03",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-02",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-03",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-04",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-05",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-06",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-07",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-vocabulary-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-vocabulary-02",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-communication-01",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-communication-02",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-communication-03",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-grammar-01",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-grammar-02",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-grammar-03",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-shopping-vocabulary-01",
+      "unitId": "a1-shopping",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-communication-01",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-communication-02",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-communication-03",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-grammar-01",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-grammar-02",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-grammar-03",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-vocabulary-01",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-vocabulary-02",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-quantities-vocabulary-03",
+      "unitId": "a1-quantities",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-01",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-02",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-03",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-communication-04",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-01",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-02",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-03",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-grammar-04",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-01",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-02",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-03",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-01",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-02",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-03",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-communication-04",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-grammar-01",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-grammar-02",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-vocabulary-01",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-vocabulary-02",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-communication-01",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-communication-02",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-communication-03",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-grammar-01",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-grammar-02",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-grammar-03",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-vocabulary-01",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-vocabulary-02",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-home-vocabulary-03",
+      "unitId": "a1-home",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-communication-01",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-communication-02",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-grammar-01",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-grammar-02",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-message-vocabulary-01",
+      "unitId": "a1-past-message",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-communication-01",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-communication-02",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-communication-03",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-01",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-02",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-03",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-grammar-04",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-vocabulary-01",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-transport-vocabulary-02",
+      "unitId": "a1-transport",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-communication-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-communication-02",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-communication-03",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-grammar-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-grammar-02",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-vocabulary-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-vocabulary-02",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-communication-01",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-01",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-02",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-03",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-grammar-04",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-past-events-vocabulary-01",
+      "unitId": "a1-past-events",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-communication-01",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-communication-02",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-communication-03",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-grammar-01",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-grammar-02",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-grammar-03",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-vocabulary-01",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-health-vocabulary-02",
+      "unitId": "a1-health",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-communication-01",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-communication-02",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-communication-03",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-01",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-02",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-03",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-vocabulary-01",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-vocabulary-02",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-communication-01",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-communication-02",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-communication-03",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-grammar-01",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-grammar-02",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-grammar-03",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-vocabulary-01",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-travel-weather-vocabulary-02",
+      "unitId": "a1-travel-weather",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-communication-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-communication-02",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-communication-03",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-02",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-03",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-grammar-04",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-vocabulary-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-vocabulary-02",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-communication-01",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-communication-02",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-communication-03",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-grammar-01",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-grammar-02",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-vocabulary-01",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-communication-01",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-communication-02",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-communication-03",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-grammar-01",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-grammar-02",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-grammar-03",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-travel-vocabulary-01",
+      "unitId": "a2-travel",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-communication-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-communication-02",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-communication-03",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-grammar-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-grammar-02",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-vocabulary-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-communication-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-communication-02",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-communication-03",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-grammar-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-grammar-02",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-vocabulary-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-communication-01",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-communication-02",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-grammar-01",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-grammar-02",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-biography-vocabulary-01",
+      "unitId": "a2-biography",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-communication-01",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-communication-02",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-communication-03",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-grammar-01",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-grammar-02",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-grammar-03",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-job-search-vocabulary-01",
+      "unitId": "a2-job-search",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-communication-01",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-communication-02",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-01",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-02",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-03",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-vocabulary-01",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-communication-01",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-communication-02",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-communication-03",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-01",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-02",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-03",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-vocabulary-01",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-communication-01",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-communication-02",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-grammar-01",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-grammar-02",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-health-vocabulary-01",
+      "unitId": "a2-health",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-communication-01",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-communication-02",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-01",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-02",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-03",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-04",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-grammar-05",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-banking-vocabulary-01",
+      "unitId": "a2-banking",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-communication-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-02",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-03",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-vocabulary-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-communication-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-communication-02",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-grammar-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-grammar-02",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-vocabulary-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-communication-01",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-communication-02",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-01",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-02",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-03",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-vocabulary-01",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-communication-01",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-communication-02",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-grammar-01",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-grammar-02",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-grammar-03",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-housing-vocabulary-01",
+      "unitId": "b1-housing",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-communication-01",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-communication-02",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-communication-03",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-grammar-01",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-grammar-02",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-grammar-03",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-problems-vocabulary-01",
+      "unitId": "b1-problems",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-communication-01",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-communication-02",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-01",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-02",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-03",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-vocabulary-01",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-communication-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-communication-02",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-communication-03",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-grammar-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-grammar-02",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-grammar-03",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-vocabulary-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-communication-01",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-communication-02",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-01",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-02",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-03",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-04",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-vocabulary-01",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-communication-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-communication-02",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-communication-03",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-02",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-03",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-vocabulary-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-communication-01",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-communication-02",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-01",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-02",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-03",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-vocabulary-01",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-communication-01",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-communication-02",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-grammar-01",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-grammar-02",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-vocabulary-01",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-communication-01",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-communication-02",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-01",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-02",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-03",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-04",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-vocabulary-01",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-communication-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-communication-02",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-communication-03",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-grammar-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-vocabulary-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-pronunciation-extra-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "letters-item-41",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-41",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-42",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-42",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-43",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-43",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-44",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-44",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-45",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-45",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-46",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-46",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-47",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-47",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-48",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-48",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-49",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-49",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4a",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4a",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4b",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4b",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4c",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4c",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4d",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4d",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4e",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4e",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4f",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-4f",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-50",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-50",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-51",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-51",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-52",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-52",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-53",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-53",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-54",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-54",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-55",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-55",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-56",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-56",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-57",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-57",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-58",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-58",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-59",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-59",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-5a",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-5a",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c384",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c384",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c396",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c396",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c39c",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c39c",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c39f",
+          "skill": "listening",
+          "facet": "recognition",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "letters-item-c39f",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-pronunciation-extra-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "sound-item-65692d6965",
+          "skill": "listening",
+          "facet": "discrimination",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-65692d6965",
+          "skill": "speaking",
+          "facet": "intelligibility",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-6963682d616368",
+          "skill": "listening",
+          "facet": "discrimination",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-6963682d616368",
+          "skill": "speaking",
+          "facet": "intelligibility",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-736368",
+          "skill": "listening",
+          "facet": "discrimination",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-736368",
+          "skill": "speaking",
+          "facet": "intelligibility",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-737472657373",
+          "skill": "listening",
+          "facet": "discrimination",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-737472657373",
+          "skill": "speaking",
+          "facet": "intelligibility",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-756d6c61757473",
+          "skill": "listening",
+          "facet": "discrimination",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-756d6c61757473",
+          "skill": "speaking",
+          "facet": "intelligibility",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-766f77656c2d6c656e677468",
+          "skill": "listening",
+          "facet": "discrimination",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "sound-item-766f77656c2d6c656e677468",
+          "skill": "speaking",
+          "facet": "intelligibility",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-strategy-extra-01",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "repair-item-726570656174",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-726570656174",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-726570656174",
+          "skill": "writing",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-726570656174",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-736c6f776572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-736c6f776572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-736c6f776572",
+          "skill": "writing",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-736c6f776572",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-7370656c6c696e67",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-7370656c6c696e67",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-7370656c6c696e67",
+          "skill": "writing",
+          "facet": "production",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "repair-item-7370656c6c696e67",
+          "skill": "speaking",
+          "facet": "production",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-contact-vocabulary-extra-02",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "authoringStatus": "draft",
+      "hasTargets": true,
+      "missingTeaching": [],
+      "skillGaps": [
+        {
+          "targetId": "name-noun",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "name-noun",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-61647265737365",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-656d61696c61647265737365",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-666f726d756c6172",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6c616e64",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e6163686e616d65",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-6e756d6d6572",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-73707261636865",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 1,
+          "hasPractice": true,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-7374616474",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-74656c65666f6e6e756d6d6572",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-766f726e616d65",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "reading",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "listening",
+          "facet": "meaning",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "writing",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "writing",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "speaking",
+          "facet": "gender",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        },
+        {
+          "targetId": "noun-item-776f686e6f7274",
+          "skill": "speaking",
+          "facet": "plural",
+          "families": 0,
+          "hasPractice": false,
+          "hasCheckpoint": false
+        }
+      ],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-time-pronunciation-extra-01",
+      "unitId": "a1-time",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-extra-08",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-pronunciation-extra-01",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-services-strategy-extra-01",
+      "unitId": "a1-services",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-consolidation-strategy-extra-01",
+      "unitId": "a1-consolidation",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-housing-pronunciation-extra-01",
+      "unitId": "a2-housing",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-arrangements-grammar-extra-03",
+      "unitId": "a2-arrangements",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-strategy-extra-01",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-strategy-extra-01",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-pronunciation-extra-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-consolidation-strategy-extra-01",
+      "unitId": "a2-consolidation",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-pronunciation-extra-01",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-opinions-strategy-extra-01",
+      "unitId": "b1-opinions",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-pronunciation-extra-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-independence-strategy-extra-01",
+      "unitId": "b1-independence",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-routines-grammar-supplement-09",
+      "unitId": "a1-routines",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-family-grammar-supplement-03",
+      "unitId": "a1-family",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-work-vocabulary-supplement-04",
+      "unitId": "a1-work",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-clothes-grammar-supplement-04",
+      "unitId": "a1-clothes",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a1-social-vocabulary-supplement-03",
+      "unitId": "a1-social",
+      "level": "A1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-supplement-04",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-supplement-04",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-stories-grammar-supplement-04",
+      "unitId": "a2-stories",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-descriptions-grammar-supplement-05",
+      "unitId": "a2-descriptions",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-work-study-grammar-supplement-05",
+      "unitId": "a2-work-study",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-experiences-grammar-supplement-04",
+      "unitId": "b1-experiences",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-health-grammar-supplement-03",
+      "unitId": "b1-health",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-services-grammar-supplement-05",
+      "unitId": "b1-services",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-grammar-supplement-05",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-applications-grammar-supplement-04",
+      "unitId": "b1-applications",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-workplace-grammar-supplement-04",
+      "unitId": "b1-workplace",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-media-grammar-supplement-04",
+      "unitId": "b1-media",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "b1-environment-vocabulary-supplement-02",
+      "unitId": "b1-environment",
+      "level": "B1",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    },
+    {
+      "id": "a2-services-vocabulary-supplement-02",
+      "unitId": "a2-services",
+      "level": "A2",
+      "authoringStatus": "planned",
+      "hasTargets": false,
+      "missingTeaching": [],
+      "skillGaps": [],
+      "linkedTargetCoverage": false
+    }
+  ],
+  "note": "Authoring coverage only. Linked target coverage may cover only part of a broad topic. No learner progress or CEFR certification is implied."
+}

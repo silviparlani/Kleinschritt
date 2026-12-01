@@ -1,0 +1,4866 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-11-28-draft-2",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "goethe-levels",
+      "title": "Goethe levels A1–C2",
+      "url": "https://www.goethe.de/en/spr/kur/stu.html",
+      "locator": "Basic User: A1/A2; Independent User: B1",
+      "checkedAt": "2026-11-28",
+      "role": "Communicative level descriptors, not a prescribed lesson sequence"
+    },
+    {
+      "id": "integration-2017",
+      "title": "Rahmencurriculum für Integrationskurse",
+      "url": "https://www.goethe.de/resources/files/pdf315/rahmencurriculum-integrationskurs_20171.pdf",
+      "locator": "Printed page 3: domains; page 5: scope and sequencing limitations",
+      "checkedAt": "2026-11-28",
+      "role": "Everyday domains; sequence and grammar placement below are editorial proposals"
+    },
+    {
+      "id": "goethe-a1-ch9",
+      "title": "Deutsch Online A1: chapter 9",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_9.pdf",
+      "locator": "Pages 3–5: personal email, past sein/haben, possessives and word order",
+      "checkedAt": "2026-11-28",
+      "role": "Explicit A1 examples of language content; original exercises authored separately"
+    },
+    {
+      "id": "goethe-a1-ch1",
+      "title": "Goethe Deutsch Online A1, chapter 1",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_1.pdf",
+      "locator": "Chapter 1: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch2",
+      "title": "Goethe Deutsch Online A1, chapter 2",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_2.pdf",
+      "locator": "Chapter 2: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch3",
+      "title": "Goethe Deutsch Online A1, chapter 3",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_3.pdf",
+      "locator": "Chapter 3: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch4",
+      "title": "Goethe Deutsch Online A1, chapter 4",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_4.pdf",
+      "locator": "Chapter 4: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch5",
+      "title": "Goethe Deutsch Online A1, chapter 5",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_5.pdf",
+      "locator": "Chapter 5: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch6",
+      "title": "Goethe Deutsch Online A1, chapter 6",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_6.pdf",
+      "locator": "Chapter 6: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch7",
+      "title": "Goethe Deutsch Online A1, chapter 7",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_7.pdf",
+      "locator": "Chapter 7: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch8",
+      "title": "Goethe Deutsch Online A1, chapter 8",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_8.pdf",
+      "locator": "Chapter 8: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch10",
+      "title": "Goethe Deutsch Online A1, chapter 10",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_10.pdf",
+      "locator": "Chapter 10: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch11",
+      "title": "Goethe Deutsch Online A1, chapter 11",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_11.pdf",
+      "locator": "Chapter 11: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch12",
+      "title": "Goethe Deutsch Online A1, chapter 12",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_12.pdf",
+      "locator": "Chapter 12: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch13",
+      "title": "Goethe Deutsch Online A1, chapter 13",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_13.pdf",
+      "locator": "Chapter 13: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch14",
+      "title": "Goethe Deutsch Online A1, chapter 14",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_14.pdf",
+      "locator": "Chapter 14: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch15",
+      "title": "Goethe Deutsch Online A1, chapter 15",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_15.pdf",
+      "locator": "Chapter 15: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch16",
+      "title": "Goethe Deutsch Online A1, chapter 16",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_16.pdf",
+      "locator": "Chapter 16: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch17",
+      "title": "Goethe Deutsch Online A1, chapter 17",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_17.pdf",
+      "locator": "Chapter 17: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-ch18",
+      "title": "Goethe Deutsch Online A1, chapter 18",
+      "url": "https://lernen.goethe.de/deutschonline/A1/PDF/DE/deutschonline_Redemittel_und_Grammatik_18.pdf",
+      "locator": "Chapter 18: language functions and grammar headings",
+      "checkedAt": "2026-11-28",
+      "role": "Evidence of introduction in this A1 course; not universal mastery requirements"
+    },
+    {
+      "id": "goethe-a1-handbook",
+      "title": "Goethe A1 Start Deutsch 1 examination handbook",
+      "url": "https://www.goethe.de/pro/relaunch/prf/de/Pruefungsziele_Testbeschreibung_A1_SD1.pdf",
+      "locator": "Printed pp. 100–105: grammar inventory",
+      "role": "Cross-check receptive versus productive demands; not teaching order",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "goethe-a2-course",
+      "title": "Goethe Deutsch Online A2 grammar and functions",
+      "url": "https://lernen.goethe.de/deutschonline/A2/PDF/DE/DTonlineA2_gesamt_K01-18_GR-RM_Rueckschau_DE.pdf",
+      "locator": "Chapters 1–18; individual mappings carry page locators",
+      "role": "Course-level introduction/consolidation evidence",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "vhs-a2",
+      "title": "DVV vhs A2 topics and grammar",
+      "url": "https://www.vhs-lernportal.de/wws/bin/4007530-4015506-2-dvv_grammatiklisten_a2.pdf",
+      "locator": "Pages 1–2, lessons 1–12",
+      "role": "Second curriculum comparison; our units are original",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "vhs-b1",
+      "title": "DVV vhs B1 topics and grammar",
+      "url": "https://www.vhs-lernportal.de/wws/bin/4007242-4008594-2-vhs_lp_themen-grammatik_b1.pdf",
+      "locator": "Pages 1–2, lessons 1–12",
+      "role": "B1 topic/grammar cross-check, including consolidation",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "dw-b1",
+      "title": "Deutsche Welle Nicos Weg B1 grammar overview",
+      "url": "https://static.dw.com/downloads/59838242/grammatikuebersicht-nicos-weg-b1.pdf",
+      "locator": "Pages 1–7, units 0–18",
+      "role": "Additional grammar coverage and ordering comparison",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "goethe-a2-words",
+      "title": "Goethe A2 vocabulary reference",
+      "url": "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf",
+      "locator": "Printed pp. 3–7: scope and word groups",
+      "role": "Lexical coverage reference; full entry audit remains pending",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "goethe-b1-words",
+      "title": "Goethe/ÖSD B1 vocabulary reference",
+      "url": "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf",
+      "locator": "Contents pp. 3–4; vocabulary reference",
+      "role": "Lexical coverage reference; no imported word list",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "units": [
+    {
+      "id": "a1-contact",
+      "level": "A1",
+      "title": "Introductions and contact details",
+      "order": 1,
+      "goal": "Greetings, Farewells, Names, Residence, Origin, Languages, Wellbeing, Formal and informal address, Telephone and email details",
+      "prerequisites": [],
+      "status": "draft",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-time",
+      "level": "A1",
+      "title": "Numbers, times and appointments",
+      "order": 2,
+      "goal": "Clock times, Opening hours, Appointment day and time",
+      "prerequisites": [
+        "a1-contact"
+      ],
+      "status": "draft",
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-family",
+      "status": "outline",
+      "level": "A1",
+      "title": "Family and personal background",
+      "order": 3,
+      "goal": "Family relationships, Age, Describing a family photo",
+      "prerequisites": [
+        "a1-contact"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch13"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-routines",
+      "level": "A1",
+      "title": "Daily routines and preferences",
+      "order": 4,
+      "goal": "Daily activities, Hobbies, Preferences",
+      "prerequisites": [
+        "a1-time"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "goethe-a1-ch3"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-shopping",
+      "level": "A1",
+      "title": "Food and everyday purchases",
+      "order": 5,
+      "goal": "Ordering food, Paying, Availability",
+      "prerequisites": [
+        "a1-routines"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-quantities",
+      "status": "outline",
+      "level": "A1",
+      "title": "Prices, quantities and instructions",
+      "order": 6,
+      "goal": "Prices, Quantities, Shopping requests",
+      "prerequisites": [
+        "a1-shopping"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch5"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-work",
+      "status": "outline",
+      "level": "A1",
+      "title": "Work, study and calendars",
+      "order": 7,
+      "goal": "Occupation, Study, Availability, Dates",
+      "prerequisites": [
+        "a1-time",
+        "a1-routines"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch6"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-social",
+      "status": "outline",
+      "level": "A1",
+      "title": "Invitations and social contact",
+      "order": 8,
+      "goal": "Inviting, Accepting, Declining, Thanks",
+      "prerequisites": [
+        "a1-work",
+        "a1-shopping"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch7"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-home",
+      "level": "A1",
+      "title": "Home and neighbourhood",
+      "order": 9,
+      "goal": "Describing a home, Locating a floor, Expressing preferences",
+      "prerequisites": [
+        "a1-routines",
+        "a1-shopping"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "goethe-a1-ch8"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-past-message",
+      "level": "A1",
+      "title": "A short message about yesterday",
+      "order": 10,
+      "goal": "Short personal emails, Past evaluations",
+      "prerequisites": [
+        "a1-social"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "goethe-a1-ch9"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-transport",
+      "level": "A1",
+      "title": "Getting around and asking for help",
+      "order": 11,
+      "goal": "Transport information, Delays, Asking for help",
+      "prerequisites": [
+        "a1-work",
+        "a1-shopping"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "goethe-a1-ch10"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-services",
+      "status": "outline",
+      "level": "A1",
+      "title": "Appointments, objects and formal messages",
+      "order": 12,
+      "goal": "Formal appointment messages, Clarification, Locating objects",
+      "prerequisites": [
+        "a1-home",
+        "a1-transport"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch12"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-past-events",
+      "status": "outline",
+      "level": "A1",
+      "title": "Recent events and personal milestones",
+      "order": 13,
+      "goal": "Brief recent-event reports",
+      "prerequisites": [
+        "a1-past-message",
+        "a1-work"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch14"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-health",
+      "status": "outline",
+      "level": "A1",
+      "title": "Basic health communication",
+      "order": 14,
+      "goal": "Symptoms, Requesting an appointment, Understanding simple advice",
+      "prerequisites": [
+        "a1-services",
+        "a1-past-events"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch15"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-clothes",
+      "status": "outline",
+      "level": "A1",
+      "title": "Clothing and choosing items",
+      "order": 15,
+      "goal": "Finding an item, Size and colour, Fit",
+      "prerequisites": [
+        "a1-home",
+        "a1-transport"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch16"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-travel-weather",
+      "status": "outline",
+      "level": "A1",
+      "title": "Travel, weather and accommodation",
+      "order": 16,
+      "goal": "Weather, Accommodation enquiry, Basic complaints",
+      "prerequisites": [
+        "a1-transport",
+        "a1-services"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch17"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a1-consolidation",
+      "status": "outline",
+      "level": "A1",
+      "title": "A1 everyday-life checkpoint route",
+      "order": 17,
+      "goal": "Directions, Permission, Practical mixed tasks",
+      "prerequisites": [
+        "a1-health",
+        "a1-clothes",
+        "a1-travel-weather"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch18"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-arrangements",
+      "level": "A2",
+      "title": "Making and changing plans",
+      "order": 18,
+      "goal": "Rescheduling, Invitations, Events",
+      "prerequisites": [
+        "a1-consolidation"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-travel",
+      "level": "A2",
+      "title": "Travel and directions",
+      "order": 19,
+      "goal": "Booking, Route changes, Travel options",
+      "prerequisites": [
+        "a2-arrangements"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-housing",
+      "level": "A2",
+      "title": "Housing and household needs",
+      "order": 20,
+      "goal": "Flat search, Moving, Neighbour messages",
+      "prerequisites": [
+        "a2-arrangements"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-services",
+      "level": "A2",
+      "title": "Forms and services",
+      "order": 21,
+      "goal": "Official forms, Service enquiries, Telephone clarification",
+      "prerequisites": [
+        "a2-housing"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-biography",
+      "status": "outline",
+      "level": "A2",
+      "title": "Background and learning history",
+      "order": 22,
+      "goal": "Education history, Life events",
+      "prerequisites": [
+        "a2-arrangements"
+      ],
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-job-search",
+      "status": "outline",
+      "level": "A2",
+      "title": "Finding work and describing experience",
+      "order": 23,
+      "goal": "Vacancies, CV facts, Career preferences",
+      "prerequisites": [
+        "a2-biography"
+      ],
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-descriptions",
+      "status": "outline",
+      "level": "A2",
+      "title": "People, clothes and comparisons",
+      "order": 24,
+      "goal": "Person descriptions, Choosing purchases",
+      "prerequisites": [
+        "a2-housing",
+        "a2-travel"
+      ],
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-work-study",
+      "level": "A2",
+      "title": "Work and study routines",
+      "order": 25,
+      "goal": "Work instructions, Course information, Polite requests",
+      "prerequisites": [
+        "a2-job-search"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-health",
+      "level": "A2",
+      "title": "Appointments and symptoms",
+      "order": 26,
+      "goal": "Symptom history, Pharmacy questions",
+      "prerequisites": [
+        "a2-services"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-banking",
+      "status": "outline",
+      "level": "A2",
+      "title": "Banking and everyday contracts",
+      "order": 27,
+      "goal": "Banking enquiries, Payment clarification",
+      "prerequisites": [
+        "a2-services",
+        "a2-work-study"
+      ],
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-stories",
+      "status": "outline",
+      "level": "A2",
+      "title": "Experiences and explaining choices",
+      "order": 28,
+      "goal": "Retelling an event",
+      "prerequisites": [
+        "a2-biography",
+        "a2-work-study"
+      ],
+      "sourceIds": [
+        "goethe-a2-course"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "a2-consolidation",
+      "status": "outline",
+      "level": "A2",
+      "title": "A2 practical communication checkpoints",
+      "order": 29,
+      "goal": "Planning together, Sustaining exchanges",
+      "prerequisites": [
+        "a2-banking",
+        "a2-health",
+        "a2-descriptions",
+        "a2-stories"
+      ],
+      "sourceIds": [
+        "vhs-a2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-experiences",
+      "level": "B1",
+      "title": "Experiences and explanations",
+      "order": 30,
+      "goal": "Connected narratives, Chronology",
+      "prerequisites": [
+        "a2-consolidation"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "dw-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-housing",
+      "status": "outline",
+      "level": "B1",
+      "title": "Housing discussions and disagreements",
+      "order": 31,
+      "goal": "Repair requests, Neighbour disagreements",
+      "prerequisites": [
+        "a2-consolidation"
+      ],
+      "sourceIds": [
+        "vhs-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-problems",
+      "level": "B1",
+      "title": "Solving everyday problems",
+      "order": 32,
+      "goal": "Returns, Complaints, Negotiating solutions",
+      "prerequisites": [
+        "b1-housing"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-applications",
+      "level": "B1",
+      "title": "Study and work applications",
+      "order": 33,
+      "goal": "Applications, Interviews",
+      "prerequisites": [
+        "b1-experiences"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "vhs-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-opinions",
+      "level": "B1",
+      "title": "Opinions and alternatives",
+      "order": 34,
+      "goal": "Reasons, Counterarguments, Agreement",
+      "prerequisites": [
+        "b1-experiences"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "dw-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-environment",
+      "status": "outline",
+      "level": "B1",
+      "title": "Environment and community",
+      "order": 35,
+      "goal": "Environmental choices, Community participation",
+      "prerequisites": [
+        "b1-opinions"
+      ],
+      "sourceIds": [
+        "dw-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-media",
+      "status": "outline",
+      "level": "B1",
+      "title": "Media, information and short presentations",
+      "order": 36,
+      "goal": "Summaries, Short presentations, Follow-up questions",
+      "prerequisites": [
+        "b1-opinions"
+      ],
+      "sourceIds": [
+        "dw-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-workplace",
+      "status": "outline",
+      "level": "B1",
+      "title": "Collaboration and responsibilities",
+      "order": 37,
+      "goal": "Team discussion, Task clarification",
+      "prerequisites": [
+        "b1-applications"
+      ],
+      "sourceIds": [
+        "vhs-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-health",
+      "status": "outline",
+      "level": "B1",
+      "title": "Health, habits and advice",
+      "order": 38,
+      "goal": "Describing habits, Understanding explanations",
+      "prerequisites": [
+        "b1-opinions"
+      ],
+      "sourceIds": [
+        "vhs-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-services",
+      "status": "outline",
+      "level": "B1",
+      "title": "Services, incidents and formal correspondence",
+      "order": 39,
+      "goal": "Incident reports, Formal follow-up",
+      "prerequisites": [
+        "b1-problems"
+      ],
+      "sourceIds": [
+        "dw-b1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    },
+    {
+      "id": "b1-independence",
+      "level": "B1",
+      "title": "Practical independence checkpoints",
+      "order": 40,
+      "goal": "Unfamiliar everyday scenarios, Repairing misunderstandings, Maintaining conversation",
+      "prerequisites": [
+        "b1-workplace",
+        "b1-health",
+        "b1-services",
+        "b1-media",
+        "b1-environment"
+      ],
+      "status": "outline",
+      "sourceIds": [
+        "goethe-levels"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original grouping and teaching order. Topic mappings distinguish source-listed content from editorial additions."
+    }
+  ],
+  "targets": [
+    {
+      "id": "name-introduction",
+      "kind": "communication",
+      "description": "Introduce oneself using a name",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original assessable target derived from introductory content; facets are application design."
+    },
+    {
+      "id": "residence",
+      "kind": "communication",
+      "description": "Ask and state where someone lives",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original assessable target derived from introductory content; facets are application design."
+    },
+    {
+      "id": "spell-name",
+      "kind": "strategy",
+      "description": "Spell a name and request repetition",
+      "facets": [
+        "recognition",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch2"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original assessable target derived from introductory content; facets are application design."
+    },
+    {
+      "id": "present-ich",
+      "kind": "grammar",
+      "description": "Use ich heiße and ich wohne in a short independent response",
+      "facets": [
+        "verb_form"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original assessable target derived from introductory content; facets are application design."
+    },
+    {
+      "id": "name-noun",
+      "kind": "vocabulary",
+      "description": "Name as a personal-detail label",
+      "facets": [
+        "meaning",
+        "gender",
+        "plural"
+      ],
+      "german": "der Name",
+      "gender": "masculine",
+      "plural": "die Namen",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Original assessable target derived from introductory content; facets are application design."
+    },
+    {
+      "id": "greeting",
+      "kind": "communication",
+      "description": "Choose a greeting or farewell for a stated situation",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    },
+    {
+      "id": "formal-address",
+      "kind": "grammar",
+      "description": "Distinguish du from Sie in a basic introduction",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    },
+    {
+      "id": "origin",
+      "kind": "communication",
+      "description": "Identify or communicate country of origin",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    },
+    {
+      "id": "languages",
+      "kind": "communication",
+      "description": "Identify or communicate languages spoken",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    },
+    {
+      "id": "clock-time",
+      "kind": "communication",
+      "description": "Identify or state an explicit whole-hour or half-hour appointment time",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    },
+    {
+      "id": "appointment-day",
+      "kind": "communication",
+      "description": "Identify or state the weekday of an appointment",
+      "facets": [
+        "meaning",
+        "production"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    },
+    {
+      "id": "time-prepositions",
+      "kind": "grammar",
+      "description": "Use am before a weekday and um before a clock time",
+      "facets": [
+        "form"
+      ],
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "mappingNote": "Source-listed language content; narrower scope and rubrics are original."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "a1-contact-reading",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "reading",
+      "canDo": "Locate name and place of residence in a short message",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "name-introduction",
+        "residence"
+      ],
+      "blueprintIds": [
+        "a1-contact-reading-practice",
+        "a1-contact-reading-checkpoint",
+        "a1-contact-reading-third-family"
+      ]
+    },
+    {
+      "id": "a1-contact-listening",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "listening",
+      "canDo": "Identify name and residence in a slow short introduction",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "name-introduction",
+        "residence"
+      ],
+      "blueprintIds": [
+        "a1-contact-listening-practice",
+        "a1-contact-listening-checkpoint",
+        "a1-contact-listening-third-family"
+      ]
+    },
+    {
+      "id": "a1-contact-writing",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "writing",
+      "canDo": "Write a short self-introduction with name and residence",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "name-introduction",
+        "residence",
+        "present-ich"
+      ],
+      "blueprintIds": [
+        "a1-contact-writing-practice",
+        "a1-contact-writing-checkpoint",
+        "a1-contact-writing-third-family"
+      ]
+    },
+    {
+      "id": "a1-contact-speaking",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "speaking",
+      "canDo": "Introduce oneself and answer a simple residence question",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "name-introduction",
+        "residence",
+        "present-ich"
+      ],
+      "blueprintIds": [
+        "a1-contact-speaking-practice",
+        "a1-contact-speaking-checkpoint",
+        "a1-contact-speaking-third-family"
+      ]
+    },
+    {
+      "id": "a1-contact-background-reading",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "reading",
+      "canDo": "Handle contact background in a short reading activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "origin",
+        "languages"
+      ],
+      "blueprintIds": [
+        "a1-contact-background-reading-1",
+        "a1-contact-background-reading-2",
+        "a1-contact-background-reading-3"
+      ]
+    },
+    {
+      "id": "a1-contact-background-listening",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "listening",
+      "canDo": "Handle contact background in a short listening activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "origin",
+        "languages"
+      ],
+      "blueprintIds": [
+        "a1-contact-background-listening-1",
+        "a1-contact-background-listening-2",
+        "a1-contact-background-listening-3"
+      ]
+    },
+    {
+      "id": "a1-contact-background-writing",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "writing",
+      "canDo": "Handle contact background in a short writing activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "origin",
+        "languages"
+      ],
+      "blueprintIds": [
+        "a1-contact-background-writing-1",
+        "a1-contact-background-writing-2",
+        "a1-contact-background-writing-3"
+      ]
+    },
+    {
+      "id": "a1-contact-background-speaking",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "speaking",
+      "canDo": "Handle contact background in a short speaking activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "origin",
+        "languages"
+      ],
+      "blueprintIds": [
+        "a1-contact-background-speaking-1",
+        "a1-contact-background-speaking-2",
+        "a1-contact-background-speaking-3"
+      ]
+    },
+    {
+      "id": "a1-contact-greetings-reading",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "reading",
+      "canDo": "Handle contact greetings in a short reading activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "greeting",
+        "formal-address"
+      ],
+      "blueprintIds": [
+        "a1-contact-greetings-reading-1",
+        "a1-contact-greetings-reading-2",
+        "a1-contact-greetings-reading-3"
+      ]
+    },
+    {
+      "id": "a1-contact-greetings-listening",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "listening",
+      "canDo": "Handle contact greetings in a short listening activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "greeting",
+        "formal-address"
+      ],
+      "blueprintIds": [
+        "a1-contact-greetings-listening-1",
+        "a1-contact-greetings-listening-2",
+        "a1-contact-greetings-listening-3"
+      ]
+    },
+    {
+      "id": "a1-contact-greetings-writing",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "writing",
+      "canDo": "Handle contact greetings in a short writing activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "greeting",
+        "formal-address"
+      ],
+      "blueprintIds": [
+        "a1-contact-greetings-writing-1",
+        "a1-contact-greetings-writing-2",
+        "a1-contact-greetings-writing-3"
+      ]
+    },
+    {
+      "id": "a1-contact-greetings-speaking",
+      "unitId": "a1-contact",
+      "level": "A1",
+      "skill": "speaking",
+      "canDo": "Handle contact greetings in a short speaking activity",
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "greeting",
+        "formal-address"
+      ],
+      "blueprintIds": [
+        "a1-contact-greetings-speaking-1",
+        "a1-contact-greetings-speaking-2",
+        "a1-contact-greetings-speaking-3"
+      ]
+    },
+    {
+      "id": "a1-time-reading",
+      "unitId": "a1-time",
+      "level": "A1",
+      "skill": "reading",
+      "canDo": "Handle time in a short reading activity",
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "clock-time",
+        "appointment-day"
+      ],
+      "blueprintIds": [
+        "a1-time-reading-1",
+        "a1-time-reading-2",
+        "a1-time-reading-3"
+      ]
+    },
+    {
+      "id": "a1-time-listening",
+      "unitId": "a1-time",
+      "level": "A1",
+      "skill": "listening",
+      "canDo": "Handle time in a short listening activity",
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "clock-time",
+        "appointment-day"
+      ],
+      "blueprintIds": [
+        "a1-time-listening-1",
+        "a1-time-listening-2",
+        "a1-time-listening-3"
+      ]
+    },
+    {
+      "id": "a1-time-writing",
+      "unitId": "a1-time",
+      "level": "A1",
+      "skill": "writing",
+      "canDo": "Handle time in a short writing activity",
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "clock-time",
+        "appointment-day",
+        "time-prepositions"
+      ],
+      "blueprintIds": [
+        "a1-time-writing-1",
+        "a1-time-writing-2",
+        "a1-time-writing-3"
+      ]
+    },
+    {
+      "id": "a1-time-speaking",
+      "unitId": "a1-time",
+      "level": "A1",
+      "skill": "speaking",
+      "canDo": "Handle time in a short speaking activity",
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "mappingType": "editorial",
+      "rubricVersion": "1",
+      "targetIds": [
+        "clock-time",
+        "appointment-day",
+        "time-prepositions"
+      ],
+      "blueprintIds": [
+        "a1-time-speaking-1",
+        "a1-time-speaking-2",
+        "a1-time-speaking-3"
+      ]
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "a1-contact-reading-practice",
+      "objectiveId": "a1-contact-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-reading-basic",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "meaning",
+          "criterion": "Identify the stated name",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "meaning",
+          "criterion": "Identify the stated residence",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Offer a sentence frame; record assistance; never count it as independent success",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Hallo! Ich heiße Mira. Ich wohne in Bremen.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "a1-contact-reading-practice-name",
+            "prompt": "Wie heißt die Person?",
+            "acceptedAnswers": [
+              "Mira"
+            ],
+            "targetId": "name-introduction",
+            "facet": "meaning"
+          },
+          {
+            "id": "a1-contact-reading-practice-city",
+            "prompt": "Wo wohnt die Person?",
+            "acceptedAnswers": [
+              "Bremen",
+              "in Bremen"
+            ],
+            "targetId": "residence",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Unicode-normalise, trim and casefold exact short answers; unexpected valid paraphrases go to uncertain/manual retry, not automatic incorrect"
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-reading-checkpoint",
+      "objectiveId": "a1-contact-reading",
+      "skill": "reading",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-reading-correction-dialogue",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "meaning",
+          "criterion": "Identify the stated name",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "meaning",
+          "criterion": "Identify the stated residence",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "No hints for independent checkpoint evidence; a hint converts to supported practice",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Wie heißt du? B: Ich heiße Nora. A: Wohnst du in Berlin? B: Nein, ich wohne in Leipzig.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "a1-contact-reading-checkpoint-name",
+            "prompt": "Wie heißt die Person?",
+            "acceptedAnswers": [
+              "Nora"
+            ],
+            "targetId": "name-introduction",
+            "facet": "meaning"
+          },
+          {
+            "id": "a1-contact-reading-checkpoint-city",
+            "prompt": "Wo wohnt die Person?",
+            "acceptedAnswers": [
+              "Leipzig",
+              "in Leipzig"
+            ],
+            "targetId": "residence",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Unicode-normalise, trim and casefold exact short answers; unexpected valid paraphrases go to uncertain/manual retry, not automatic incorrect"
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-listening-practice",
+      "objectiveId": "a1-contact-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-listening-basic",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "meaning",
+          "criterion": "Identify the stated name",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "meaning",
+          "criterion": "Identify the stated residence",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Offer a sentence frame; record assistance; never count it as independent success",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Hallo! Ich heiße Mira. Ich wohne in Bremen.",
+        "delivery": "Slow clear German TTS; transcript hidden until requested; no audio generated yet",
+        "questions": [
+          {
+            "id": "a1-contact-listening-practice-name",
+            "prompt": "Wie heißt die Person?",
+            "acceptedAnswers": [
+              "Mira"
+            ],
+            "targetId": "name-introduction",
+            "facet": "meaning"
+          },
+          {
+            "id": "a1-contact-listening-practice-city",
+            "prompt": "Wo wohnt die Person?",
+            "acceptedAnswers": [
+              "Bremen",
+              "in Bremen"
+            ],
+            "targetId": "residence",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Unicode-normalise, trim and casefold exact short answers; unexpected valid paraphrases go to uncertain/manual retry, not automatic incorrect"
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-listening-checkpoint",
+      "objectiveId": "a1-contact-listening",
+      "skill": "listening",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-listening-correction-dialogue",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "meaning",
+          "criterion": "Identify the stated name",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "meaning",
+          "criterion": "Identify the stated residence",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "No hints for independent checkpoint evidence; a hint converts to supported practice",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Wie heißt du? B: Ich heiße Nora. A: Wohnst du in Berlin? B: Nein, ich wohne in Leipzig.",
+        "delivery": "Slow clear German TTS; transcript hidden until requested; no audio generated yet",
+        "questions": [
+          {
+            "id": "a1-contact-listening-checkpoint-name",
+            "prompt": "Wie heißt die Person?",
+            "acceptedAnswers": [
+              "Nora"
+            ],
+            "targetId": "name-introduction",
+            "facet": "meaning"
+          },
+          {
+            "id": "a1-contact-listening-checkpoint-city",
+            "prompt": "Wo wohnt die Person?",
+            "acceptedAnswers": [
+              "Leipzig",
+              "in Leipzig"
+            ],
+            "targetId": "residence",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Unicode-normalise, trim and casefold exact short answers; unexpected valid paraphrases go to uncertain/manual retry, not automatic incorrect"
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-writing-practice",
+      "objectiveId": "a1-contact-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-writing-basic",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "production",
+          "criterion": "Communicate a name intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "production",
+          "criterion": "Communicate a place of residence intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "present-ich",
+          "facet": "verb_form",
+          "criterion": "Assess heiße/wohne separately from successful communication",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Offer a sentence frame; record assistance; never count it as independent success",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "prompt": "Write two short German sentences introducing yourself and saying where you live. Invented personal details are fine.",
+        "example": "Ich heiße Lina. Ich wohne in Köln.",
+        "communicationCriteria": [
+          "A comprehensible name is supplied",
+          "A comprehensible place of residence is supplied"
+        ],
+        "grammarCriteria": [
+          "Evaluate ich heiße and ich wohne separately; accept natural alternative phrasing for communication"
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Matching the example name or city",
+          "Perfect spelling for communication success"
+        ]
+      },
+      "serverOnlyContentFields": [
+        "example",
+        "communicationCriteria",
+        "grammarCriteria",
+        "doNotRequire"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-writing-checkpoint",
+      "objectiveId": "a1-contact-writing",
+      "skill": "writing",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-writing-message-reply",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "production",
+          "criterion": "Communicate a name intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "production",
+          "criterion": "Communicate a place of residence intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "present-ich",
+          "facet": "verb_form",
+          "criterion": "Assess heiße/wohne separately from successful communication",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "No hints for independent checkpoint evidence; a hint converts to supported practice",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "prompt": "A new classmate writes: Hallo! Wie heißt du und wo wohnst du? Reply briefly in German. Invented details are fine.",
+        "communicationCriteria": [
+          "A comprehensible name is supplied",
+          "A comprehensible place of residence is supplied"
+        ],
+        "grammarCriteria": [
+          "Evaluate ich heiße and ich wohne separately; accept natural alternative phrasing for communication"
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Matching the example name or city",
+          "Perfect spelling for communication success"
+        ]
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "grammarCriteria",
+        "doNotRequire"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-speaking-practice",
+      "objectiveId": "a1-contact-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-speaking-basic",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "production",
+          "criterion": "Communicate a name intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "production",
+          "criterion": "Communicate a place of residence intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "present-ich",
+          "facet": "verb_form",
+          "criterion": "Assess heiße/wohne separately from successful communication",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Offer a sentence frame; record assistance; never count it as independent success",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Hallo! Wie heißt du?",
+          "Wo wohnst du?"
+        ],
+        "exampleResponses": [
+          "Ich heiße Lina.",
+          "Ich wohne in Köln."
+        ],
+        "communicationCriteria": [
+          "Understandable self-introduction",
+          "Relevant answer about residence"
+        ],
+        "audioUncertainty": "Ask for a repeat; do not infer a language error from unclear audio",
+        "doNotRequire": [
+          "Native accent",
+          "Real personal details"
+        ],
+        "checkpointVariation": "Use a new greeting/context and natural paraphrases; do not repeat a memorised recording"
+      },
+      "serverOnlyContentFields": [
+        "exampleResponses",
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "checkpointVariation"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-speaking-checkpoint",
+      "objectiveId": "a1-contact-speaking",
+      "skill": "speaking",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-speaking-formal-correction",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "production",
+          "criterion": "Communicate a name intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "production",
+          "criterion": "Communicate a place of residence intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "present-ich",
+          "facet": "verb_form",
+          "criterion": "Assess heiße/wohne separately from successful communication",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "No hints for independent checkpoint evidence; a hint converts to supported practice",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Guten Tag! Wie heißen Sie?",
+          "Wohnen Sie hier in Hamburg?"
+        ],
+        "exampleResponses": [
+          "Ich heiße Lina.",
+          "Nein, ich wohne in Köln."
+        ],
+        "communicationCriteria": [
+          "Understandable self-introduction",
+          "Relevant answer about residence"
+        ],
+        "audioUncertainty": "Ask for a repeat; do not infer a language error from unclear audio",
+        "doNotRequire": [
+          "Native accent",
+          "Real personal details"
+        ],
+        "checkpointVariation": "Use a new greeting/context and natural paraphrases; do not repeat a memorised recording",
+        "requiresIntroducedTargets": [
+          "formal-address"
+        ]
+      },
+      "serverOnlyContentFields": [
+        "exampleResponses",
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "checkpointVariation"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-reading-third-family",
+      "objectiveId": "a1-contact-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-reading-information-gap",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "meaning",
+          "criterion": "Identify the stated name",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "meaning",
+          "criterion": "Identify the stated residence",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Hints are optional and recorded; hinted responses do not establish independent readiness.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Ich heiße David und wohne in Bonn. Und du? B: Ich heiße Amina und wohne in Mainz.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "name",
+            "prompt": "Who lives in Mainz?",
+            "acceptedAnswers": [
+              "Amina"
+            ],
+            "targetId": "name-introduction",
+            "facet": "meaning"
+          },
+          {
+            "id": "city",
+            "prompt": "Where does David live?",
+            "acceptedAnswers": [
+              "Bonn",
+              "in Bonn"
+            ],
+            "targetId": "residence",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Unicode-normalise, trim and casefold exact short answers; unexpected valid paraphrases go to uncertain/manual retry, not automatic incorrect"
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-listening-third-family",
+      "objectiveId": "a1-contact-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-listening-information-gap",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "meaning",
+          "criterion": "Identify the stated name",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "meaning",
+          "criterion": "Identify the stated residence",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Hints are optional and recorded; hinted responses do not establish independent readiness.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Ich heiße David und wohne in Bonn. Und du? B: Ich heiße Amina und wohne in Mainz.",
+        "delivery": "Slow clear German TTS; transcript hidden until requested; no audio generated yet",
+        "questions": [
+          {
+            "id": "name",
+            "prompt": "Who lives in Mainz?",
+            "acceptedAnswers": [
+              "Amina"
+            ],
+            "targetId": "name-introduction",
+            "facet": "meaning"
+          },
+          {
+            "id": "city",
+            "prompt": "Where does David live?",
+            "acceptedAnswers": [
+              "Bonn",
+              "in Bonn"
+            ],
+            "targetId": "residence",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Unicode-normalise, trim and casefold exact short answers; unexpected valid paraphrases go to uncertain/manual retry, not automatic incorrect"
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-writing-third-family",
+      "objectiveId": "a1-contact-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-writing-information-gap",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "production",
+          "criterion": "Communicate a name intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "production",
+          "criterion": "Communicate a place of residence intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "present-ich",
+          "facet": "verb_form",
+          "criterion": "Assess heiße/wohne separately from successful communication",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Hints are optional and recorded; hinted responses do not establish independent readiness.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "prompt": "Your course profile incorrectly says your name is Tom and you live in Berlin. Write two short sentences giving your chosen name and city. You may invent both.",
+        "communicationCriteria": [
+          "A comprehensible name is supplied",
+          "A comprehensible place of residence is supplied"
+        ],
+        "grammarCriteria": [
+          "Evaluate ich heiße and ich wohne separately; accept natural alternative phrasing for communication"
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Matching the example name or city",
+          "Perfect spelling for communication success"
+        ]
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "grammarCriteria",
+        "doNotRequire"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-speaking-third-family",
+      "objectiveId": "a1-contact-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-speaking-information-gap",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "name-introduction",
+          "facet": "production",
+          "criterion": "Communicate a name intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "residence",
+          "facet": "production",
+          "criterion": "Communicate a place of residence intelligibly",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "present-ich",
+          "facet": "verb_form",
+          "criterion": "Assess heiße/wohne separately from successful communication",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Hints are optional and recorded; hinted responses do not establish independent readiness.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Hallo! Ich heiße Eva. Und du?",
+          "Ich wohne in Bonn. Und du?"
+        ],
+        "exampleResponses": [
+          "Ich heiße Lina.",
+          "Nein, ich wohne in Köln."
+        ],
+        "communicationCriteria": [
+          "Understandable self-introduction",
+          "Relevant answer about residence"
+        ],
+        "audioUncertainty": "Ask for a repeat; do not infer a language error from unclear audio",
+        "doNotRequire": [
+          "Native accent",
+          "Real personal details"
+        ],
+        "checkpointVariation": "Use a new greeting/context and natural paraphrases; do not repeat a memorised recording"
+      },
+      "serverOnlyContentFields": [
+        "exampleResponses",
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "checkpointVariation"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-reading-1",
+      "objectiveId": "a1-contact-background-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-reading-single-profile",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "meaning",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "meaning",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Ich komme aus Indien. Ich spreche Hindi und Englisch.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Where is the speaker from?",
+            "acceptedAnswers": [
+              "Indien",
+              "India",
+              "aus Indien"
+            ],
+            "targetId": "origin",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Name one language the speaker speaks.",
+            "acceptedAnswers": [
+              "Hindi",
+              "Englisch",
+              "English",
+              "Hindi und Englisch",
+              "Hindi and English"
+            ],
+            "targetId": "languages",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-reading-2",
+      "objectiveId": "a1-contact-background-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-reading-two-person-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "meaning",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "meaning",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Ich komme aus Spanien und spreche Spanisch. B: Ich komme aus Italien und spreche Italienisch.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Where is speaker B from?",
+            "acceptedAnswers": [
+              "Italien",
+              "Italy",
+              "aus Italien"
+            ],
+            "targetId": "origin",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Which language does speaker A speak?",
+            "acceptedAnswers": [
+              "Spanisch",
+              "Spanish"
+            ],
+            "targetId": "languages",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-reading-3",
+      "objectiveId": "a1-contact-background-reading",
+      "skill": "reading",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-background-reading-corrected-information",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "meaning",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "meaning",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Ich wohne in Berlin, aber ich komme aus Polen. Ich spreche Polnisch und ein bisschen Deutsch.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Where is the speaker from?",
+            "acceptedAnswers": [
+              "Polen",
+              "Poland",
+              "aus Polen"
+            ],
+            "targetId": "origin",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Which language does the speaker speak a little?",
+            "acceptedAnswers": [
+              "Deutsch",
+              "German"
+            ],
+            "targetId": "languages",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-listening-1",
+      "objectiveId": "a1-contact-background-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-listening-single-profile",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "meaning",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "meaning",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Ich komme aus Indien. Ich spreche Hindi und Englisch.",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Where is the speaker from?",
+            "acceptedAnswers": [
+              "Indien",
+              "India",
+              "aus Indien"
+            ],
+            "targetId": "origin",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Name one language the speaker speaks.",
+            "acceptedAnswers": [
+              "Hindi",
+              "Englisch",
+              "English",
+              "Hindi und Englisch",
+              "Hindi and English"
+            ],
+            "targetId": "languages",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-listening-2",
+      "objectiveId": "a1-contact-background-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-listening-two-person-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "meaning",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "meaning",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Ich komme aus Spanien und spreche Spanisch. B: Ich komme aus Italien und spreche Italienisch.",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Where is speaker B from?",
+            "acceptedAnswers": [
+              "Italien",
+              "Italy",
+              "aus Italien"
+            ],
+            "targetId": "origin",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Which language does speaker A speak?",
+            "acceptedAnswers": [
+              "Spanisch",
+              "Spanish"
+            ],
+            "targetId": "languages",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-listening-3",
+      "objectiveId": "a1-contact-background-listening",
+      "skill": "listening",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-background-listening-corrected-information",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "meaning",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "meaning",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Ich wohne in Berlin, aber ich komme aus Polen. Ich spreche Polnisch und ein bisschen Deutsch.",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Where is the speaker from?",
+            "acceptedAnswers": [
+              "Polen",
+              "Poland",
+              "aus Polen"
+            ],
+            "targetId": "origin",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Which language does the speaker speak a little?",
+            "acceptedAnswers": [
+              "Deutsch",
+              "German"
+            ],
+            "targetId": "languages",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-writing-1",
+      "objectiveId": "a1-contact-background-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-writing-single-profile",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "production",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "production",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or state the country of origin, without confusing it with residence.",
+          "Identify or state at least one language spoken."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Write two sentences about where you come from and a language you speak. Invented details are fine."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-writing-2",
+      "objectiveId": "a1-contact-background-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-writing-two-person-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "production",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "production",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or state the country of origin, without confusing it with residence.",
+          "Identify or state at least one language spoken."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Reply to a classmate who asks where you come from and which languages you speak."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-writing-3",
+      "objectiveId": "a1-contact-background-writing",
+      "skill": "writing",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-background-writing-corrected-information",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "production",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "production",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or state the country of origin, without confusing it with residence.",
+          "Identify or state at least one language spoken."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Your profile confuses where you live with where you come from. Write your origin and languages clearly; you may invent the details."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-speaking-1",
+      "objectiveId": "a1-contact-background-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-speaking-single-profile",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "production",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "production",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or state the country of origin, without confusing it with residence.",
+          "Identify or state at least one language spoken."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Woher kommst du?",
+          "Welche Sprachen sprichst du?"
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-speaking-2",
+      "objectiveId": "a1-contact-background-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-background-speaking-two-person-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "production",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "production",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or state the country of origin, without confusing it with residence.",
+          "Identify or state at least one language spoken."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Ich komme aus Italien. Und du?",
+          "Ich spreche Italienisch. Welche Sprachen sprichst du?"
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-background-speaking-3",
+      "objectiveId": "a1-contact-background-speaking",
+      "skill": "speaking",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-background-speaking-corrected-information",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "origin",
+          "facet": "production",
+          "criterion": "Identify or state the country of origin, without confusing it with residence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "languages",
+          "facet": "production",
+          "criterion": "Identify or state at least one language spoken.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or state the country of origin, without confusing it with residence.",
+          "Identify or state at least one language spoken."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Du wohnst jetzt in Berlin. Kommst du auch aus Deutschland?",
+          "Sprichst du Englisch oder eine andere Sprache?"
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-reading-1",
+      "objectiveId": "a1-contact-greetings-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-reading-matched-context",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "meaning",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "meaning",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Guten Morgen, Frau Weber! Wie heißen Sie?",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Is this a morning greeting or a farewell?",
+            "acceptedAnswers": [
+              "morning greeting",
+              "greeting",
+              "Morgengruß"
+            ],
+            "targetId": "greeting",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Is this formal Sie or informal du?",
+            "acceptedAnswers": [
+              "Sie",
+              "formal"
+            ],
+            "targetId": "formal-address",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-reading-2",
+      "objectiveId": "a1-contact-greetings-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-reading-friends-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "meaning",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "meaning",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Hallo, Leo! Wie geht es dir? B: Gut, danke. Tschüs!",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Which word ends the conversation?",
+            "acceptedAnswers": [
+              "Tschüs",
+              "Tschüss"
+            ],
+            "targetId": "greeting",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Is this formal Sie or informal du?",
+            "acceptedAnswers": [
+              "du",
+              "informal"
+            ],
+            "targetId": "formal-address",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-reading-3",
+      "objectiveId": "a1-contact-greetings-reading",
+      "skill": "reading",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-greetings-reading-evening-reception",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "meaning",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "meaning",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Guten Abend! Haben Sie einen Termin?",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Is the greeting for morning or evening?",
+            "acceptedAnswers": [
+              "evening",
+              "Abend"
+            ],
+            "targetId": "greeting",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Is this formal Sie or informal du?",
+            "acceptedAnswers": [
+              "Sie",
+              "formal"
+            ],
+            "targetId": "formal-address",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-listening-1",
+      "objectiveId": "a1-contact-greetings-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-listening-matched-context",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "meaning",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "meaning",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Guten Morgen, Frau Weber! Wie heißen Sie?",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Is this a morning greeting or a farewell?",
+            "acceptedAnswers": [
+              "morning greeting",
+              "greeting",
+              "Morgengruß"
+            ],
+            "targetId": "greeting",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Is this formal Sie or informal du?",
+            "acceptedAnswers": [
+              "Sie",
+              "formal"
+            ],
+            "targetId": "formal-address",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-listening-2",
+      "objectiveId": "a1-contact-greetings-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-listening-friends-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "meaning",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "meaning",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Hallo, Leo! Wie geht es dir? B: Gut, danke. Tschüs!",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Which word ends the conversation?",
+            "acceptedAnswers": [
+              "Tschüs",
+              "Tschüss"
+            ],
+            "targetId": "greeting",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Is this formal Sie or informal du?",
+            "acceptedAnswers": [
+              "du",
+              "informal"
+            ],
+            "targetId": "formal-address",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-listening-3",
+      "objectiveId": "a1-contact-greetings-listening",
+      "skill": "listening",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-greetings-listening-evening-reception",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "meaning",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "meaning",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Guten Abend! Haben Sie einen Termin?",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Is the greeting for morning or evening?",
+            "acceptedAnswers": [
+              "evening",
+              "Abend"
+            ],
+            "targetId": "greeting",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "Is this formal Sie or informal du?",
+            "acceptedAnswers": [
+              "Sie",
+              "formal"
+            ],
+            "targetId": "formal-address",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-writing-1",
+      "objectiveId": "a1-contact-greetings-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-writing-matched-context",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "production",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "production",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Choose a greeting/farewell suitable for the stated time and situation.",
+          "Use or identify the requested du/Sie register; a polite alternative is acceptable."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Write a morning greeting and ask a new adult course organiser their name using Sie."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-writing-2",
+      "objectiveId": "a1-contact-greetings-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-writing-friends-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "production",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "production",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Choose a greeting/farewell suitable for the stated time and situation.",
+          "Use or identify the requested du/Sie register; a polite alternative is acceptable."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Write a greeting to a friend and ask their name using du, as a practice role-play."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-writing-3",
+      "objectiveId": "a1-contact-greetings-writing",
+      "skill": "writing",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-greetings-writing-evening-reception",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "production",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "production",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Choose a greeting/farewell suitable for the stated time and situation.",
+          "Use or identify the requested du/Sie register; a polite alternative is acceptable."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Write an evening greeting and ask an unfamiliar adult their name using Sie."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-speaking-1",
+      "objectiveId": "a1-contact-greetings-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-speaking-matched-context",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "production",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "production",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Choose a greeting/farewell suitable for the stated time and situation.",
+          "Use or identify the requested du/Sie register; a polite alternative is acceptable."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Role-play: greet an unfamiliar adult in the morning.",
+          "Now ask their name using Sie."
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-speaking-2",
+      "objectiveId": "a1-contact-greetings-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-contact-greetings-speaking-friends-exchange",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "production",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "production",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Choose a greeting/farewell suitable for the stated time and situation.",
+          "Use or identify the requested du/Sie register; a polite alternative is acceptable."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Role-play: greet a friend informally.",
+          "Ask their name using du."
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-contact-greetings-speaking-3",
+      "objectiveId": "a1-contact-greetings-speaking",
+      "skill": "speaking",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-contact-greetings-speaking-evening-reception",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch1"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "greeting",
+          "facet": "production",
+          "criterion": "Choose a greeting/farewell suitable for the stated time and situation.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "formal-address",
+          "facet": "production",
+          "criterion": "Use or identify the requested du/Sie register; a polite alternative is acceptable.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Choose a greeting/farewell suitable for the stated time and situation.",
+          "Use or identify the requested du/Sie register; a polite alternative is acceptable."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Role-play: greet an unfamiliar adult in the evening.",
+          "Now ask their name using Sie."
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-reading-1",
+      "objectiveId": "a1-time-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-reading-appointment-card",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Deutschkurs: Dienstag, 10:00 Uhr.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "At what time is the class?",
+            "acceptedAnswers": [
+              "10:00",
+              "10",
+              "zehn Uhr",
+              "10 Uhr"
+            ],
+            "targetId": "clock-time",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "On which day is the class?",
+            "acceptedAnswers": [
+              "Dienstag",
+              "Tuesday"
+            ],
+            "targetId": "appointment-day",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-reading-2",
+      "objectiveId": "a1-time-reading",
+      "skill": "reading",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-reading-changed-arrangement",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Ist der Termin am Montag um neun Uhr? B: Nein, am Mittwoch um zehn Uhr.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "What is the confirmed time?",
+            "acceptedAnswers": [
+              "10:00",
+              "10",
+              "zehn Uhr",
+              "10 Uhr"
+            ],
+            "targetId": "clock-time",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "What is the confirmed day?",
+            "acceptedAnswers": [
+              "Mittwoch",
+              "Wednesday"
+            ],
+            "targetId": "appointment-day",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-reading-3",
+      "objectiveId": "a1-time-reading",
+      "skill": "reading",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-time-reading-two-event-schedule",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Am Freitag beginnt der Deutschkurs um neun Uhr. Am Samstag ist das Treffen um halb elf.",
+        "delivery": "text",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "At what time is the meeting on Saturday?",
+            "acceptedAnswers": [
+              "10:30",
+              "halb elf",
+              "zehn Uhr dreißig",
+              "10 Uhr 30"
+            ],
+            "targetId": "clock-time",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "On which day is the German class?",
+            "acceptedAnswers": [
+              "Freitag",
+              "Friday"
+            ],
+            "targetId": "appointment-day",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong.",
+        "prerequisiteNote": "Introduce weekday names and half-hour interpretation before this task; these are separate short teaching blocks."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-listening-1",
+      "objectiveId": "a1-time-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-listening-appointment-card",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Deutschkurs: Dienstag, 10:00 Uhr.",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "At what time is the class?",
+            "acceptedAnswers": [
+              "10:00",
+              "10",
+              "zehn Uhr",
+              "10 Uhr"
+            ],
+            "targetId": "clock-time",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "On which day is the class?",
+            "acceptedAnswers": [
+              "Dienstag",
+              "Tuesday"
+            ],
+            "targetId": "appointment-day",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-listening-2",
+      "objectiveId": "a1-time-listening",
+      "skill": "listening",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-listening-changed-arrangement",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "A: Ist der Termin am Montag um neun Uhr? B: Nein, am Mittwoch um zehn Uhr.",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "What is the confirmed time?",
+            "acceptedAnswers": [
+              "10:00",
+              "10",
+              "zehn Uhr",
+              "10 Uhr"
+            ],
+            "targetId": "clock-time",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "What is the confirmed day?",
+            "acceptedAnswers": [
+              "Mittwoch",
+              "Wednesday"
+            ],
+            "targetId": "appointment-day",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-listening-3",
+      "objectiveId": "a1-time-listening",
+      "skill": "listening",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-time-listening-two-event-schedule",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "meaning",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "deterministic",
+      "feedbackLanguage": "en",
+      "content": {
+        "text": "Am Freitag beginnt der Deutschkurs um neun Uhr. Am Samstag ist das Treffen um halb elf.",
+        "delivery": "Clear German TTS; hide transcript until requested; audio not yet verified",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "At what time is the meeting on Saturday?",
+            "acceptedAnswers": [
+              "10:30",
+              "halb elf",
+              "zehn Uhr dreißig",
+              "10 Uhr 30"
+            ],
+            "targetId": "clock-time",
+            "facet": "meaning"
+          },
+          {
+            "id": "q2",
+            "prompt": "On which day is the German class?",
+            "acceptedAnswers": [
+              "Freitag",
+              "Friday"
+            ],
+            "targetId": "appointment-day",
+            "facet": "meaning"
+          }
+        ],
+        "grading": "Normalise Unicode/case/spacing; unlisted plausible paraphrases are uncertain, not automatically wrong.",
+        "prerequisiteNote": "Introduce weekday names and half-hour interpretation before this task; these are separate short teaching blocks."
+      },
+      "serverOnlyContentFields": [
+        "grading",
+        "questions[].acceptedAnswers"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-writing-1",
+      "objectiveId": "a1-time-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-writing-appointment-card",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "time-prepositions",
+          "facet": "form",
+          "criterion": "Score am + weekday and um + clock time separately from communication; fragments alone provide no verb/phrase-form evidence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or communicate the specified clock time.",
+          "Identify or communicate the specified weekday."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Tell a classmate that your appointment is on Tuesday at 10:00. Write one or two short German sentences."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-writing-2",
+      "objectiveId": "a1-time-writing",
+      "skill": "writing",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-writing-changed-arrangement",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "time-prepositions",
+          "facet": "form",
+          "criterion": "Score am + weekday and um + clock time separately from communication; fragments alone provide no verb/phrase-form evidence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or communicate the specified clock time.",
+          "Identify or communicate the specified weekday."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Correct a message: the appointment is on Wednesday at 10:00, not Monday at 09:00."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-writing-3",
+      "objectiveId": "a1-time-writing",
+      "skill": "writing",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-time-writing-two-event-schedule",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "time-prepositions",
+          "facet": "form",
+          "criterion": "Score am + weekday and um + clock time separately from communication; fragments alone provide no verb/phrase-form evidence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or communicate the specified clock time.",
+          "Identify or communicate the specified weekday."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "prompt": "Write a reminder: the meeting is on Saturday at 10:30. Include the day and time.",
+        "prerequisiteNote": "Introduce weekday names and half-hour interpretation before this task; these are separate short teaching blocks."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-speaking-1",
+      "objectiveId": "a1-time-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-speaking-appointment-card",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "time-prepositions",
+          "facet": "form",
+          "criterion": "Score am + weekday and um + clock time separately from communication; fragments alone provide no verb/phrase-form evidence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or communicate the specified clock time.",
+          "Identify or communicate the specified weekday."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Wann ist der Termin? Say Tuesday.",
+          "Um wie viel Uhr? Say 10:00."
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-speaking-2",
+      "objectiveId": "a1-time-speaking",
+      "skill": "speaking",
+      "kind": "practice",
+      "variantFamilyId": "a1-time-speaking-changed-arrangement",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "time-prepositions",
+          "facet": "form",
+          "criterion": "Score am + weekday and um + clock time separately from communication; fragments alone provide no verb/phrase-form evidence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or communicate the specified clock time.",
+          "Identify or communicate the specified weekday."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "Ist der Termin am Montag? Correct this to Wednesday.",
+          "Ist er um neun Uhr? Correct this to 10:00."
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    },
+    {
+      "id": "a1-time-speaking-3",
+      "objectiveId": "a1-time-speaking",
+      "skill": "speaking",
+      "kind": "checkpoint",
+      "variantFamilyId": "a1-time-speaking-two-event-schedule",
+      "estimatedMinutes": 5,
+      "sourceIds": [
+        "goethe-a1-ch4"
+      ],
+      "authorship": "original",
+      "targetRubrics": [
+        {
+          "targetId": "clock-time",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified clock time.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "appointment-day",
+          "facet": "production",
+          "criterion": "Identify or communicate the specified weekday.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        },
+        {
+          "targetId": "time-prepositions",
+          "facet": "form",
+          "criterion": "Score am + weekday and um + clock time separately from communication; fragments alone provide no verb/phrase-form evidence.",
+          "results": [
+            "correct",
+            "partial",
+            "incorrect",
+            "uncertain"
+          ]
+        }
+      ],
+      "assistancePolicy": "Checkpoint has no displayed example; help converts to supported practice. Record transcript/hints separately.",
+      "assessment": "model",
+      "feedbackLanguage": "en",
+      "content": {
+        "communicationCriteria": [
+          "Identify or communicate the specified clock time.",
+          "Identify or communicate the specified weekday."
+        ],
+        "doNotRequire": [
+          "Real personal details",
+          "Native accent",
+          "Exact reference wording"
+        ],
+        "noOpportunityPolicy": "If the required form is not elicited, record no evidence for that facet; do not invent success or failure.",
+        "exchanges": 2,
+        "tutorPrompts": [
+          "An welchem Tag ist das Treffen? Say Saturday.",
+          "Um wie viel Uhr ist das Treffen? Say 10:30."
+        ],
+        "promptDelivery": "Scenario instructions in English; tutor dialogue in German. Instructions are not part of German comprehension scoring.",
+        "audioUncertainty": "Unclear recording => uncertain; offer repeat without penalty.",
+        "prerequisiteNote": "Introduce weekday names and half-hour interpretation before this task; these are separate short teaching blocks."
+      },
+      "serverOnlyContentFields": [
+        "communicationCriteria",
+        "doNotRequire",
+        "audioUncertainty",
+        "noOpportunityPolicy"
+      ],
+      "contentDeliveryNote": "Show only the learner prompt and permitted task stimulus. Teaching examples are separate; reference answers/rubrics never accompany an independent checkpoint."
+    }
+  ],
+  "teachingUnits": [
+    {
+      "unitId": "a1-contact",
+      "teaching": [
+        {
+          "targetIds": [
+            "name-introduction",
+            "residence",
+            "present-ich"
+          ],
+          "explanation": "Use Ich heiße … to give your name and Ich wohne in … to say where you live. The verb comes directly after ich in these simple statements. You may invent personal details.",
+          "examples": [
+            "Ich heiße Amira.",
+            "Ich wohne in Bonn."
+          ]
+        },
+        {
+          "targetIds": [
+            "spell-name"
+          ],
+          "explanation": "If a name is unclear, ask Können Sie das bitte wiederholen? or Können Sie das bitte buchstabieren? Practise a short chosen name; alphabet support is available.",
+          "examples": [
+            "Können Sie das bitte wiederholen?"
+          ]
+        },
+        {
+          "targetIds": [
+            "name-noun"
+          ],
+          "explanation": "Learn nouns with their dictionary article and plural: der Name, die Namen. This does not establish that you can use every inflected form.",
+          "examples": [
+            "Mein Name ist Leo."
+          ]
+        },
+        {
+          "targetIds": [
+            "greeting",
+            "formal-address"
+          ],
+          "explanation": "Use a greeting suited to the situation. Use du with a friend and Sie for this formal role-play. In a formal name question, use heißen Sie. Real-world address preferences can vary.",
+          "examples": [
+            "Guten Morgen! Wie heißen Sie?",
+            "Hallo! Wie heißt du?",
+            "Auf Wiedersehen!"
+          ]
+        },
+        {
+          "targetIds": [
+            "origin",
+            "languages"
+          ],
+          "explanation": "Origin and current residence are different facts. Use komme aus for origin and spreche for a language. These are introductory chunks; later lessons expand conjugation.",
+          "examples": [
+            "Ich komme aus Indien.",
+            "Ich spreche Hindi."
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewerType": "assistant",
+        "reviewedAt": "2026-11-28",
+        "independentLanguageReview": false,
+        "notes": [
+          "Assistant-authored examples and answer keys checked; independent language review pending.",
+          "Three distinct families now exist for core introductions and new greeting/background blocks.",
+          "Email/phone, alphabet, wider conjugation, wellbeing and pronunciation targets remain incomplete.",
+          "No audio generation or live assessment quality verified."
+        ]
+      }
+    },
+    {
+      "unitId": "a1-time",
+      "teaching": [
+        {
+          "targetIds": [
+            "clock-time",
+            "appointment-day"
+          ],
+          "explanation": "Start with the weekday names and numbers needed in this block. Read a day and time together. Half past ten is halb elf: halfway to eleven. First practise whole hours; show the half-hour explanation before using the third family.",
+          "examples": [
+            "Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag.",
+            "null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf.",
+            "neun Uhr = 09:00; zehn Uhr = 10:00; halb elf = 10:30.",
+            "der Termin (appointment), die Termine; das Treffen (meeting), die Treffen."
+          ]
+        },
+        {
+          "targetIds": [
+            "time-prepositions"
+          ],
+          "explanation": "Use am before the weekday and um before a clock time. A short answer can communicate successfully; it does not automatically demonstrate a full sentence.",
+          "examples": [
+            "Der Termin ist am Dienstag um zehn Uhr.",
+            "Am Samstag um halb elf."
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewerType": "assistant",
+        "reviewedAt": "2026-11-28",
+        "independentLanguageReview": false,
+        "notes": [
+          "Original initial appointment slice only; number range, dates and opening-hour coverage remain incomplete.",
+          "Script/answer-key checks are not audio or model-grading validation."
+        ]
+      }
+    }
+  ]
+}

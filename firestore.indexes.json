@@ -1,0 +1,5 @@
+{ "indexes": [], "fieldOverrides": [
+  { "collectionGroup": "introLessons", "fieldPath": "value", "indexes": [] },
+  { "collectionGroup": "introChats", "fieldPath": "value", "indexes": [] },
+  { "collectionGroup": "blocks", "fieldPath": "value", "indexes": [] }
+] }

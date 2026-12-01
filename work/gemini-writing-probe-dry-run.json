@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-11-29T08:30:54.274713+00:00",
+  "courseVersion": "2026-11-28-draft-2-unit1-81940b5b22944f75",
+  "status": "dry-run",
+  "model": null,
+  "requestsAttempted": 0,
+  "cases": [
+    {
+      "id": "name-natural",
+      "requestBytes": 3873,
+      "status": "prepared-not-run",
+      "maxOutputTokens": 2048
+    },
+    {
+      "id": "name-grammar",
+      "requestBytes": 3875,
+      "status": "prepared-not-run",
+      "maxOutputTokens": 2048
+    }
+  ],
+  "progressWrites": 0,
+  "audioTested": false,
+  "freeTierVerified": false,
+  "note": "Two fictional writing cases only. Does not establish broader grading quality, quota or cost feasibility."
+}
