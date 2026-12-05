@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BookOpen, Headphones, Mic, PenLine, Sprout, Layers3, Check, BookMarked, Pause, Play, Lightbulb, ListChecks, ChevronDown, LogOut, Square, Rabbit, Turtle } from 'lucide-react'
+import { BookOpen, Headphones, Mic, PenLine, Sprout, Layers3, Check, BookMarked, Lightbulb, ListChecks, ChevronDown, LogOut, Square, Rabbit, Turtle } from 'lucide-react'
 import { api, ApiError } from './api'
 import type { Block, Concepts, Home, Unit, Topic, Introduction, TutorMessage } from './types'
 import { AuthGate } from './auth'
@@ -287,30 +287,14 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     if (!block) return
     void perform({ path: `/blocks/${block.id}/${operation}`, body: { requestId: crypto.randomUUID(), expectedVersion: block.version, ...extra }, destination })
   }
-  function resumeSaved(saved: Block) {
-    void perform({ path: `/blocks/${saved.id}/resume`,
-      body: { requestId: crypto.randomUUID(), expectedVersion: saved.version }, destination: 'lesson' })
-  }
   async function navigate(next: string) {
     if (busyRef.current) return
-    if (isLesson && block && !['finished', 'expired'].includes(block.status) && block.phase !== 'complete') {
-      if (busyRef.current) return
-      busyRef.current = true; setBusy(true)
-      try {
-        const b = await api<Block>(`/blocks/${block.id}/pause`, { requestId: crypto.randomUUID(), expectedVersion: block.version, draft: answer })
-        setBlock(b); go(next)
-      } catch (e) { setError((e as Error).message) }
-      finally { busyRef.current = false; setBusy(false) }
-    } else go(next)
+    go(next)
   }
   async function leaveAccount() {
     if (!signOut || busyRef.current) return
     busyRef.current = true; setBusy(true); setError('')
     try {
-      if (isLesson && block && !['finished', 'expired'].includes(block.status) && block.phase !== 'complete') {
-        const saved = await api<Block>(`/blocks/${block.id}/pause`, { requestId: crypto.randomUUID(), expectedVersion: block.version, draft: answer })
-        setBlock(saved)
-      }
       await signOut()
     } catch (e) { setError((e as Error).message) }
     finally { busyRef.current = false; setBusy(false) }
@@ -324,7 +308,6 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   // lock the learner out of every other section.
   const disabled = busy
   const isChecklist = path === '/lessons'
-  const savedLessons = home?.saved ?? []
   const levelTopics = course.filter(unit => unit.level === level).flatMap(unit => unit.topics)
   const masteredTopics = levelTopics.filter(topic => topic.checked).length
   const masteredPercent = levelTopics.length ? Math.round(masteredTopics / levelTopics.length * 100) : 0
@@ -338,11 +321,6 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     <main id="content" className={path === '/' ? 'home' : ''}>
       {error && <div className="error" role="alert"><p>{error}</p><button disabled={busy} onClick={() => pending.current ? void perform(pending.current) : setRefresh(n => n + 1)}>{pending.current ? 'Retry' : 'Reload'}</button></div>}
       {loading ? <p className="loading" role="status">{isIntroduction ? 'Preparing introduction…' : 'Loading…'}</p> : <>
-        {path === '/' && home?.resume && <button className="resume-choice" onClick={() => go(`/lesson/${home.resume!.id}`)} disabled={disabled}>
-          <span className="resume-icon"><Play size={20} fill="currentColor" /></span>
-          <span><strong>Resume saved lesson</strong><small>{home.resume.practiceTopic ? `${home.resume.practiceTopic} · Reading` : home.resume.title}</small></span>
-        </button>}
-        {path === '/' && savedLessons.length > 0 && <section className="saved-lessons" aria-labelledby="saved-heading"><h2 id="saved-heading">Saved practice</h2>{savedLessons.map(saved => <button className="resume-choice saved-choice" key={saved.id} onClick={() => resumeSaved(saved)} disabled={disabled}><span className="resume-icon"><Play size={18} fill="currentColor" /></span><span><strong>{saved.title}</strong><small>{saved.practiceTopic || 'Continue where you stopped'}</small></span></button>)}</section>}
         {path === '/' && busy && <p className="generation-status" role="status">Preparing activity…</p>}
         {path === '/' && <div className="home-actions">
           <button className="wide-choice choice-lessons" onClick={() => section('Lessons')} disabled={disabled}><span className="choice-icon"><Layers3 size={27} strokeWidth={1.8} /></span><span className="choice-name">Start a new lesson</span></button>
@@ -407,7 +385,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
         </section>}
 
         {isLesson && block && <section className="lesson">
-          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span>{!['finished', 'expired'].includes(block.status) && <button className="text-button" disabled={disabled} onClick={() => act('pause', { draft: answer }, 'home')}><Pause size={16} />Save & pause</button>}</div>
+          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span></div>
           {['expired', 'finished'].includes(block.status) ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>{block.status === 'expired' ? 'Lesson expired' : 'Lesson complete'}</h1><button className="primary" onClick={restartCurrent} disabled={disabled}>Start lesson</button></div>
           : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>Lesson complete</h1><p>You finished all {block.total} questions.</p><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button><button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue lesson'}</button></div></div>
           : block.phase === 'reading' && block.reading ? <article className="lesson-panel reading-panel">

@@ -23,6 +23,35 @@ LEVEL_GUIDES = {
 }
 
 
+def fallback_reading(blueprints, context=None):
+    """Return a safe authored passage when provider JSON cannot be validated."""
+    passage = ('Am Montag geht Nila in einen Deutschkurs in Berlin. Vor der Tür trifft sie Alex. '
+               'Sie sagt: „Hallo! Ich heiße Nila.“ Nila wohnt in Bonn und kommt aus Indien. '
+               'Nila spricht Hindi und ein bisschen Deutsch. Alex fragt: „Wie geht es dir?“ '
+               'Nila antwortet: „Gut, danke.“ Die Lehrerin fragt Alex: „Wie heißen Sie?“ '
+               'Nila sagt: „Bitte langsamer.“ Für das Formular notiert Alex die Telefonnummer '
+               'null, eins, zwei, zwei, eins, null und die E-Mail-Adresse mila Punkt rao at example Punkt com. '
+               'Auf dem Blatt steht: der Name. Nach dem Kurs sagt Alex: „Tschüs!“')
+    records = {
+        'greet-read': ('', 'Tschüs', 'Nach dem Kurs sagt Alex: „Tschüs!“'),
+        'residence-read': ('Nila', 'Bonn', 'Nila wohnt in Bonn und kommt aus Indien.'),
+        'language-read': ('Nila', 'Deutsch', 'Nila spricht Hindi und ein bisschen Deutsch.'),
+        'wellbeing-read': ('Nila', 'Gut', 'Nila antwortet: „Gut, danke.“'),
+        'register-read': ('', 'Wie heißen Sie?', 'Die Lehrerin fragt Alex: „Wie heißen Sie?“'),
+        'reference-read': ('', 'Alex', 'Vor der Tür trifft sie Alex.'),
+        'phone-read': ('', 'null, eins, zwei, zwei, eins, null', 'Alex die Telefonnummer null, eins, zwei, zwei, eins, null'),
+        'email-read': ('', 'mila Punkt rao at example Punkt com', 'die E-Mail-Adresse mila Punkt rao at example Punkt com'),
+        'labels-read': ('', 'der Name', 'Auf dem Blatt steht: der Name.'),
+        'repair-read': ('', 'Bitte langsamer', 'Nila sagt: „Bitte langsamer.“'),
+    }
+    questions = []
+    for bp in blueprints:
+        content_id = bp['content']['id']
+        person, answer, evidence = records.get(content_id, ('', 'Hallo', 'Vor der Tür sagt Nila: „Hallo!“'))
+        questions.append({'blueprintId': bp['id'], 'person': person, 'answer': answer, 'evidence': evidence})
+    return validate_reading({'title': 'Im Deutschkurs', 'passage': passage, 'questions': questions}, blueprints, context)
+
+
 def validate_reading(data, blueprints, context=None):
     if not isinstance(data, dict) or set(data) != {'title', 'passage', 'questions'}:
         raise ValueError('Invalid reading structure')
@@ -180,5 +209,12 @@ def generate_reading(blueprints, context=None):
         return result
     except (ValueError, KeyError, IndexError, TypeError) as error:
         LOGGER.warning('Generated reading rejected by bounded validation: %s', error)
-        # No raw provider response, secret, or generated answer key in errors.
-        raise ReadingUnavailable('The passage did not pass the exercise checks. Your progress is safe. Try again.') from None
+        # No raw provider response, secret, or generated answer key is exposed.
+        # Keep the learner moving with a bounded authored passage instead of
+        # turning one malformed provider response into a dead end.
+        try:
+            fallback = fallback_reading(blueprints, context)
+            fallback['fallback'] = True
+            return fallback
+        except (ValueError, KeyError, IndexError, TypeError):
+            raise ReadingUnavailable('The passage did not pass the exercise checks. Your progress is safe. Try again.') from None
