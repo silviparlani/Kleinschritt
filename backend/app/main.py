@@ -32,6 +32,7 @@ class SessionLoginRequest(BaseModel):
 class PlanRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     requestId: UUID
+    regenerate: bool = False
 
 
 class CompleteIntroductionRequest(PlanRequest):
@@ -47,7 +48,7 @@ class ChangeRequest(PlanRequest):
     draft: str = Field(default='', max_length=4000)
     opportunityId: str | None = Field(default=None, max_length=80)
     answers: dict[str, str] = Field(default_factory=dict, max_length=6)
-    audioBase64: str | None = Field(default=None, max_length=2_000_000)
+    audioBase64: str | None = Field(default=None, max_length=8_000_000)
     audioMimeType: str | None = Field(default=None, max_length=40)
 
     @field_validator('answers')
@@ -96,7 +97,7 @@ def create_app(path=None, now=None, testing=False, settings=None, runtime=None):
             if request.headers.get('x-learning-request') != '1':
                 return JSONResponse({'code': 'REQUEST_DENIED', 'safeMessage': 'Reload the app before trying again.'}, status_code=403)
             try:
-                limit = 2_100_000 if request.url.path.endswith('/submit') else 12000
+                limit = 8_500_000 if request.url.path.endswith('/submit') else 12000
                 too_large = int(request.headers.get('content-length', '0')) > limit
             except ValueError:
                 too_large = True

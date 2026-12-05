@@ -88,8 +88,8 @@ def grade_audio_response(blueprint, audio_base64, mime_type):
         raw = base64.b64decode(audio_base64, validate=True)
     except (ValueError, TypeError):
         raise AssessmentUnavailable('The recording could not be read. Try recording again.') from None
-    if not 200 <= len(raw) <= 1_500_000:
-        raise AssessmentUnavailable('Record a short answer of up to 30 seconds.')
+    if not 200 <= len(raw) <= 6_000_000:
+        raise AssessmentUnavailable('This recording is too large. Try a shorter response.')
     _, payload = _contract(blueprint)
     payload['audioNote'] = 'The following inline audio is the learner response.'
     instructions = (

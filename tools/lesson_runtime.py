@@ -17,7 +17,7 @@ def learner_payload(blueprint, turn=0):
     if blueprint['skill'] == 'speaking':
         require(type(turn) is int and 0 <= turn < content['exchanges'], 'Invalid speaking turn')
         result.update(turn=turn, exchanges=content['exchanges'], tutorPrompt=content['tutorPrompts'][turn])
-    if blueprint['skill'] in {'listening', 'speaking'}:
+    if blueprint['skill'] == 'listening':
         result['audioRequired'] = True
     if blueprint['assessment'] == 'deterministic':
         result['responseKeys'] = list(dict.fromkeys(q['responseKey'] for q in content['questions']))
@@ -47,7 +47,10 @@ def grade_fixed(blueprint, answers, *, assisted=False):
         raw = answers.get(question['responseKey'], '')
         value = normalise(raw, question['normalisation'])
         accepted = {normalise(a, question['normalisation']) for a in question['acceptedAnswers']}
-        outcome = 'notObserved' if not raw.strip() else 'correct' if value in accepted else question['unmatchedOutcome']
+        reading_phrase = blueprint['content'].get('id', '').endswith('-read')
+        outcome = ('notObserved' if not raw.strip() else
+                   'correct' if value in accepted or (reading_phrase and any(item in value for item in accepted))
+                   else question['unmatchedOutcome'])
         observations.append({'targetId': question['targetId'], 'facet': question['facet'],
             'skill': blueprint['skill'], 'outcome': outcome, 'assisted': assisted})
     return observations

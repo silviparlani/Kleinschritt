@@ -179,9 +179,9 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
       if (!(e instanceof ApiError) || !['CONNECTION', 'STORE_CONFLICT', 'READING_UNAVAILABLE'].includes(e.code)) pending.current = null
     } finally { setBusy(false); busyRef.current = false }
   }
-  function start() { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID() }, destination: 'lesson' }) }
-  function startSkill(skill: string) {
-    void perform({ path: `/practice/${skill}/plan`, body: { requestId: crypto.randomUUID() }, destination: 'lesson' })
+  function start(regenerate = false) { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID(), regenerate }, destination: 'lesson' }) }
+  function startSkill(skill: string, regenerate = false) {
+    void perform({ path: `/practice/${skill}/plan`, body: { requestId: crypto.randomUUID(), regenerate }, destination: 'lesson' })
   }
   function restartCurrent() {
     if (!block || block.skill === 'reading') start()
@@ -195,7 +195,10 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     // utterances can silently fail. Speak sentence-sized chunks and retry
     // voice selection after voiceschanged when available.
     const chunks = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(chunk => chunk.trim()).filter(Boolean) || [text]
+    let spoken = false
     const speak = () => {
+      if (spoken) return
+      spoken = true
       const voice = window.speechSynthesis.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de'))
       chunks.forEach((chunk, index) => {
         const utterance = new SpeechSynthesisUtterance(chunk)
@@ -204,6 +207,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
         if (index === chunks.length - 1) utterance.onerror = () => setSpeechError('Audio playback failed. Try again or check your phone’s silent mode and volume.')
         window.speechSynthesis.speak(utterance)
       })
+      window.speechSynthesis.resume()
     }
     if (window.speechSynthesis.getVoices().length) speak()
     else {
@@ -246,7 +250,6 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
         setRecordedAudio(blob); setRecordedAudioUrl(url); setRecording(false)
       }
       mediaRecorder.current = recorder; recorder.start(250); setRecording(true)
-      recordingTimer.current = window.setTimeout(stopRecording, 30_000)
     } catch {
       mediaStream.current?.getTracks().forEach(track => track.stop()); mediaStream.current = null
       setRecording(false)
@@ -357,12 +360,13 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
           <div className="lesson-toolbar"><button className="text-button" onClick={() => void navigate('/lessons')}>Back to lessons</button><span>{introduction.level} · Introduction</span></div>
           <article className="lesson-panel introduction-panel">
             <h1 ref={heading} tabIndex={-1}>{introduction.title}</h1>
-            <p>{introduction.lesson.introduction}</p>
+            {introduction.completed && <details className="topic-overview"><summary>Review introduction and progress</summary><div className="topic-progress"><strong>Mastery progress</strong>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><span>{item.label}</span><span>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'} · {item.percent}%</span></div>)}</div><p className="topic-progress-note">Progress updates from your exercise assessments and spaced reviews.</p></details>}
+            <details className="intro-content" open={!introduction.completed}><summary>{introduction.completed ? 'Review lesson content' : 'Lesson content'}</summary><p>{introduction.lesson.introduction}</p>
             <h2>How to use</h2><ul>{introduction.lesson.usage.map((text, i) => <li key={i}>{text}</li>)}</ul>
             <h2>Examples</h2><div className="intro-examples">{introduction.lesson.examples.map((example, i) => <div className="intro-example" key={i}>
               <p lang="de">{example.german}</p><p>{example.english}</p><p className="example-note">{example.note}</p>
             </div>)}</div>
-            <h2>Key notes</h2><ul>{introduction.lesson.notes.map((text, i) => <li key={i}>{text}</li>)}</ul>
+            <h2>Key notes</h2><ul>{introduction.lesson.notes.map((text, i) => <li key={i}>{text}</li>)}</ul></details>
             <div className="actions intro-actions">
               {introduction.completed && introduction.practiceSkills.length
                 ? <button className="primary" disabled={busy} onClick={startTopicPractice}>{busy ? 'Preparing…' : introduction.practiceSkills.includes('reading') ? 'Start reading practice' : 'Start practicing'}</button>
@@ -385,7 +389,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
         </section>}
 
         {isLesson && block && <section className="lesson">
-          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span></div>
+          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span><button className="text-button" disabled={disabled} onClick={() => block.skill === 'reading' ? start(true) : startSkill(block.skill, true)}>Regenerate set</button></div>
           {['expired', 'finished'].includes(block.status) ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>{block.status === 'expired' ? 'Lesson expired' : 'Lesson complete'}</h1><button className="primary" onClick={restartCurrent} disabled={disabled}>Start lesson</button></div>
           : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>Lesson complete</h1><p>You finished all {block.total} questions.</p><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button><button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue lesson'}</button></div></div>
           : block.phase === 'reading' && block.reading ? <article className="lesson-panel reading-panel">
@@ -401,7 +405,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
               <h1 ref={heading} tabIndex={-1}>{block.task?.prompt}</h1>
               {block.reading ? <details className="passage-reference"><summary>Passage</summary><div className="reading-passage" lang="de">{block.reading.passage}</div></details>
                 : block.skill === 'listening' ? <div className="audio-practice"><div><strong>Play audio</strong><small>Listen as many times as you need.</small></div><div className="audio-speed-buttons"><button className="secondary" type="button" onClick={() => playGerman(block.task?.audioText, 1)}><Rabbit size={19} />Normal 1×</button><button className="secondary" type="button" onClick={() => playGerman(block.task?.audioText, .65)}><Turtle size={19} />Slow 0.65×</button></div></div>
-                : block.skill === 'speaking' ? <div className="speaking-prompt"><p lang="de">{block.task?.tutorPrompt}</p><div className="audio-player"><strong>Play audio</strong><div className="audio-speed-buttons"><button className="text-button" type="button" onClick={() => playGerman(block.task?.tutorPrompt, 1)}><Rabbit size={18} />Normal 1×</button><button className="text-button" type="button" onClick={() => playGerman(block.task?.tutorPrompt, .65)}><Turtle size={18} />Slow 0.65×</button></div></div></div>
+                : block.skill === 'speaking' ? <div className="speaking-prompt"><p lang="de">{block.task?.tutorPrompt}</p><small>Respond naturally in two or three sentences.</small></div>
                 : block.task?.stimulus ? <div className="passage" lang="de">{block.task.stimulus}</div> : null}
               {block.phase === 'answering' && <form onSubmit={submitActivity}>
                 {block.assisted && block.teaching && <aside className="hint" role="status"><Lightbulb size={19} /><div><p>{block.teaching.explanation}</p>{block.reading && <p lang="de">{block.teaching.example}</p>}</div></aside>}

@@ -111,21 +111,33 @@ class LearningService:
         # vocabulary practice does not loop over only Sprache and Name.
         gender_template = self.bps['a1-contact-noun-gender']
         plural_template = self.bps['a1-contact-noun-plural']
-        for item in self.spec.get('lexicon', []):
+        for index, item in enumerate(self.spec.get('lexicon', [])):
             key = item['id']
             if key in {'sprache', 'name'}:
                 continue
             target_id = f"noun-item-{key.encode().hex()}"
-            template = plural_template if item.get('plural') else gender_template
+            mode = index % 3
+            template = plural_template if mode == 1 and item.get('plural') else gender_template
             clone = deepcopy(template)
             clone['id'] = f'a1-contact-vocab-{key}'
             clone['content']['id'] = f'vocab-{key}'
             clone['targetRubrics'][0]['targetId'] = target_id
             clone['targetRubrics'][0]['itemKey'] = key
-            clone['content']['prompt'] = (f"Give the plural of {item['form']}." if template is plural_template
-                                          else f"Supply the dictionary article for {item['form'].split(maxsplit=1)[-1]}.")
+            if mode == 1 and item.get('plural'):
+                clone['targetRubrics'][0]['facet'] = clone['content']['questions'][0]['facet'] = 'plural'
+                prompt = f"Give the plural of {item['form']}."
+                accepted = item['plural']
+            elif mode == 2:
+                clone['targetRubrics'][0]['facet'] = clone['content']['questions'][0]['facet'] = 'meaning'
+                prompt = f"What does {item['form']} mean?"
+                accepted = item['meaning']
+            else:
+                clone['targetRubrics'][0]['facet'] = clone['content']['questions'][0]['facet'] = 'gender'
+                prompt = f"Supply the dictionary article for {item['form'].split(maxsplit=1)[-1]}."
+                accepted = item['form'].split()[0]
+            clone['content']['prompt'] = prompt
             clone['content']['questions'][0]['prompt'] = clone['content']['prompt']
-            clone['content']['questions'][0]['acceptedAnswers'] = [item['plural'] if template is plural_template else item['form'].split()[0]]
+            clone['content']['questions'][0]['acceptedAnswers'] = [accepted]
             clone['content']['serverOnly']['acceptedAnswers'] = clone['content']['questions'][0]['acceptedAnswers']
             self.bps[clone['id']] = clone
             self.skill_pools['vocabulary'].append(clone)
@@ -323,7 +335,11 @@ class LearningService:
         if skill == 'listening':
             listening_ids = {bp['id'] for bp in self.skill_pools['listening']}
             completed = sum(attempt['blueprintId'] in listening_ids for attempt in tx.all('attempts'))
-            block['audioStage'] = 0 if completed < 4 else 1 if completed < 10 else 2
+            difficulty_stage = 0 if completed < 4 else 1 if completed < 10 else 2
+            # Avoid replaying the identical opening clip on every new block;
+            # difficulty still rises with practice, while the authored
+            # variants rotate within that level.
+            block['audioStage'] = min(2, max(difficulty_stage, int(bid.replace('-', '')[:4], 16) % 3))
         self.introduce_targets(tx, self.blueprint(block))
         tx.put('blocks', bid, block)
         profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
@@ -390,14 +406,15 @@ class LearningService:
                         raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
                     return self.public_block(self.get_block(tx, previous['blockId']))
                 current = self.current(tx)
-                if (operation == 'plan-reading' and current and current.get('kind') == 'generated-reading'
+                if (operation == 'plan-reading' and current and not body.get('regenerate') and current.get('kind') == 'generated-reading'
                         and current.get('topicId') == requested_topic_id):
                     needs_generation = False
                 else:
                     needs_generation = True
                 if operation == 'continue':
                     old = self.get_block(tx, bid)
-                    if old['version'] != body['expectedVersion'] or old['status'] in {'expired', 'finished'} or old['phase'] != 'complete':
+                    final_feedback = old['phase'] == 'feedback' and old['cursor'] + 1 == len(old['blueprintIds'])
+                    if old['version'] != body['expectedVersion'] or old['status'] in {'expired', 'finished'} or (old['phase'] != 'complete' and not final_feedback):
                         raise AppError('INVALID_STEP', 'Reload this lesson before continuing.')
                 if requested_topic_id:
                     topic, _ = self.introduction_topic(requested_topic_id)
@@ -451,7 +468,7 @@ class LearningService:
                 return self.public_block(self.get_block(tx, previous['blockId']))
             if operation in {'plan', 'plan-reading', 'plan-skill'}:
                 block = self.current(tx)
-                if operation == 'plan-skill' and block and (block.get('kind') != 'skill-practice' or block.get('skill') != body['skill']):
+                if operation == 'plan-skill' and block and (body.get('regenerate') or block.get('kind') != 'skill-practice' or block.get('skill') != body['skill']):
                     block.update(status='paused', version=block['version'] + 1)
                     tx.put('blocks', block['id'], block)
                     block = None
@@ -483,6 +500,8 @@ class LearningService:
                     profile['currentBlockId'] = block['id']
                     tx.put('profiles', self.owner_id, profile)
                 elif operation == 'continue':
+                    if block['phase'] == 'feedback' and block['cursor'] + 1 == len(block['blueprintIds']):
+                        block['phase'] = 'complete'
                     if block['phase'] != 'complete' or block.get('continuedTo'):
                         raise AppError('NOT_COMPLETE', 'Finish this small block before continuing.')
                     next_block = (self.new_skill_block(tx, block['skill']) if block.get('kind') == 'skill-practice'
@@ -626,11 +645,23 @@ class LearningService:
     def introduction_view(self, tx, topic, unit):
         lesson = tx.get('introLessons', topic['id'])
         chat = tx.get('introChats', topic['id'])
+        topic_targets = set(topic.get('targetIds', []))
+        progress = []
+        for skill, pool in self.skill_pools.items():
+            relevant = [rule for bp in pool for rule in bp['targetRubrics'] if rule['targetId'] in topic_targets]
+            keys = {identity(rule['targetId'], rule['facet'], skill) for rule in relevant}
+            states = [tx.get('targets', key) for key in keys]
+            mastered = sum(bool(state and state.get('state') == 'secure-for-now') for state in states)
+            progress.append({'skill': skill, 'label': 'Vocabulary' if skill == 'vocabulary' else skill.title(),
+                             'state': 'mastered' if states and mastered == len(states) else
+                             'in-progress' if any(state and state.get('state') != 'introduced' for state in states) else 'not-started',
+                             'percent': round(mastered / len(states) * 100) if states else 0})
         return {'topicId': topic['id'], 'title': topic['label'], 'level': topic['level'], 'unitTitle': unit['title'],
                 'completed': bool(tx.get('topicIntroductions', topic['id'])),
                 'practiceSkills': [skill for skill, pool in self.skill_pools.items()
                                    if any(any(rule['targetId'] in set(topic.get('targetIds', []))
                                               for rule in bp['targetRubrics']) for bp in pool)],
+                'progress': progress,
                 'lesson': {key: lesson[key] for key in ('id', 'introduction', 'usage', 'examples', 'notes')} if lesson else None,
                 'messages': chat['messages'] if chat and lesson and chat['lessonId'] == lesson['id'] else []}
 

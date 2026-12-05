@@ -21,6 +21,7 @@ export type TutorMessage = { role: 'user' | 'assistant'; text: string }
 export type Introduction = {
   topicId: string; title: string; level: string; unitTitle: string; completed: boolean;
   practiceSkills: string[];
+  progress: { skill: string; label: string; state: string; percent: number }[];
   lesson: { id: string; introduction: string; usage: string[];
     examples: { german: string; english: string; note: string }[]; notes: string[] } | null;
   messages: TutorMessage[];
