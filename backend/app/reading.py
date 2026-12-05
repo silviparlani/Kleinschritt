@@ -51,7 +51,14 @@ def validate_reading(data, blueprints, context=None):
             raise ValueError('Undeclared or duplicate question')
         if len(q['person']) > 60 or len(q['answer']) > 180 or len(q['evidence']) > 600:
             raise ValueError('Question too long')
-        if normalise(q['answer'], 'text') not in normalise(q['evidence'], 'text') or q['evidence'] not in passage:
+        # Providers sometimes normalize smart quotes/whitespace or return a
+        # sentence with surrounding punctuation changed. Compare normalized
+        # text as well as the exact form so valid generated exercises are not
+        # discarded solely for formatting differences.
+        normalized_answer = normalise(q['answer'], 'text')
+        normalized_evidence = normalise(q['evidence'], 'text')
+        normalized_passage = normalise(passage, 'text')
+        if normalized_answer not in normalized_evidence or normalized_evidence not in normalized_passage:
             raise ValueError('Answer must be supported by an exact passage quote')
         content_id = expected[bid]['content']['id']
         answer, evidence, person = q['answer'], q['evidence'], q['person'].strip()
@@ -99,7 +106,7 @@ def validate_reading(data, blueprints, context=None):
         adapted[bid] = bp
         seen.add(bid)
     return {'title': data['title'].strip(), 'passage': passage.strip(), 'source': 'generated',
-            'level': 'A1–A2', 'schemaVersion': 2, 'blueprints': adapted}
+        'level': (context or {}).get('level', 'A1'), 'schemaVersion': 2, 'blueprints': adapted}
 
 
 def generate_reading(blueprints, context=None):
@@ -109,7 +116,7 @@ def generate_reading(blueprints, context=None):
     question_schema = {'type': 'object', 'properties': {name: {'type': 'string'} for name in ('blueprintId', 'person', 'answer', 'evidence')},
                        'required': ['blueprintId', 'person', 'answer', 'evidence'], 'additionalProperties': False}
     question_count = len(blueprints)
-    if not 1 <= question_count <= 5:
+    if not 1 <= question_count <= 10:
         raise ReadingUnavailable('This practice set is not ready yet.')
     context = context or {'mode': 'general', 'level': 'A1', 'topicTitle': 'Everyday introductions'}
     level = context.get('level', 'A1')

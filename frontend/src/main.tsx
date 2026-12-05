@@ -190,16 +190,26 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   function playGerman(text?: string, rate = 1) {
     if (!text || !('speechSynthesis' in window)) { setSpeechError('Audio playback is not available in this browser.'); return }
     window.speechSynthesis.cancel()
-    const spokenText = rate < 1 ? text.split(/\s+/).reduce<string[]>((groups, word, index) => {
-      const group = Math.floor(index / 3)
-      groups[group] = groups[group] ? `${groups[group]} ${word}` : word
-      return groups
-    }, []).join(', ') : text
-    const utterance = new SpeechSynthesisUtterance(spokenText)
-    utterance.lang = 'de-DE'; utterance.rate = rate
-    const voice = window.speechSynthesis.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de'))
-    if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
+    setSpeechError('')
+    // iOS may not have populated its voice list on first render, and long
+    // utterances can silently fail. Speak sentence-sized chunks and retry
+    // voice selection after voiceschanged when available.
+    const chunks = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(chunk => chunk.trim()).filter(Boolean) || [text]
+    const speak = () => {
+      const voice = window.speechSynthesis.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de'))
+      chunks.forEach((chunk, index) => {
+        const utterance = new SpeechSynthesisUtterance(chunk)
+        utterance.lang = 'de-DE'; utterance.rate = rate
+        if (voice) utterance.voice = voice
+        if (index === chunks.length - 1) utterance.onerror = () => setSpeechError('Audio playback failed. Try again or check your phone’s silent mode and volume.')
+        window.speechSynthesis.speak(utterance)
+      })
+    }
+    if (window.speechSynthesis.getVoices().length) speak()
+    else {
+      window.speechSynthesis.addEventListener('voiceschanged', speak, { once: true })
+      window.setTimeout(speak, 250)
+    }
   }
   function stopRecording() {
     if (recordingTimer.current !== null) window.clearTimeout(recordingTimer.current)
@@ -399,7 +409,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
         {isLesson && block && <section className="lesson">
           <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span>{!['finished', 'expired'].includes(block.status) && <button className="text-button" disabled={disabled} onClick={() => act('pause', { draft: answer }, 'home')}><Pause size={16} />Save & pause</button>}</div>
           {['expired', 'finished'].includes(block.status) ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>{block.status === 'expired' ? 'Lesson expired' : 'Lesson complete'}</h1><button className="primary" onClick={restartCurrent} disabled={disabled}>Start lesson</button></div>
-          : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>Lesson complete</h1><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button><button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue'}</button></div></div>
+          : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>Lesson complete</h1><p>You finished all {block.total} questions.</p><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button><button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue lesson'}</button></div></div>
           : block.phase === 'reading' && block.reading ? <article className="lesson-panel reading-panel">
             <h1 ref={heading} tabIndex={-1} lang="de">{block.reading.title}</h1>
             <div className="reading-passage" lang="de">{block.reading.passage}</div>

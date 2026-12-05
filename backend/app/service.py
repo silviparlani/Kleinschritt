@@ -94,7 +94,11 @@ class LearningService:
         self.spec = spec
         self.bps = {b['id']: b for b in self.course['blueprints']}
         self.targets = {t['id']: t for t in self.course['targets']}
-        self.pool = [self.bps['a1-contact-' + key] for key in TEACHING]
+        # Keep the authored teaching subset for inline explanations, but make
+        # the reading practice pool use every A1 reading exercise. This gives
+        # generated passages enough distinct assessment slots for a full lesson.
+        self.pool = [bp for bp in self.course['blueprints']
+                     if bp['id'].startswith('a1-contact-') and bp['kind'] == 'practice' and bp['skill'] == 'reading']
         self.skill_pools = {
             skill: [bp for bp in self.course['blueprints']
                     if bp['id'].startswith('a1-contact-') and bp['kind'] == 'practice' and bp['skill'] == skill]
@@ -241,6 +245,13 @@ class LearningService:
                     break
             if len(selected) == count:
                 break
+        # Some skills (notably vocabulary) intentionally have a small
+        # canonical exercise set. Fill the rest with spaced repeats rather
+        # than presenting “practice unavailable”; each attempt still gets its
+        # own cursor, review event, and mastery evidence.
+        if selected and len(selected) < count:
+            for index in range(count - len(selected)):
+                selected.append(selected[index % len(selected)])
         reason = ('A due review comes first.' if selected and selected[0] in due_ids else
                   'A small next step in this skill.' if new_ids else
                   'Revisit familiar material to strengthen recall.')
@@ -249,7 +260,7 @@ class LearningService:
     def topic_reading_blueprints(self, topic):
         targets = set(topic.get('targetIds', []))
         return [blueprint for blueprint in self.pool
-                if any(rule['targetId'] in targets for rule in blueprint['targetRubrics'])][:5]
+                if any(rule['targetId'] in targets for rule in blueprint['targetRubrics'])]
 
     def new_block(self, tx, session_id=None, reading=None):
         ids, reason = self.pick(tx)
@@ -269,7 +280,9 @@ class LearningService:
         return block
 
     def new_skill_block(self, tx, skill):
-        count = 2 if skill in {'listening', 'vocabulary'} else 1
+        # A normal lesson is a meaningful practice set. The UI can still use
+        # “Make lesson shorter” to trim it to three items when needed.
+        count = 10
         ids, reason = self.pick_skill(tx, skill, count)
         if not ids:
             raise AppError('PRACTICE_NOT_READY', 'This practice section has no exercises yet.')
@@ -474,7 +487,10 @@ class LearningService:
                 elif operation == 'smaller':
                     if block['phase'] not in {'reading', 'teaching', 'answering', 'feedback'}:
                         raise AppError('INVALID_STEP', 'This block is already complete.')
-                    block['blueprintIds'] = block['blueprintIds'][:block['cursor']+1]
+                    # Keep the shortened lesson predictable: three questions
+                    # total, while preserving the current question if the
+                    # learner already started the set.
+                    block['blueprintIds'] = block['blueprintIds'][:max(3, block['cursor'] + 1)]
                 elif operation == 'hint':
                     if block['phase'] != 'answering':
                         raise AppError('INVALID_STEP', 'Hints are available while answering.')
@@ -584,7 +600,9 @@ class LearningService:
         chat = tx.get('introChats', topic['id'])
         return {'topicId': topic['id'], 'title': topic['label'], 'level': topic['level'], 'unitTitle': unit['title'],
                 'completed': bool(tx.get('topicIntroductions', topic['id'])),
-                'practiceSkills': ['reading'] if self.topic_reading_blueprints(topic) else [],
+                'practiceSkills': [skill for skill, pool in self.skill_pools.items()
+                                   if any(any(rule['targetId'] in set(topic.get('targetIds', []))
+                                              for rule in bp['targetRubrics']) for bp in pool)],
                 'lesson': {key: lesson[key] for key in ('id', 'introduction', 'usage', 'examples', 'notes')} if lesson else None,
                 'messages': chat['messages'] if chat and lesson and chat['lessonId'] == lesson['id'] else []}
 
