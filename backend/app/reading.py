@@ -41,7 +41,7 @@ def validate_reading(data, blueprints, context=None):
         raise ValueError('Missing questions')
     expected = {b['id']: b for b in blueprints}
     seen, adapted = set(), {}
-    for q in questions:
+    for question_index, q in enumerate(questions):
         if not isinstance(q, dict) or set(q) != {'blueprintId', 'person', 'answer', 'evidence'}:
             raise ValueError('Invalid question fields')
         if not all(isinstance(v, str) for v in q.values()) or not all(q[k].strip() for k in ('blueprintId', 'answer', 'evidence')):
@@ -58,6 +58,17 @@ def validate_reading(data, blueprints, context=None):
         normalized_answer = normalise(q['answer'], 'text')
         normalized_evidence = normalise(q['evidence'], 'text')
         normalized_passage = normalise(passage, 'text')
+        # Repair a common provider mistake: it returns a valid answer but an
+        # evidence sentence with slightly paraphrased punctuation/spacing.
+        # Use the passage's own sentence containing the answer so assessment
+        # remains grounded in text the learner actually saw.
+        if normalized_answer in normalized_passage and normalized_evidence not in normalized_passage:
+            sentences = re.split(r'(?<=[.!?])\s+', passage.strip())
+            matching = [sentence for sentence in sentences
+                        if normalized_answer in normalise(sentence, 'text')]
+            if matching:
+                q['evidence'] = matching[0]
+                normalized_evidence = normalise(q['evidence'], 'text')
         if normalized_answer not in normalized_evidence or normalized_evidence not in normalized_passage:
             raise ValueError('Answer must be supported by an exact passage quote')
         content_id = expected[bid]['content']['id']
@@ -93,12 +104,23 @@ def validate_reading(data, blueprints, context=None):
             if 'langsamer' not in answer.lower():
                 raise ValueError('Answer must request slower speech')
             prompt = 'Which phrase asks someone to speak more slowly?'
+        elif content_id == 'phone-read':
+            prompt = 'Which phone number or digit sequence is mentioned?'
+        elif content_id == 'email-read':
+            prompt = 'Which email address or address detail is mentioned?'
+        elif content_id == 'labels-read':
+            prompt = 'Which label or short written detail appears in the passage?'
         else:
             raise ValueError('Unsupported reading target')
         bp = deepcopy(expected[bid])
         # Keep canonical target/facet and variant-family identities. Model output
         # cannot introduce targets, award mastery or inflate family diversity.
-        bp['content']['prompt'] = prompt + ' Copy a short word or phrase from the passage.'
+        variants = (
+            ' Copy a short word or phrase from the passage.',
+            ' Find the exact word or phrase in the passage that answers this.',
+            ' Answer using a short phrase from the passage and explain what it refers to.'
+        )
+        bp['content']['prompt'] = prompt + variants[question_index % len(variants)]
         bp['content']['stimulus'] = passage
         bp['content']['serverOnly'] = {'acceptedAnswers': [q['answer']], 'evidence': q['evidence']}
         for question in bp['content']['questions']:

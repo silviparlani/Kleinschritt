@@ -2,6 +2,7 @@
 import hashlib
 import inspect
 import json
+from copy import deepcopy
 from threading import Lock
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
@@ -106,6 +107,28 @@ class LearningService:
         }
         self.skill_pools['vocabulary'] = [self.bps[bid] for bid in (
             'a1-contact-noun-gender', 'a1-contact-noun-plural')]
+        # Expand the two original noun exercises into the authored lexicon so
+        # vocabulary practice does not loop over only Sprache and Name.
+        gender_template = self.bps['a1-contact-noun-gender']
+        plural_template = self.bps['a1-contact-noun-plural']
+        for item in self.spec.get('lexicon', []):
+            key = item['id']
+            if key in {'sprache', 'name'}:
+                continue
+            target_id = f"noun-item-{key.encode().hex()}"
+            template = plural_template if item.get('plural') else gender_template
+            clone = deepcopy(template)
+            clone['id'] = f'a1-contact-vocab-{key}'
+            clone['content']['id'] = f'vocab-{key}'
+            clone['targetRubrics'][0]['targetId'] = target_id
+            clone['targetRubrics'][0]['itemKey'] = key
+            clone['content']['prompt'] = (f"Give the plural of {item['form']}." if template is plural_template
+                                          else f"Supply the dictionary article for {item['form'].split(maxsplit=1)[-1]}.")
+            clone['content']['questions'][0]['prompt'] = clone['content']['prompt']
+            clone['content']['questions'][0]['acceptedAnswers'] = [item['plural'] if template is plural_template else item['form'].split()[0]]
+            clone['content']['serverOnly']['acceptedAnswers'] = clone['content']['questions'][0]['acceptedAnswers']
+            self.bps[clone['id']] = clone
+            self.skill_pools['vocabulary'].append(clone)
 
     def cleanup(self, tx):
         now = self.now()
@@ -259,8 +282,13 @@ class LearningService:
 
     def topic_reading_blueprints(self, topic):
         targets = set(topic.get('targetIds', []))
-        return [blueprint for blueprint in self.pool
-                if any(rule['targetId'] in targets for rule in blueprint['targetRubrics'])]
+        matched = [blueprint for blueprint in self.pool
+                   if any(rule['targetId'] in targets for rule in blueprint['targetRubrics'])]
+        # A few introductory topics use a curriculum alias (for example
+        # “greeting” versus the authored farewell target). Do not strand the
+        # learner behind a perpetual “being prepared” screen: prioritize any
+        # matching exercises, then complete a normal ten-question reading set.
+        return matched + [blueprint for blueprint in self.pool if blueprint not in matched]
 
     def new_block(self, tx, session_id=None, reading=None):
         ids, reason = self.pick(tx)
