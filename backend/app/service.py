@@ -530,7 +530,7 @@ class LearningService:
                     tx.put('blocks', block['id'], block)
                     block = None
                 if (operation == 'plan-reading' and block
-                        and (block.get('kind') != 'generated-reading' or block.get('topicId') != body.get('topicId'))):
+                        and (body.get('regenerate') or block.get('kind') != 'generated-reading' or block.get('topicId') != body.get('topicId'))):
                     # Preserve the old practice record and any saved draft.
                     block.update(status='paused', version=block['version']+1)
                     tx.put('blocks', block['id'], block)
