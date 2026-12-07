@@ -1,5 +1,6 @@
 """One bounded generation call for an original passage and scoped questions."""
 import json
+import hashlib
 import logging
 import re
 from copy import deepcopy
@@ -32,6 +33,15 @@ def fallback_reading(blueprints, context=None):
                'Nila sagt: „Bitte langsamer.“ Für das Formular notiert Alex die Telefonnummer '
                'null, eins, zwei, zwei, eins, null und die E-Mail-Adresse mila Punkt rao at example Punkt com. '
                'Auf dem Blatt steht: der Name. Nach dem Kurs sagt Alex: „Tschüs!“')
+    variants = [
+        ' Am Ende schreibt Nila die neuen Wörter in ihr Heft.',
+        ' Danach trinken Nila und Alex zusammen einen Kaffee.',
+        ' Vor dem Heimweg verabschieden sich beide freundlich.',
+    ]
+    seed = str((context or {}).get('variantSeed', ''))
+    if seed:
+        digest = hashlib.sha256(seed.encode()).digest()
+        passage += variants[int.from_bytes(digest[:2], 'big') % len(variants)]
     records = {
         'greet-read': ('', 'Tschüs', 'Nach dem Kurs sagt Alex: „Tschüs!“'),
         'residence-read': ('Nila', 'Bonn', 'Nila wohnt in Bonn und kommt aus Indien.'),
@@ -49,7 +59,10 @@ def fallback_reading(blueprints, context=None):
         content_id = bp['content']['id']
         person, answer, evidence = records.get(content_id, ('', 'Hallo', 'Vor der Tür sagt Nila: „Hallo!“'))
         questions.append({'blueprintId': bp['id'], 'person': person, 'answer': answer, 'evidence': evidence})
-    return validate_reading({'title': 'Im Deutschkurs', 'passage': passage, 'questions': questions}, blueprints, context)
+    title = 'Im Deutschkurs'
+    if seed:
+        title += f' · Set {int.from_bytes(seed.encode()[:2], "little") % 3 + 1}'
+    return validate_reading({'title': title, 'passage': passage, 'questions': questions}, blueprints, context)
 
 
 def validate_reading(data, blueprints, context=None):
@@ -178,6 +191,7 @@ def generate_reading(blueprints, context=None):
               'required': ['title', 'passage', 'questions'], 'additionalProperties': False}
     instructions = (
         f'Write an ORIGINAL coherent German reading passage at CEFR {level}. '
+        f'Use generation variation marker {context.get("variantSeed", "default")} to create a fresh scenario and wording; do not reuse a previous set. '
         f'Use {guide["minWords"]}–{guide["maxWords"]} words in 2–4 short paragraphs. {guide["instruction"]} '
         f'The exercise focus is “{topic_title}”. Keep every assessed fact relevant to that focus. '
         'Create a small narrative or practical exchange set in everyday life in Germany, not a list of unrelated examples. '

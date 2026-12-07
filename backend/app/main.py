@@ -33,6 +33,7 @@ class PlanRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     requestId: UUID
     regenerate: bool = False
+    topicId: str | None = Field(default=None, max_length=160)
 
 
 class CompleteIntroductionRequest(PlanRequest):

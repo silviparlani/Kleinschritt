@@ -203,6 +203,8 @@ class LearningService:
 
     def public_block(self, block):
         result = {k: block[k] for k in ('id', 'sessionId', 'version', 'status', 'phase', 'cursor', 'draft', 'reason', 'expiresAt')}
+        if block.get('topicId'):
+            result['topicId'] = block['topicId']
         skill = block.get('skill', 'reading')
         titles = {'reading': 'Reading practice', 'listening': 'Listening practice',
                   'writing': 'Writing practice', 'speaking': 'Speaking practice',
@@ -260,7 +262,7 @@ class LearningService:
         profile = tx.get('profiles', self.owner_id) or {}
         bid = profile.get('currentBlockId')
         block = tx.get('blocks', bid) if bid else None
-        if block and block['status'] in {'active', 'paused'} and block['curriculumVersion'] == self.course['version']:
+        if block and block['status'] in {'active', 'paused'} and block['phase'] != 'complete' and block['curriculumVersion'] == self.course['version']:
             return block
         return None
 
@@ -480,7 +482,7 @@ class LearningService:
                 else:
                     ids, _ = self.pick(tx, count=5)
             context = {'mode': 'topic' if requested_topic_id else 'general', 'level': 'A1',
-                       'topicTitle': 'Everyday introductions'}
+                       'topicTitle': 'Everyday introductions', 'variantSeed': body['requestId']}
             if requested_topic_id:
                 topic, _ = self.introduction_topic(requested_topic_id)
                 context.update(level=topic['level'], topicId=topic['id'], topicTitle=topic['label'])
@@ -627,6 +629,11 @@ class LearningService:
         for row in rows:
             key = identity(row['targetId'], row['facet'], row['skill'])
             state = tx.get('targets', key)
+            if not state:
+                state = {'id': key, 'ownerId': self.owner_id, 'targetId': row['targetId'],
+                         'facet': row['facet'], 'skill': row['skill'],
+                         'introducedAt': now.isoformat(), 'review': introduced(now),
+                         'state': 'introduced', 'evidence': []}
             observation = dict(row, attemptId=attempt_id, createdAt=now.isoformat(), studyDay=study_day(now),
                                variantFamilyId=bp['variantFamilyId'], rubricVersion='1')
             state['review'], reason = schedule(state['review'], row['outcome'], row['assisted'], now)

@@ -3,6 +3,7 @@ export type Feedback = { title: string; message: string; example: string; assist
 export type Block = {
   id: string; sessionId: string; version: number; status: string; phase: Phase;
   cursor: number; total: number; completed: number; draft: string; title: string;
+  topicId?: string;
   skill: 'reading' | 'listening' | 'writing' | 'speaking' | 'vocabulary';
   estimatedMinutes: number; reason: string; hasMore: boolean; opportunityId?: string;
   practiceTopic?: string; practiceLevel?: string;

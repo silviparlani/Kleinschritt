@@ -172,6 +172,10 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     try {
       const b = await api<Block>(request.path, request.body)
       pending.current = null; setBlock(b); setAnswer(b.draft)
+      if (request.path.endsWith('/submit') && b.phase === 'feedback' && b.feedback?.tone === 'success') {
+        const next = await api<Block>(`/blocks/${b.id}/advance`, { requestId: crypto.randomUUID(), expectedVersion: b.version })
+        setBlock(next); setAnswer(next.draft)
+      }
       if (request.destination === 'home') { go('/'); setRefresh(n => n + 1) }
       else go(`/lesson/${b.id}`)
     } catch (e) {
@@ -179,7 +183,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
       if (!(e instanceof ApiError) || !['CONNECTION', 'STORE_CONFLICT', 'READING_UNAVAILABLE'].includes(e.code)) pending.current = null
     } finally { setBusy(false); busyRef.current = false }
   }
-  function start(regenerate = false) { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID(), regenerate }, destination: 'lesson' }) }
+  function start(regenerate = false) { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID(), regenerate, ...(block?.topicId ? { topicId: block.topicId } : {}) }, destination: 'lesson' }) }
   function startSkill(skill: string, regenerate = false) {
     void perform({ path: `/practice/${skill}/plan`, body: { requestId: crypto.randomUUID(), regenerate }, destination: 'lesson' })
   }
@@ -360,7 +364,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
           <div className="lesson-toolbar"><button className="text-button" onClick={() => void navigate('/lessons')}>Back to lessons</button><span>{introduction.level} · Introduction</span></div>
           <article className="lesson-panel introduction-panel">
             <h1 ref={heading} tabIndex={-1}>{introduction.title}</h1>
-            {introduction.completed && <details className="topic-overview"><summary>Review introduction and progress</summary><div className="topic-progress"><strong>Mastery progress</strong>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><span>{item.label}</span><span>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'} · {item.percent}%</span></div>)}</div><p className="topic-progress-note">Progress updates from your exercise assessments and spaced reviews.</p></details>}
+            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<p className="topic-progress-note">Each bar is the percentage of this topic’s assessed targets and skill facets currently marked secure through independent answers and spaced reviews.</p></section>}
             <details className="intro-content" open={!introduction.completed}><summary>{introduction.completed ? 'Review lesson content' : 'Lesson content'}</summary><p>{introduction.lesson.introduction}</p>
             <h2>How to use</h2><ul>{introduction.lesson.usage.map((text, i) => <li key={i}>{text}</li>)}</ul>
             <h2>Examples</h2><div className="intro-examples">{introduction.lesson.examples.map((example, i) => <div className="intro-example" key={i}>
@@ -419,7 +423,17 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
                 <div className="draft-status">{answer && answer !== block.draft ? 'Unsaved draft' : block.draft ? 'Draft saved' : '\u00a0'}</div>
                 <div className="actions"><button className="primary" disabled={disabled || recording || (!answer.trim() && !recordedAudio)} type="submit">{busy ? 'Checking…' : 'Check'}</button>{block.teaching && <button className="text-button" type="button" disabled={disabled || block.assisted} onClick={() => act('hint')}><Lightbulb size={17} />Hint</button>}</div>
               </form>}
-              {block.phase === 'feedback' && block.feedback && <div className="feedback" role="status"><h2>{block.feedback.tone === 'success' ? <><Check size={20} />Correct</> : block.feedback.title}</h2><p>{block.feedback.message}</p>{block.feedback.example && <p className="feedback-example" lang="de">{block.feedback.example}</p>}{block.feedback.assisted && <small>Supported practice</small>}<div className="actions"><button className="primary" disabled={disabled} onClick={() => act(block.hasMore ? 'advance' : 'continue')}>{block.hasMore ? 'Next' : 'Continue lesson'}</button>{!block.hasMore && <button className="secondary" disabled={disabled} onClick={() => act('finish', {}, 'home')}>Finish</button>}</div></div>}
+              {block.phase === 'feedback' && block.feedback && <div className="feedback" role="status">
+                <h2>{block.feedback.tone === 'success' ? <><Check size={20} />Correct</> : block.feedback.title}</h2>
+                <p>{block.feedback.message}</p>
+                {block.feedback.example && <p className="feedback-example" lang="de">{block.feedback.example}</p>}
+                {block.feedback.assisted && <small>Supported practice</small>}
+                {block.feedback.tone !== 'success' && <div className="actions">
+                  <button className="primary" disabled={disabled} onClick={() => act(block.hasMore ? 'advance' : 'continue')}>{block.hasMore ? 'Next' : 'Continue lesson'}</button>
+                  {!block.hasMore && <button className="secondary" disabled={disabled} onClick={() => act('finish', {}, 'home')}>Finish</button>}
+                </div>}
+                {block.feedback.tone === 'success' && <small>Moving to the next question…</small>}
+              </div>}
             </>}
             {block.hasMore && <button className="text-button smaller" disabled={disabled} onClick={() => act('smaller')}>Make lesson shorter</button>}
           </div>}

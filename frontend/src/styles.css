@@ -124,6 +124,12 @@ textarea.answer-input { resize: vertical; min-height: 112px; line-height: 1.55; 
 .feedback p { margin: 16px 0; font-size: 1.1rem; }
 .feedback .feedback-example { padding: 12px 15px; background: #edf2e8; border-radius: 5px; }
 .feedback small { display: block; color: var(--muted); margin: 14px 0; }
+.topic-progress-card { margin: 22px 0; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: #f7faf4; }
+.topic-progress-card h2 { margin: 0 0 18px; font-size: 1.15rem; }
+.topic-progress-row { margin: 16px 0; }
+.topic-progress-row .progress-label { margin-bottom: 7px; }
+.topic-progress-row small { display: block; margin-top: 6px; color: var(--muted); }
+.topic-progress-note { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 20px 0 0; }
 .smaller { display: flex; margin-top: 20px; color: var(--muted); }
 .word-list { padding: 0; margin: 0; list-style: none; }
 .word-list li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
