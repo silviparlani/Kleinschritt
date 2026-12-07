@@ -257,6 +257,7 @@ class LearningService:
 
 
     def current(self, tx):
+        profile = tx.get('profiles', self.owner_id) or {}
         bid = profile.get('currentBlockId')
         block = tx.get('blocks', bid) if bid else None
         if block and block['status'] in {'active', 'paused'} and block['curriculumVersion'] == self.course['version']:
@@ -291,7 +292,6 @@ class LearningService:
 
     def pick_skill(self, tx, skill, count):
         pool = self.skill_pools[skill]
-        profile = tx.get('profiles', self.owner_id) or {}
         profile = tx.get('profiles', self.owner_id) or {}
         attempts = tx.all('attempts')
         practiced = {attempt['blueprintId'] for attempt in attempts}
