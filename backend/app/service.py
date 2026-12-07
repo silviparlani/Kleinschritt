@@ -292,6 +292,7 @@ class LearningService:
     def pick_skill(self, tx, skill, count):
         pool = self.skill_pools[skill]
         profile = tx.get('profiles', self.owner_id) or {}
+        profile = tx.get('profiles', self.owner_id) or {}
         attempts = tx.all('attempts')
         practiced = {attempt['blueprintId'] for attempt in attempts}
         states = {record['id']: record for record in tx.all('targets')}
@@ -310,6 +311,22 @@ class LearningService:
         recent = {attempt['blueprintId']: attempt['createdAt'] for attempt in reversed(attempts)}
         consolidation = sorted((bp['id'] for bp in pool), key=lambda bid: recent.get(bid, ''))
         selected = []
+        # Maintenance is a lightweight context list: it contributes at most
+        # two mixed questions and never creates a new mastery obligation.
+        topics = {topic['id']: topic for topic in self.inventory['topics']}
+        maintenance_ids = []
+        for topic_id in profile.get('maintenanceTopics', []):
+            topic = topics.get(topic_id)
+            if not topic:
+                continue
+            targets = set(topic.get('targetIds', []))
+            maintenance_ids.extend(bp['id'] for bp in pool
+                                   if any(rule['targetId'] in targets for rule in bp['targetRubrics']))
+        for candidate in maintenance_ids[:2]:
+            if candidate not in selected:
+                selected.append(candidate)
+                if len(selected) == count:
+                    break
         for candidates in (due_ids, new_ids, consolidation):
             for candidate in candidates:
                 if candidate not in selected:
