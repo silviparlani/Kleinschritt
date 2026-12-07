@@ -710,7 +710,8 @@ class LearningService:
         chat = tx.get('introChats', topic['id'])
         topic_targets = set(topic.get('targetIds', []))
         progress = []
-        for skill, pool in self.skill_pools.items():
+        progress_pools = {'reading': self.pool, **self.skill_pools}
+        for skill, pool in progress_pools.items():
             relevant = [rule for bp in pool for rule in bp['targetRubrics'] if rule['targetId'] in topic_targets]
             keys = {identity(rule['targetId'], rule['facet'], skill) for rule in relevant}
             states = [tx.get('targets', key) for key in keys]
