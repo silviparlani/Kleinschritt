@@ -93,6 +93,20 @@ class LearningService:
             'curriculum/units/a1-contact.spec.json', 'curriculum/course.v1.json', 'curriculum/inventory.v1.json')]
         self.course, self.inventory = compile_unit(spec, base, inventory)
         self.spec = spec
+        # The bundled curriculum remains a safe fallback for local preview.
+        # In Firebase mode, use the versioned Admin-SDK seed so content can be
+        # updated without shipping a new frontend bundle.
+        if getattr(store, 'is_cloud', False):
+            try:
+                shared_topics = store.shared_records('topics')
+                shared_exercises = store.shared_records('exercises')
+                if shared_topics and shared_exercises:
+                    self.inventory['topics'] = shared_topics
+                    self.course['blueprints'] = shared_exercises
+            except Exception:
+                # A temporary Firestore read failure must not prevent sign-in;
+                # the bundled draft remains available as a safe fallback.
+                pass
         self.bps = {b['id']: b for b in self.course['blueprints']}
         self.targets = {t['id']: t for t in self.course['targets']}
         # Keep the authored teaching subset for inline explanations, but make
@@ -154,6 +168,30 @@ class LearningService:
                 block.update(status='expired', draft='', feedback=None, version=block['version'] + 1)
                 block.pop('reading', None)
                 tx.put('blocks', block['id'], block)
+
+    def update_topic_progress(self, tx, block):
+        """Persist one compact lesson score, not a second copy of attempts."""
+        topic_id = block.get('topicId')
+        if not topic_id or block.get('phase') != 'complete':
+            return
+        attempts = [a for a in tx.all('attempts') if a.get('id', '').startswith(f"{block['id']}:")]
+        if not attempts:
+            return
+        correct = sum(all(row.get('outcome') == 'correct' for row in a.get('observations', [])) for a in attempts)
+        score = round(correct / len(attempts), 3)
+        progress = tx.get('topicProgress', topic_id) or {'id': topic_id, 'ownerId': self.owner_id,
+            'level': 'A1', 'status': 'in-progress', 'lessons': 0, 'recentScores': [], 'masteredPercent': 0}
+        recent = (progress.get('recentScores', []) + [score])[-3:]
+        progress.update(lessons=progress.get('lessons', 0) + 1, recentScores=recent,
+                        masteredPercent=round(sum(recent) / len(recent) * 100))
+        if len(recent) == 3 and all(value >= 0.8 for value in recent):
+            profile = tx.get('profiles', self.owner_id) or {'id': self.owner_id, 'ownerId': self.owner_id}
+            maintenance = list(dict.fromkeys(profile.get('maintenanceTopics', []) + [topic_id]))
+            profile['maintenanceTopics'] = maintenance
+            tx.put('profiles', self.owner_id, profile)
+            tx.delete('topicProgress', topic_id)
+        else:
+            tx.put('topicProgress', topic_id, progress)
 
     def get_block(self, tx, bid):
         block = tx.get('blocks', bid)
@@ -219,7 +257,6 @@ class LearningService:
 
 
     def current(self, tx):
-        profile = tx.get('profiles', self.owner_id) or {}
         bid = profile.get('currentBlockId')
         block = tx.get('blocks', bid) if bid else None
         if block and block['status'] in {'active', 'paused'} and block['curriculumVersion'] == self.course['version']:
@@ -254,6 +291,7 @@ class LearningService:
 
     def pick_skill(self, tx, skill, count):
         pool = self.skill_pools[skill]
+        profile = tx.get('profiles', self.owner_id) or {}
         attempts = tx.all('attempts')
         practiced = {attempt['blueprintId'] for attempt in attempts}
         states = {record['id']: record for record in tx.all('targets')}
@@ -548,6 +586,7 @@ class LearningService:
                     raise AppError('UNKNOWN_ACTION', 'This action is not available.', 404)
                 block['version'] += 1
             block['expiresAt'] = (self.now()+timedelta(hours=24)).isoformat()
+            self.update_topic_progress(tx, block)
             tx.put('blocks', block['id'], block)
             tx.put('requests', request_id, {'ownerId': self.owner_id, 'payloadHash': payload_hash, 'blockId': block['id']})
             return self.public_block(block)
@@ -688,7 +727,24 @@ class LearningService:
                     return self.introduction_view(tx, topic, unit)
                 if previous:
                     raise AppError('INTRO_EXPIRED', 'This introduction is unavailable. Open the topic again.')
-            content = self.introduction_generator(topic, unit)
+            content = None
+            if getattr(self.store, 'is_cloud', False):
+                try:
+                    content = self.store.shared_get('introductions', topic_id)
+                except Exception:
+                    content = None
+            if content and content.get('topicId') == topic_id:
+                content = {key: content[key] for key in ('introduction', 'usage', 'examples', 'notes') if key in content}
+            else:
+                content = self.introduction_generator(topic, unit)
+                if getattr(self.store, 'is_cloud', False):
+                    try:
+                        self.store.shared_put('introductions', topic_id, dict(content, topicId=topic_id,
+                            curriculumVersion=self.course['version']))
+                    except Exception:
+                        # User progress must still succeed if the shared cache
+                        # is temporarily unavailable.
+                        pass
             now = self.now()
             lesson = dict(content, id=str(uuid4()), topicId=topic_id, ownerId=self.owner_id,
                           createdAt=now.isoformat())

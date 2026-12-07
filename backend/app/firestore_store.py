@@ -11,13 +11,16 @@ from hashlib import sha256
 
 from google.cloud import firestore
 
+from backend.app.firestore_schema import CURRICULUM_COLLECTIONS
+
 
 class StoreConflict(Exception):
     pass
 
 
 COLLECTIONS = frozenset({'profiles', 'blocks', 'targets', 'attempts', 'requests', 'topicChecks',
-    'checklistRequests', 'introLessons', 'introRequests', 'topicIntroductions', 'introChats', 'introTutorRequests'})
+    'checklistRequests', 'introLessons', 'introRequests', 'topicIntroductions', 'introChats', 'introTutorRequests',
+    'topicProgress'})
 
 
 class FirestoreStore:
@@ -29,6 +32,25 @@ class FirestoreStore:
         self.client, self.owner_id = client, owner_id
         self.root = client.collection('kleinschrittUsers').document(owner_id)
         self.fence = self.root.collection('_meta').document('revision')
+
+    def shared_records(self, kind, limit=5000):
+        """Read server-managed curriculum records, if this is a cloud store."""
+        collection = CURRICULUM_COLLECTIONS.get(kind)
+        if not collection:
+            raise ValueError('Invalid shared curriculum collection')
+        return [document.to_dict() for document in self.client.collection(collection).limit(limit).stream()]
+
+    def shared_get(self, kind, key):
+        collection = CURRICULUM_COLLECTIONS.get(kind)
+        if not collection:
+            raise ValueError('Invalid shared curriculum collection')
+        return self.client.collection(collection).document(key).get().to_dict()
+
+    def shared_put(self, kind, key, value):
+        collection = CURRICULUM_COLLECTIONS.get(kind)
+        if not collection:
+            raise ValueError('Invalid shared curriculum collection')
+        self.client.collection(collection).document(key).set(value, merge=True)
 
     @contextmanager
     def transaction(self):

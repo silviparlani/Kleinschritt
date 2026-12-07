@@ -67,7 +67,7 @@ Fixed-answer grading accepts the listed short answers after normalisation. Other
 - Add finer prerequisite links and task difficulty constraints; existing unit prerequisites are coarse and the topic graph is partial.
 - Complete semantic/language review. Current content has assistant review only; independent language review is not claimed.
 - Verify audio and model assessment. Text scripts do not demonstrate iPhone or speech feasibility.
-- Implement and test Firestore staging/publication after project configuration is verified. No billing or cloud resources have been changed.
+- Seed the verified Firestore project with the compiled shared curriculum using `python3 scripts/seed_firestore.py` (dry run) and `python3 scripts/seed_firestore.py --apply` (write). The command uses Admin SDK credentials and is intentionally separate from learner progress writes.
 
 ## Unit 1 compiled draft
 
