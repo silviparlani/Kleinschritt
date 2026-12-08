@@ -457,6 +457,12 @@ class LearningService:
             matches = [bp for bp in pool if any(rule['targetId'] in targets for rule in bp['targetRubrics'])]
             if not matches:
                 matches = [bp for bp in pool if any(alias and alias in ''.join(character for character in bp['id'].lower() if character.isalnum()) for alias in topic_aliases)]
+            # A mastery check must always be available for an introduced
+            # topic. When authored target coverage is incomplete, use the
+            # closest general exercises for that skill rather than blocking
+            # the learner with a readiness error.
+            if not matches:
+                matches = list(pool)
             if matches:
                 matched_skills.add(skill)
             selected.extend(bp['id'] for bp in matches[:3])

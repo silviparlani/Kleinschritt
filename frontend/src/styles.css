@@ -140,6 +140,12 @@ textarea.answer-input { resize: vertical; min-height: 112px; line-height: 1.55; 
 .topic-picker-header h2 { margin: 0; font-size: 1.1rem; }
 .topic-picker-controls { display: grid; gap: 7px; max-width: 180px; margin-top: 16px; }
 .topic-picker .actions { flex-wrap: wrap; margin-top: 16px; }
+.practice-level-tabs { margin-top: 18px; }
+.practice-mode-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 16px; }
+.practice-mode-tabs button { padding: 11px 16px; border: 1px solid #b9cbb5; border-radius: 8px; background: transparent; color: inherit; }
+.practice-mode-tabs button.selected { background: #dfead8; border-color: #285745; font-weight: 600; }
+.topic-picker-topic { display: grid; gap: 8px; max-width: 420px; }
+.topic-picker-topic select { min-height: 46px; padding: 9px 12px; border: 1px solid #b9cbb5; border-radius: 8px; background: white; color: inherit; }
 .smaller { display: flex; margin-top: 20px; color: var(--muted); }
 .word-list { padding: 0; margin: 0; list-style: none; }
 .word-list li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }

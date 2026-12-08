@@ -46,6 +46,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   const [level, setLevel] = useState('A1')
   const [topicPicker, setTopicPicker] = useState<string | null>(null)
   const [topicLevel, setTopicLevel] = useState('A1')
+  const [practiceMode, setPracticeMode] = useState<'general' | 'topic'>('general')
   const [topicSkill, setTopicSkill] = useState('reading')
   const [recording, setRecording] = useState(false)
   const [speechError, setSpeechError] = useState('')
@@ -316,7 +317,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     if (course.length === 0) {
       try { const data = await api<{ units: Unit[] }>('/course'); setCourse(data.units) } catch { /* generalized practice remains available */ }
     }
-    setTopicPicker(skill)
+    setTopicPicker(skill); setPracticeMode('general'); setTopicLevel(level)
   }
   // A failed request remains available for the Retry button, but must never
   // lock the learner out of every other section.
@@ -325,7 +326,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   const levelTopics = course.filter(unit => unit.level === level).flatMap(unit => unit.topics)
   const masteredTopics = levelTopics.filter(topic => topic.checked).length
   const masteredPercent = levelTopics.length ? Math.round(masteredTopics / levelTopics.length * 100) : 0
-  const availableTopics = course.flatMap(unit => unit.available && unit.level === topicLevel ? unit.topics : [])
+  const availableTopics = course.flatMap(unit => unit.level === topicLevel ? unit.topics : [])
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
@@ -345,7 +346,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
               {practiceSections.map(({ name, icon: Icon }) => <button className={`choice choice-${name.toLowerCase()}`} key={name} onClick={() => void section(name)} disabled={disabled} title={name === 'Reading' && home?.resume ? 'Resume reading' : undefined}><span className="choice-icon"><Icon size={29} strokeWidth={1.8} /></span><span className="choice-name">{name}</span></button>)}
             </div>
           </section>
-          {topicPicker && <section className="topic-picker" aria-labelledby="topic-picker-heading"><div className="topic-picker-header"><h2 id="topic-picker-heading">Choose a topic, or practise generally</h2><button className="text-button" onClick={() => setTopicPicker(null)}>Close</button></div><div className="topic-picker-controls"><label htmlFor="home-topic-level">Level</label><select id="home-topic-level" value={topicLevel} onChange={event => setTopicLevel(event.target.value)}>{['A1', 'A2', 'B1'].map(value => <option key={value}>{value}</option>)}</select></div><div className="actions"><button className="secondary" onClick={() => { setTopicPicker(null); topicPicker === 'reading' ? start() : startSkill(topicPicker) }}>General {topicPicker} practice</button>{availableTopics.map(topic => <button className="secondary" key={topic.id} onClick={() => { setTopicPicker(null); void perform({ path: topicPicker === 'reading' ? `/topics/${topic.id}/practice/plan` : `/practice/${topicPicker}/plan`, body: { requestId: crypto.randomUUID(), topicId: topic.id }, destination: 'lesson' }) }}>{topic.label}</button>)}</div></section>}
+          {topicPicker && <section className="topic-picker" aria-labelledby="topic-picker-heading"><div className="topic-picker-header"><h2 id="topic-picker-heading">{topicPicker[0].toUpperCase() + topicPicker.slice(1)} practice</h2><button className="text-button" onClick={() => setTopicPicker(null)}>Close</button></div><div className="level-tabs practice-level-tabs" role="group" aria-label="CEFR level">{['A1', 'A2', 'B1'].map(value => <button key={value} aria-pressed={topicLevel === value} className={topicLevel === value ? 'selected' : ''} onClick={() => setTopicLevel(value)}>{value}</button>)}</div><div className="practice-mode-tabs" role="group" aria-label="Practice mode"><button className={practiceMode === 'general' ? 'selected' : ''} aria-pressed={practiceMode === 'general'} onClick={() => setPracticeMode('general')}>General practice</button><button className={practiceMode === 'topic' ? 'selected' : ''} aria-pressed={practiceMode === 'topic'} onClick={() => setPracticeMode('topic')}>Topic-specific practice</button></div>{practiceMode === 'general' ? <button className="primary" onClick={() => { setTopicPicker(null); topicPicker === 'reading' ? start() : startSkill(topicPicker) }}>Start general practice</button> : <div className="topic-picker-topic"><label htmlFor="home-topic">Topic</label><select id="home-topic" value="" onChange={event => { const topic = availableTopics.find(item => item.id === event.target.value); if (!topic) return; setTopicPicker(null); void perform({ path: topicPicker === 'reading' ? `/topics/${topic.id}/practice/plan` : `/practice/${topicPicker}/plan`, body: { requestId: crypto.randomUUID(), topicId: topic.id }, destination: 'lesson' }) }}><option value="">Choose a {topicLevel} topic…</option>{availableTopics.map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}</select></div>}</section>}
           <button className="wide-choice choice-vocabulary" onClick={() => void section('Vocabulary')} disabled={disabled}><span className="choice-icon"><BookMarked size={27} strokeWidth={1.8} /></span><span className="choice-name">Vocabulary practice</span></button>
         </div>}
 
@@ -373,7 +374,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
           <div className="lesson-toolbar"><button className="text-button" onClick={() => void navigate('/lessons')}>Back to lessons</button><span>{introduction.level} · Introduction</span></div>
           <article className="lesson-panel introduction-panel">
             <h1 ref={heading} tabIndex={-1}>{introduction.title}</h1>
-            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<button className="secondary mastery-button" disabled={busy} onClick={startMasteryTest}>Mark as mastered</button></section>}
+            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.filter(item => item.skill !== 'vocabulary').map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<button className="secondary mastery-button" disabled={busy} onClick={startMasteryTest}>Mark as mastered</button></section>}
             <details className="intro-content" open={!introduction.completed}><summary>{introduction.completed ? 'Review lesson content' : 'Lesson content'}</summary><p>{introduction.lesson.introduction}</p>
             <h2>How to use</h2><ul>{introduction.lesson.usage.map((text, i) => <li key={i}>{text}</li>)}</ul>
             <h2>Examples</h2><div className="intro-examples">{introduction.lesson.examples.map((example, i) => <div className="intro-example" key={i}>
