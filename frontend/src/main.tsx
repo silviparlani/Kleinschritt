@@ -125,8 +125,9 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     setIntroduction(null); setTutorOpen(false); setTutorQuestion(''); setTutorError(''); tutorPending.current = null
   }, [path])
   useEffect(() => {
-    if (introduction?.practiceSkills.length && !introduction.practiceSkills.includes(topicSkill)) {
-      setTopicSkill(introduction.practiceSkills[0])
+    const lessonSkills = introduction?.practiceSkills.filter(skill => skill !== 'vocabulary') ?? []
+    if (lessonSkills.length && !lessonSkills.includes(topicSkill)) {
+      setTopicSkill(lessonSkills[0])
     }
   }, [introduction?.topicId, introduction?.practiceSkills, topicSkill])
   useEffect(() => {
@@ -380,8 +381,8 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
             </div>)}</div>
             <h2>Key notes</h2><ul>{introduction.lesson.notes.map((text, i) => <li key={i}>{text}</li>)}</ul></details>
             <div className="actions intro-actions">
-              {introduction.completed && introduction.practiceSkills.length
-                ? <div className="topic-practice-actions"><strong>Practice this topic</strong><label htmlFor="topic-skill">Skill</label><select id="topic-skill" value={topicSkill} onChange={event => setTopicSkill(event.target.value)} disabled={busy}>{introduction.practiceSkills.map(skill => <option key={skill} value={skill}>{skill[0].toUpperCase() + skill.slice(1)}</option>)}</select><button className="primary" disabled={busy} onClick={() => topicSkill === 'reading' ? startTopicPractice() : startTopicSkill(topicSkill)}>Start practice</button></div>
+              {introduction.completed && introduction.practiceSkills.filter(skill => skill !== 'vocabulary').length
+                ? <div className="topic-practice-actions"><strong>Practice this topic</strong><label htmlFor="topic-skill">Skill</label><select id="topic-skill" value={topicSkill} onChange={event => setTopicSkill(event.target.value)} disabled={busy}>{introduction.practiceSkills.filter(skill => skill !== 'vocabulary').map(skill => <option key={skill} value={skill}>{skill[0].toUpperCase() + skill.slice(1)}</option>)}</select><button className="primary" disabled={busy} onClick={() => topicSkill === 'reading' ? startTopicPractice() : startTopicSkill(topicSkill)}>Start practice</button></div>
                 : introduction.completed
                 ? <button className="primary" disabled>Practice not available yet</button>
                 : <button className="primary" disabled={busy} onClick={() => void completeIntroduction()}>Complete introduction</button>}

@@ -315,7 +315,8 @@ class LearningService:
         return selected, reason
 
     def pick_skill(self, tx, skill, count, topic_id=None):
-        pool = self.skill_pools[skill]
+        full_pool = self.skill_pools[skill]
+        pool = full_pool
         if topic_id:
             topic = next((item for item in self.inventory['topics'] if item['id'] == topic_id), None)
             if not topic:
@@ -367,10 +368,16 @@ class LearningService:
                     break
             if len(selected) == count:
                 break
-        # Some skills (notably vocabulary) intentionally have a small
-        # canonical exercise set. Fill the rest with spaced repeats rather
-        # than presenting “practice unavailable”; each attempt still gets its
-        # own cursor, review event, and mastery evidence.
+        # A topic can legitimately have only one authored speaking exercise.
+        # Do not fill the whole set by repeating that same prompt: continue
+        # with unused exercises from the full skill pool, then repeat only if
+        # the curriculum genuinely has no more distinct exercises.
+        if len(selected) < count:
+            for candidate in (bp['id'] for bp in full_pool):
+                if candidate not in selected:
+                    selected.append(candidate)
+                if len(selected) == count:
+                    break
         if selected and len(selected) < count:
             for index in range(count - len(selected)):
                 selected.append(selected[index % len(selected)])
@@ -776,7 +783,10 @@ class LearningService:
         topic_key = ''.join(character for character in topic.get('label', '').lower() if character.isalnum())
         topic_aliases = {topic_key, topic_key.removesuffix('s'), topic_key.removesuffix('ings')}
         progress = []
-        progress_pools = {'reading': self.pool, **self.skill_pools}
+        # Vocabulary is a separate home practice area. Lesson progress and
+        # lesson-scoped practice intentionally cover the four core skills only.
+        progress_pools = {'reading': self.pool, **{skill: self.skill_pools[skill]
+                          for skill in ('listening', 'writing', 'speaking')}}
         for skill, pool in progress_pools.items():
             relevant = [rule for bp in pool for rule in bp['targetRubrics']
                         if rule['targetId'] in topic_targets or any(alias and alias in ''.join(character for character in bp['id'].lower() if character.isalnum()) for alias in topic_aliases)]
@@ -797,7 +807,8 @@ class LearningService:
         required_skills = list(dict.fromkeys(['reading', *topic.get('requiredSkills', [])]))
         return {'topicId': topic['id'], 'title': topic['label'], 'level': topic['level'], 'unitTitle': unit['title'],
                 'completed': bool(tx.get('topicIntroductions', topic['id'])),
-                'practiceSkills': [skill for skill in required_skills if skill == 'reading' or skill in self.skill_pools],
+                'practiceSkills': [skill for skill in required_skills
+                                   if skill != 'vocabulary' and (skill == 'reading' or skill in self.skill_pools)],
                 'progress': progress,
                 'lesson': {key: lesson[key] for key in ('id', 'introduction', 'usage', 'examples', 'notes')} if lesson else None,
                 'messages': chat['messages'] if chat and lesson and chat['lessonId'] == lesson['id'] else []}

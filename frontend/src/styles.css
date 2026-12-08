@@ -227,6 +227,9 @@ dialog p { margin-top: 18px; color: var(--muted); }
 .intro-example p[lang="de"] { font-size: 1.1rem; }
 .intro-example .example-note { font-size: .875rem; color: var(--muted); margin-top: 8px; }
 .intro-actions { flex-wrap: wrap; margin-top: 30px; }
+.intro-actions > .topic-practice-actions { flex: 1 1 420px; min-width: 280px; max-width: none; }
+.intro-actions > .topic-practice-actions select { width: 100%; }
+.intro-actions > .secondary { flex: 0 1 220px; align-self: end; }
 .intro-tutor { border-top: 1px solid var(--line); margin-top: 28px; }
 .tutor-message { padding: 14px 16px; margin: 12px 0; border-radius: 12px; background: #eef3e8; }
 .tutor-message.user { background: #f5f6f2; }
