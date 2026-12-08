@@ -177,6 +177,26 @@ class LearningService:
         attempts = [a for a in tx.all('attempts') if a.get('id', '').startswith(f"{block['id']}:")]
         if not attempts:
             return
+        if block.get('kind') == 'mastery-test':
+            totals, corrects = {}, {}
+            for attempt in attempts:
+                skill = next((row.get('skill') for row in attempt.get('observations', [])), None)
+                if skill:
+                    totals[skill] = totals.get(skill, 0) + 1
+                    corrects[skill] = corrects.get(skill, 0) + int(all(row.get('outcome') == 'correct' for row in attempt.get('observations', [])))
+            scores = {skill: round(corrects[skill] / totals[skill], 3) for skill in totals}
+            progress = tx.get('topicProgress', topic_id) or {'id': topic_id, 'ownerId': self.owner_id,
+                'level': 'A1', 'status': 'in-progress', 'lessons': 0, 'recentScores': [], 'masteredPercent': 0}
+            progress['testScores'] = scores
+            progress['masteredPercent'] = round(sum(scores.values()) / 4 * 100) if len(scores) == 4 else 0
+            if len(scores) == 4 and all(value > 0.8 for value in scores.values()):
+                profile = tx.get('profiles', self.owner_id) or {'id': self.owner_id, 'ownerId': self.owner_id}
+                profile['maintenanceTopics'] = list(dict.fromkeys(profile.get('maintenanceTopics', []) + [topic_id]))
+                tx.put('profiles', self.owner_id, profile)
+                tx.delete('topicProgress', topic_id)
+            else:
+                tx.put('topicProgress', topic_id, progress)
+            return
         correct = sum(all(row.get('outcome') == 'correct' for row in a.get('observations', [])) for a in attempts)
         score = round(correct / len(attempts), 3)
         progress = tx.get('topicProgress', topic_id) or {'id': topic_id, 'ownerId': self.owner_id,
@@ -206,6 +226,8 @@ class LearningService:
         if block.get('topicId'):
             result['topicId'] = block['topicId']
         skill = block.get('skill', 'reading')
+        if block.get('kind') == 'mastery-test':
+            skill = self.bps[block['blueprintIds'][block['cursor']]]['skill']
         titles = {'reading': 'Reading practice', 'listening': 'Listening practice',
                   'writing': 'Writing practice', 'speaking': 'Speaking practice',
                   'vocabulary': 'Vocabulary practice'}
@@ -292,8 +314,16 @@ class LearningService:
         reason = 'A gentle review of familiar language.' if selected and selected[0] in due_ids else 'A small next step in everyday introductions.' if new_ids else 'Revisit familiar language. Repetition is practice, not a test.'
         return selected, reason
 
-    def pick_skill(self, tx, skill, count):
+    def pick_skill(self, tx, skill, count, topic_id=None):
         pool = self.skill_pools[skill]
+        if topic_id:
+            topic = next((item for item in self.inventory['topics'] if item['id'] == topic_id), None)
+            if not topic:
+                raise AppError('NOT_FOUND', 'This topic could not be found.', 404)
+            targets = set(topic.get('targetIds', []))
+            scoped = [bp for bp in pool if any(rule['targetId'] in targets for rule in bp['targetRubrics'])]
+            if scoped:
+                pool = scoped
         profile = tx.get('profiles', self.owner_id) or {}
         attempts = tx.all('attempts')
         practiced = {attempt['blueprintId'] for attempt in attempts}
@@ -376,11 +406,11 @@ class LearningService:
         tx.put('profiles', self.owner_id, profile)
         return block
 
-    def new_skill_block(self, tx, skill):
+    def new_skill_block(self, tx, skill, topic_id=None):
         # A normal lesson is a meaningful practice set. The UI can still use
         # “Make lesson shorter” to trim it to three items when needed.
         count = 10
-        ids, reason = self.pick_skill(tx, skill, count)
+        ids, reason = self.pick_skill(tx, skill, count, topic_id=topic_id)
         if not ids:
             raise AppError('PRACTICE_NOT_READY', 'This practice section has no exercises yet.')
         now, bid = self.now(), str(uuid4())
@@ -389,6 +419,8 @@ class LearningService:
             'version': 1, 'status': 'active', 'phase': 'answering', 'draft': '', 'assisted': False,
             'reason': reason, 'kind': 'skill-practice', 'skill': skill,
             'createdAt': now.isoformat(), 'expiresAt': (now + timedelta(hours=24)).isoformat()}
+        if topic_id:
+            block['topicId'] = topic_id
         if skill == 'listening':
             listening_ids = {bp['id'] for bp in self.skill_pools['listening']}
             completed = sum(attempt['blueprintId'] in listening_ids for attempt in tx.all('attempts'))
@@ -402,6 +434,38 @@ class LearningService:
         profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
         profile['currentBlockId'] = bid
         tx.put('profiles', self.owner_id, profile)
+        return block
+
+    def new_mastery_test(self, tx, topic_id):
+        topic = next((item for item in self.inventory['topics'] if item['id'] == topic_id), None)
+        if not topic:
+            raise AppError('NOT_FOUND', 'This topic could not be found.', 404)
+        targets = set(topic.get('targetIds', []))
+        topic_key = ''.join(character for character in topic.get('label', '').lower() if character.isalnum())
+        topic_aliases = {topic_key, topic_key.removesuffix('s'), topic_key.removesuffix('ings')}
+        selected = []
+        matched_skills = set()
+        for skill in ('reading', 'listening', 'writing', 'speaking'):
+            pool = self.pool if skill == 'reading' else self.skill_pools[skill]
+            matches = [bp for bp in pool if any(rule['targetId'] in targets for rule in bp['targetRubrics'])]
+            if not matches:
+                matches = [bp for bp in pool if any(alias and alias in ''.join(character for character in bp['id'].lower() if character.isalnum()) for alias in topic_aliases)]
+            if matches:
+                matched_skills.add(skill)
+            selected.extend(bp['id'] for bp in matches[:3])
+        if matched_skills != {'reading', 'listening', 'writing', 'speaking'}:
+            raise AppError('PRACTICE_NOT_READY', 'This mastery test is not ready yet.')
+        bid = str(uuid4()); now = self.now()
+        block = {'id': bid, 'ownerId': self.owner_id, 'sessionId': str(uuid4()),
+            'curriculumVersion': self.course['version'], 'blueprintIds': selected, 'cursor': 0,
+            'version': 1, 'status': 'active', 'phase': 'answering', 'draft': '', 'assisted': False,
+            'reason': 'A four-skill mastery check for this topic.', 'kind': 'mastery-test',
+            'skill': 'reading', 'topicId': topic_id, 'createdAt': now.isoformat(),
+            'expiresAt': (now + timedelta(hours=24)).isoformat()}
+        self.introduce_targets(tx, self.blueprint(block))
+        tx.put('blocks', bid, block)
+        profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
+        profile['currentBlockId'] = bid; tx.put('profiles', self.owner_id, profile)
         return block
 
     def plan_skill(self, skill, body):
@@ -523,7 +587,7 @@ class LearningService:
                 if previous['payloadHash'] != payload_hash:
                     raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
                 return self.public_block(self.get_block(tx, previous['blockId']))
-            if operation in {'plan', 'plan-reading', 'plan-skill'}:
+            if operation in {'plan', 'plan-reading', 'plan-skill', 'plan-mastery'}:
                 block = self.current(tx)
                 if operation == 'plan-skill' and block and (body.get('regenerate') or block.get('kind') != 'skill-practice' or block.get('skill') != body['skill']):
                     block.update(status='paused', version=block['version'] + 1)
@@ -536,7 +600,7 @@ class LearningService:
                     tx.put('blocks', block['id'], block)
                     block = None
                 if not block:
-                    block = self.new_skill_block(tx, body['skill']) if operation == 'plan-skill' else self.new_block(tx, reading=reading)
+                    block = self.new_mastery_test(tx, body['topicId']) if operation == 'plan-mastery' else self.new_skill_block(tx, body['skill'], body.get('topicId')) if operation == 'plan-skill' else self.new_block(tx, reading=reading)
                 if block['status'] == 'paused':
                     block.update(status='active', version=block['version']+1)
             else:
@@ -716,10 +780,16 @@ class LearningService:
             keys = {identity(rule['targetId'], rule['facet'], skill) for rule in relevant}
             states = [tx.get('targets', key) for key in keys]
             mastered = sum(bool(state and state.get('state') == 'secure-for-now') for state in states)
+            stored = tx.get('topicProgress', topic['id']) or {}
+            test_score = stored.get('testScores', {}).get(skill)
+            percent = round(mastered / len(states) * 100) if states else 0
+            if test_score is not None:
+                percent = max(percent, round(float(test_score) * 100))
+            test_mastered = test_score is not None and float(test_score) > 0.8
             progress.append({'skill': skill, 'label': 'Vocabulary' if skill == 'vocabulary' else skill.title(),
-                             'state': 'mastered' if states and mastered == len(states) else
+                             'state': 'mastered' if test_mastered or (states and mastered == len(states)) else
                              'in-progress' if any(state and state.get('state') != 'introduced' for state in states) else 'not-started',
-                             'percent': round(mastered / len(states) * 100) if states else 0})
+                             'percent': percent})
         return {'topicId': topic['id'], 'title': topic['label'], 'level': topic['level'], 'unitTitle': unit['title'],
                 'completed': bool(tx.get('topicIntroductions', topic['id'])),
                 'practiceSkills': [skill for skill, pool in self.skill_pools.items()

@@ -44,6 +44,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   const [error, setError] = useState('')
   const [refresh, setRefresh] = useState(0)
   const [level, setLevel] = useState('A1')
+  const [topicPicker, setTopicPicker] = useState<string | null>(null)
   const [recording, setRecording] = useState(false)
   const [speechError, setSpeechError] = useState('')
   const pending = useRef<Pending | null>(null)
@@ -149,6 +150,15 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     if (!introduction?.completed) return
     void perform({ path: `/topics/${introduction.topicId}/practice/plan`,
       body: { requestId: crypto.randomUUID() }, destination: 'lesson' })
+  }
+  function startTopicSkill(skill: string) {
+    if (!introduction?.completed) return
+    void perform({ path: `/practice/${skill}/plan`,
+      body: { requestId: crypto.randomUUID(), topicId: introduction.topicId }, destination: 'lesson' })
+  }
+  function startMasteryTest() {
+    if (!introduction?.completed) return
+    void perform({ path: `/topics/${introduction.topicId}/mastery-test/plan`, body: { requestId: crypto.randomUUID() }, destination: 'lesson' })
   }
 
   async function askTutor() {
@@ -306,10 +316,13 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     } catch (e) { setError((e as Error).message) }
     finally { busyRef.current = false; setBusy(false) }
   }
-  function section(name: string) {
-    if (name === 'Reading') start()
-    else if (name === 'Lessons') go('/lessons')
-    else startSkill(name.toLowerCase())
+  async function section(name: string) {
+    if (name === 'Lessons') { go('/lessons'); return }
+    const skill = name.toLowerCase()
+    if (course.length === 0) {
+      try { const data = await api<{ units: Unit[] }>('/course'); setCourse(data.units) } catch { /* generalized practice remains available */ }
+    }
+    setTopicPicker(skill)
   }
   // A failed request remains available for the Retry button, but must never
   // lock the learner out of every other section.
@@ -334,9 +347,10 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
           <section className="practice-section" aria-labelledby="practice-heading">
             <h2 id="practice-heading">Practice</h2>
             <div className="practice-grid">
-              {practiceSections.map(({ name, icon: Icon }) => <button className={`choice choice-${name.toLowerCase()}`} key={name} onClick={() => section(name)} disabled={disabled} title={name === 'Reading' && home?.resume ? 'Resume reading' : undefined}><span className="choice-icon"><Icon size={29} strokeWidth={1.8} /></span><span className="choice-name">{name}</span></button>)}
+              {practiceSections.map(({ name, icon: Icon }) => <button className={`choice choice-${name.toLowerCase()}`} key={name} onClick={() => void section(name)} disabled={disabled} title={name === 'Reading' && home?.resume ? 'Resume reading' : undefined}><span className="choice-icon"><Icon size={29} strokeWidth={1.8} /></span><span className="choice-name">{name}</span></button>)}
             </div>
           </section>
+          {topicPicker && <section className="topic-picker" aria-labelledby="topic-picker-heading"><div className="topic-picker-header"><h2 id="topic-picker-heading">Choose a topic, or practise generally</h2><button className="text-button" onClick={() => setTopicPicker(null)}>Close</button></div><div className="actions"><button className="secondary" onClick={() => { setTopicPicker(null); topicPicker === 'reading' ? start() : startSkill(topicPicker) }}>General {topicPicker} practice</button>{course.flatMap(unit => unit.available ? unit.topics : []).slice(0, 40).map(topic => <button className="secondary" key={topic.id} onClick={() => { setTopicPicker(null); void perform({ path: topicPicker === 'reading' ? `/topics/${topic.id}/practice/plan` : `/practice/${topicPicker}/plan`, body: { requestId: crypto.randomUUID(), topicId: topic.id }, destination: 'lesson' }) }}>{topic.label}</button>)}</div></section>}
           <button className="wide-choice choice-vocabulary" onClick={() => section('Vocabulary')} disabled={disabled}><span className="choice-icon"><BookMarked size={27} strokeWidth={1.8} /></span><span className="choice-name">Vocabulary practice</span></button>
         </div>}
 
@@ -364,7 +378,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
           <div className="lesson-toolbar"><button className="text-button" onClick={() => void navigate('/lessons')}>Back to lessons</button><span>{introduction.level} · Introduction</span></div>
           <article className="lesson-panel introduction-panel">
             <h1 ref={heading} tabIndex={-1}>{introduction.title}</h1>
-            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<p className="topic-progress-note">Each bar is the percentage of this topic’s assessed targets and skill facets currently marked secure through independent answers and spaced reviews.</p></section>}
+            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<p className="topic-progress-note">Each bar measures secure target and skill facets from independent answers. Review scheduling is separate and does not delay mastery.</p></section>}
             <details className="intro-content" open={!introduction.completed}><summary>{introduction.completed ? 'Review lesson content' : 'Lesson content'}</summary><p>{introduction.lesson.introduction}</p>
             <h2>How to use</h2><ul>{introduction.lesson.usage.map((text, i) => <li key={i}>{text}</li>)}</ul>
             <h2>Examples</h2><div className="intro-examples">{introduction.lesson.examples.map((example, i) => <div className="intro-example" key={i}>
@@ -373,7 +387,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
             <h2>Key notes</h2><ul>{introduction.lesson.notes.map((text, i) => <li key={i}>{text}</li>)}</ul></details>
             <div className="actions intro-actions">
               {introduction.completed && introduction.practiceSkills.length
-                ? <button className="primary" disabled={busy} onClick={startTopicPractice}>{busy ? 'Preparing…' : introduction.practiceSkills.includes('reading') ? 'Start reading practice' : 'Start practicing'}</button>
+                ? <div className="topic-practice-actions"><strong>Practice this topic</strong><div className="actions">{['reading', 'listening', 'writing', 'speaking', 'vocabulary'].filter(skill => skill === 'reading' || introduction.practiceSkills.includes(skill)).map(skill => <button key={skill} className="primary" disabled={busy} onClick={() => skill === 'reading' ? startTopicPractice() : startTopicSkill(skill)}>{busy ? 'Preparing…' : `${skill[0].toUpperCase()}${skill.slice(1)}`}</button>)}<button className="secondary" disabled={busy} onClick={startMasteryTest}>Mark as mastered</button></div></div>
                 : introduction.completed
                 ? <button className="primary" disabled>Practice not available yet</button>
                 : <button className="primary" disabled={busy} onClick={() => void completeIntroduction()}>Complete introduction</button>}
@@ -393,9 +407,9 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
         </section>}
 
         {isLesson && block && <section className="lesson">
-          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · Reading` : block.title}</span><button className="text-button" disabled={disabled} onClick={() => block.skill === 'reading' ? start(true) : startSkill(block.skill, true)}>Regenerate set</button></div>
+          <div className="lesson-toolbar"><span>{block.practiceTopic ? `${block.practiceLevel} · ${block.practiceTopic} · ${block.title.replace(' practice', '')}` : block.title}</span><button className="text-button" disabled={disabled} onClick={() => block.skill === 'reading' ? start(true) : startSkill(block.skill, true)}>Regenerate set</button></div>
           {['expired', 'finished'].includes(block.status) ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>{block.status === 'expired' ? 'Lesson expired' : 'Lesson complete'}</h1><button className="primary" onClick={restartCurrent} disabled={disabled}>Start lesson</button></div>
-          : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>Lesson complete</h1><p>You finished all {block.total} questions.</p><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button><button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue lesson'}</button></div></div>
+          : block.phase === 'complete' ? <div className="lesson-panel"><h1 ref={heading} tabIndex={-1}>{block.kind === 'mastery-test' ? 'Mastery check complete' : 'Lesson complete'}</h1><p>You finished all {block.total} questions.</p><div className="actions"><button className="primary" onClick={() => act('finish', {}, 'home')} disabled={disabled}>Finish</button>{block.kind !== 'mastery-test' && <button className="secondary" onClick={() => act('continue')} disabled={disabled}>{busy ? 'Preparing…' : 'Continue lesson'}</button>}</div></div>
           : block.phase === 'reading' && block.reading ? <article className="lesson-panel reading-panel">
             <h1 ref={heading} tabIndex={-1} lang="de">{block.reading.title}</h1>
             <div className="reading-passage" lang="de">{block.reading.passage}</div>

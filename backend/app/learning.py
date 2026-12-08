@@ -56,20 +56,15 @@ def readiness(evidence):
 
 
 def mastered_target(state):
-    """App-defined mastery: independent, varied success plus spaced recall.
+    """App-defined mastery: independent, varied success.
 
-    Being due is not a failure. A review lapse resets the review stage; the
-    learner can regain mastery through later successful scheduled reviews.
+    Spaced-review scheduling is deliberately independent from mastery. A
+    learner can reach 100% as soon as the evidence threshold is met; review
+    intervals only decide when future practice is recommended.
     """
     if not state or not readiness(state.get('evidence', [])):
         return False
-    if (state.get('review') or {}).get('stage', -1) < 1:
-        return False
     evidence = state.get('evidence', [])
-    scheduled_days = {e['studyDay'] for e in evidence
-                      if e.get('reviewApplied') is True and e['outcome'] == 'correct' and not e['assisted']}
-    if len(scheduled_days) < 2:
-        return False
     recent = sorted((e for e in evidence if not e['assisted'] and e['outcome'] not in {'uncertain', 'notObserved'}),
                     key=lambda e: e['createdAt'], reverse=True)
     # Two recent failures need renewed practice, even when early practice did

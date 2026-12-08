@@ -210,6 +210,11 @@ def create_app(path=None, now=None, testing=False, settings=None, runtime=None):
         payload['topicId'] = topic_id
         return service.mutate('plan-reading', payload)
 
+    @app.post('/api/topics/{topic_id}/mastery-test/plan')
+    def mastery_test(topic_id: str, body: PlanRequest, service=Depends(request_service)):
+        payload = body.model_dump(mode='json'); payload['topicId'] = topic_id
+        return service.mutate('plan-mastery', payload)
+
     @app.get('/api/progress')
     def progress(service=Depends(request_service)):
         return service.progress()
