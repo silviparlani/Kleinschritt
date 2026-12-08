@@ -48,8 +48,10 @@ def grade_fixed(blueprint, answers, *, assisted=False):
         value = normalise(raw, question['normalisation'])
         accepted = {normalise(a, question['normalisation']) for a in question['acceptedAnswers']}
         reading_phrase = blueprint['content'].get('id', '').endswith('-read')
+        short_reading_answer = reading_phrase and any(
+            len(value) >= 3 and (item in value or value in item) for item in accepted)
         outcome = ('notObserved' if not raw.strip() else
-                   'correct' if value in accepted or (reading_phrase and any(item in value for item in accepted))
+                   'correct' if value in accepted or short_reading_answer
                    else question['unmatchedOutcome'])
         observations.append({'targetId': question['targetId'], 'facet': question['facet'],
             'skill': blueprint['skill'], 'outcome': outcome, 'assisted': assisted})

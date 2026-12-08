@@ -132,9 +132,13 @@ textarea.answer-input { resize: vertical; min-height: 112px; line-height: 1.55; 
 .topic-progress-note { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 20px 0 0; }
 .topic-practice-actions { margin-top: 22px; }
 .topic-practice-actions > strong { display: block; margin-bottom: 10px; }
+.topic-practice-actions { display: grid; gap: 10px; max-width: 360px; }
+.topic-practice-actions select, .topic-picker-controls select { min-height: 44px; padding: 9px 12px; border: 1px solid #b9cbb5; border-radius: 6px; background: white; color: inherit; }
+.mastery-button { display: flex; width: 100%; margin-top: 24px; }
 .topic-picker { margin: 22px 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #f7faf4; }
 .topic-picker-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
 .topic-picker-header h2 { margin: 0; font-size: 1.1rem; }
+.topic-picker-controls { display: grid; gap: 7px; max-width: 180px; margin-top: 16px; }
 .topic-picker .actions { flex-wrap: wrap; margin-top: 16px; }
 .smaller { display: flex; margin-top: 20px; color: var(--muted); }
 .word-list { padding: 0; margin: 0; list-style: none; }
@@ -197,6 +201,8 @@ dialog p { margin-top: 18px; color: var(--muted); }
   .intro-example p[lang="de"] { font-size: 1rem; }
   .intro-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
   .intro-actions button { width: 100%; }
+  .intro-actions > .topic-practice-actions { width: 100%; max-width: none; }
+  .intro-actions > .secondary { width: 100%; }
   .lesson-toolbar { align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px; }
   .lesson-toolbar > span { margin-left: auto; font-size: .78rem; }
   .level-tabs button { min-width: 0; flex: 1; }

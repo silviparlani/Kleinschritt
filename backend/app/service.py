@@ -646,7 +646,7 @@ class LearningService:
                         block.update(phase='answering', status='active')
                     elif block['phase'] == 'feedback':
                         block['cursor'] += 1
-                        block.update(phase='complete' if block['cursor'] == len(block['blueprintIds']) else 'answering' if block.get('reading') or block.get('kind') == 'skill-practice' else 'teaching',
+                        block.update(phase='complete' if block['cursor'] == len(block['blueprintIds']) else 'answering' if block.get('reading') or block.get('kind') in {'skill-practice', 'mastery-test'} else 'teaching',
                                      feedback=None, draft='', assisted=False)
                         if block['phase'] == 'answering':
                             self.introduce_targets(tx, self.blueprint(block))
@@ -782,7 +782,8 @@ class LearningService:
             mastered = sum(bool(state and state.get('state') == 'secure-for-now') for state in states)
             stored = tx.get('topicProgress', topic['id']) or {}
             test_score = stored.get('testScores', {}).get(skill)
-            percent = round(mastered / len(states) * 100) if states else 0
+            evidence_progress = sum(min(1, len(state.get('evidence', [])) / 5) for state in states if state) if states else 0
+            percent = round(evidence_progress / len(states) * 100) if states else 0
             if test_score is not None:
                 percent = max(percent, round(float(test_score) * 100))
             test_mastered = test_score is not None and float(test_score) > 0.8
@@ -790,11 +791,10 @@ class LearningService:
                              'state': 'mastered' if test_mastered or (states and mastered == len(states)) else
                              'in-progress' if any(state and state.get('state') != 'introduced' for state in states) else 'not-started',
                              'percent': percent})
+        required_skills = list(dict.fromkeys(['reading', *topic.get('requiredSkills', [])]))
         return {'topicId': topic['id'], 'title': topic['label'], 'level': topic['level'], 'unitTitle': unit['title'],
                 'completed': bool(tx.get('topicIntroductions', topic['id'])),
-                'practiceSkills': [skill for skill, pool in self.skill_pools.items()
-                                   if any(any(rule['targetId'] in set(topic.get('targetIds', []))
-                                              for rule in bp['targetRubrics']) for bp in pool)],
+                'practiceSkills': [skill for skill in required_skills if skill == 'reading' or skill in self.skill_pools],
                 'progress': progress,
                 'lesson': {key: lesson[key] for key in ('id', 'introduction', 'usage', 'examples', 'notes')} if lesson else None,
                 'messages': chat['messages'] if chat and lesson and chat['lessonId'] == lesson['id'] else []}

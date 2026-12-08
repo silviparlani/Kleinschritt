@@ -45,6 +45,8 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   const [refresh, setRefresh] = useState(0)
   const [level, setLevel] = useState('A1')
   const [topicPicker, setTopicPicker] = useState<string | null>(null)
+  const [topicLevel, setTopicLevel] = useState('A1')
+  const [topicSkill, setTopicSkill] = useState('reading')
   const [recording, setRecording] = useState(false)
   const [speechError, setSpeechError] = useState('')
   const pending = useRef<Pending | null>(null)
@@ -122,6 +124,11 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   useEffect(() => {
     setIntroduction(null); setTutorOpen(false); setTutorQuestion(''); setTutorError(''); tutorPending.current = null
   }, [path])
+  useEffect(() => {
+    if (introduction?.practiceSkills.length && !introduction.practiceSkills.includes(topicSkill)) {
+      setTopicSkill(introduction.practiceSkills[0])
+    }
+  }, [introduction?.topicId, introduction?.practiceSkills, topicSkill])
   useEffect(() => {
     setSpeechError(''); setRecording(false)
     if (recordingTimer.current !== null) window.clearTimeout(recordingTimer.current)
@@ -205,29 +212,15 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
     if (!text || !('speechSynthesis' in window)) { setSpeechError('Audio playback is not available in this browser.'); return }
     window.speechSynthesis.cancel()
     setSpeechError('')
-    // iOS may not have populated its voice list on first render, and long
-    // utterances can silently fail. Speak sentence-sized chunks and retry
-    // voice selection after voiceschanged when available.
-    const chunks = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(chunk => chunk.trim()).filter(Boolean) || [text]
-    let spoken = false
-    const speak = () => {
-      if (spoken) return
-      spoken = true
-      const voice = window.speechSynthesis.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de'))
-      chunks.forEach((chunk, index) => {
-        const utterance = new SpeechSynthesisUtterance(chunk)
-        utterance.lang = 'de-DE'; utterance.rate = rate
-        if (voice) utterance.voice = voice
-        if (index === chunks.length - 1) utterance.onerror = () => setSpeechError('Audio playback failed. Try again or check your phone’s silent mode and volume.')
-        window.speechSynthesis.speak(utterance)
-      })
-      window.speechSynthesis.resume()
-    }
-    if (window.speechSynthesis.getVoices().length) speak()
-    else {
-      window.speechSynthesis.addEventListener('voiceschanged', speak, { once: true })
-      window.setTimeout(speak, 250)
-    }
+    // Keep this as one utterance and call it directly from the tap handler.
+    // iOS Safari can reject delayed or queued utterances after user activation.
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'de-DE'; utterance.rate = rate
+    const voice = window.speechSynthesis.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de'))
+    if (voice) utterance.voice = voice
+    utterance.onerror = () => setSpeechError('Audio playback failed. Try again or check your phone’s silent mode and volume.')
+    window.speechSynthesis.speak(utterance)
+    window.speechSynthesis.resume()
   }
   function stopRecording() {
     if (recordingTimer.current !== null) window.clearTimeout(recordingTimer.current)
@@ -331,6 +324,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
   const levelTopics = course.filter(unit => unit.level === level).flatMap(unit => unit.topics)
   const masteredTopics = levelTopics.filter(topic => topic.checked).length
   const masteredPercent = levelTopics.length ? Math.round(masteredTopics / levelTopics.length * 100) : 0
+  const availableTopics = course.flatMap(unit => unit.available && unit.level === topicLevel ? unit.topics : [])
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
@@ -350,8 +344,8 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
               {practiceSections.map(({ name, icon: Icon }) => <button className={`choice choice-${name.toLowerCase()}`} key={name} onClick={() => void section(name)} disabled={disabled} title={name === 'Reading' && home?.resume ? 'Resume reading' : undefined}><span className="choice-icon"><Icon size={29} strokeWidth={1.8} /></span><span className="choice-name">{name}</span></button>)}
             </div>
           </section>
-          {topicPicker && <section className="topic-picker" aria-labelledby="topic-picker-heading"><div className="topic-picker-header"><h2 id="topic-picker-heading">Choose a topic, or practise generally</h2><button className="text-button" onClick={() => setTopicPicker(null)}>Close</button></div><div className="actions"><button className="secondary" onClick={() => { setTopicPicker(null); topicPicker === 'reading' ? start() : startSkill(topicPicker) }}>General {topicPicker} practice</button>{course.flatMap(unit => unit.available ? unit.topics : []).slice(0, 40).map(topic => <button className="secondary" key={topic.id} onClick={() => { setTopicPicker(null); void perform({ path: topicPicker === 'reading' ? `/topics/${topic.id}/practice/plan` : `/practice/${topicPicker}/plan`, body: { requestId: crypto.randomUUID(), topicId: topic.id }, destination: 'lesson' }) }}>{topic.label}</button>)}</div></section>}
-          <button className="wide-choice choice-vocabulary" onClick={() => section('Vocabulary')} disabled={disabled}><span className="choice-icon"><BookMarked size={27} strokeWidth={1.8} /></span><span className="choice-name">Vocabulary practice</span></button>
+          {topicPicker && <section className="topic-picker" aria-labelledby="topic-picker-heading"><div className="topic-picker-header"><h2 id="topic-picker-heading">Choose a topic, or practise generally</h2><button className="text-button" onClick={() => setTopicPicker(null)}>Close</button></div><div className="topic-picker-controls"><label htmlFor="home-topic-level">Level</label><select id="home-topic-level" value={topicLevel} onChange={event => setTopicLevel(event.target.value)}>{['A1', 'A2', 'B1'].map(value => <option key={value}>{value}</option>)}</select></div><div className="actions"><button className="secondary" onClick={() => { setTopicPicker(null); topicPicker === 'reading' ? start() : startSkill(topicPicker) }}>General {topicPicker} practice</button>{availableTopics.map(topic => <button className="secondary" key={topic.id} onClick={() => { setTopicPicker(null); void perform({ path: topicPicker === 'reading' ? `/topics/${topic.id}/practice/plan` : `/practice/${topicPicker}/plan`, body: { requestId: crypto.randomUUID(), topicId: topic.id }, destination: 'lesson' }) }}>{topic.label}</button>)}</div></section>}
+          <button className="wide-choice choice-vocabulary" onClick={() => void section('Vocabulary')} disabled={disabled}><span className="choice-icon"><BookMarked size={27} strokeWidth={1.8} /></span><span className="choice-name">Vocabulary practice</span></button>
         </div>}
 
         {isChecklist && <section className="checklist">
@@ -378,7 +372,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
           <div className="lesson-toolbar"><button className="text-button" onClick={() => void navigate('/lessons')}>Back to lessons</button><span>{introduction.level} · Introduction</span></div>
           <article className="lesson-panel introduction-panel">
             <h1 ref={heading} tabIndex={-1}>{introduction.title}</h1>
-            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<p className="topic-progress-note">Each bar measures secure target and skill facets from independent answers. Review scheduling is separate and does not delay mastery.</p></section>}
+            {introduction.completed && <section className="topic-progress-card" aria-labelledby="mastery-heading"><h2 id="mastery-heading">Mastery progress</h2>{introduction.progress.map(item => <div className="topic-progress-row" key={item.skill}><div className="progress-label"><span>{item.label}</span><strong>{item.percent}%</strong></div><div className="progress-track" role="progressbar" aria-label={`${item.label} mastery`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><span style={{ width: `${item.percent}%` }} /></div><small>{item.state === 'not-started' ? 'Not started' : item.state === 'in-progress' ? 'In progress' : 'Mastered'}</small></div>)}<button className="secondary mastery-button" disabled={busy} onClick={startMasteryTest}>Mark as mastered</button></section>}
             <details className="intro-content" open={!introduction.completed}><summary>{introduction.completed ? 'Review lesson content' : 'Lesson content'}</summary><p>{introduction.lesson.introduction}</p>
             <h2>How to use</h2><ul>{introduction.lesson.usage.map((text, i) => <li key={i}>{text}</li>)}</ul>
             <h2>Examples</h2><div className="intro-examples">{introduction.lesson.examples.map((example, i) => <div className="intro-example" key={i}>
@@ -387,7 +381,7 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
             <h2>Key notes</h2><ul>{introduction.lesson.notes.map((text, i) => <li key={i}>{text}</li>)}</ul></details>
             <div className="actions intro-actions">
               {introduction.completed && introduction.practiceSkills.length
-                ? <div className="topic-practice-actions"><strong>Practice this topic</strong><div className="actions">{['reading', 'listening', 'writing', 'speaking', 'vocabulary'].filter(skill => skill === 'reading' || introduction.practiceSkills.includes(skill)).map(skill => <button key={skill} className="primary" disabled={busy} onClick={() => skill === 'reading' ? startTopicPractice() : startTopicSkill(skill)}>{busy ? 'Preparing…' : `${skill[0].toUpperCase()}${skill.slice(1)}`}</button>)}<button className="secondary" disabled={busy} onClick={startMasteryTest}>Mark as mastered</button></div></div>
+                ? <div className="topic-practice-actions"><strong>Practice this topic</strong><label htmlFor="topic-skill">Skill</label><select id="topic-skill" value={topicSkill} onChange={event => setTopicSkill(event.target.value)} disabled={busy}>{introduction.practiceSkills.map(skill => <option key={skill} value={skill}>{skill[0].toUpperCase() + skill.slice(1)}</option>)}</select><button className="primary" disabled={busy} onClick={() => topicSkill === 'reading' ? startTopicPractice() : startTopicSkill(topicSkill)}>Start practice</button></div>
                 : introduction.completed
                 ? <button className="primary" disabled>Practice not available yet</button>
                 : <button className="primary" disabled={busy} onClick={() => void completeIntroduction()}>Complete introduction</button>}
