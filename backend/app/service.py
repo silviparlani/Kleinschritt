@@ -773,10 +773,13 @@ class LearningService:
         lesson = tx.get('introLessons', topic['id'])
         chat = tx.get('introChats', topic['id'])
         topic_targets = set(topic.get('targetIds', []))
+        topic_key = ''.join(character for character in topic.get('label', '').lower() if character.isalnum())
+        topic_aliases = {topic_key, topic_key.removesuffix('s'), topic_key.removesuffix('ings')}
         progress = []
         progress_pools = {'reading': self.pool, **self.skill_pools}
         for skill, pool in progress_pools.items():
-            relevant = [rule for bp in pool for rule in bp['targetRubrics'] if rule['targetId'] in topic_targets]
+            relevant = [rule for bp in pool for rule in bp['targetRubrics']
+                        if rule['targetId'] in topic_targets or any(alias and alias in ''.join(character for character in bp['id'].lower() if character.isalnum()) for alias in topic_aliases)]
             keys = {identity(rule['targetId'], rule['facet'], skill) for rule in relevant}
             states = [tx.get('targets', key) for key in keys]
             mastered = sum(bool(state and state.get('state') == 'secure-for-now') for state in states)
