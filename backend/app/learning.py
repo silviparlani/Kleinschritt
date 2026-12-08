@@ -51,7 +51,6 @@ def readiness(evidence):
         if len(eligible) == 5:
             break
     return (len(eligible) == 5 and sum(e['outcome'] == 'correct' for e in eligible) >= 4
-            and len({e['studyDay'] for e in eligible}) >= 2
             and len({e['variantFamilyId'] for e in eligible}) >= 3)
 
 
