@@ -115,6 +115,12 @@ class ReadingTests(unittest.TestCase):
             saved = tx.get('blocks', block['id'])['generatedContent']
             self.assertEqual(saved['kind'], 'reading-passage')
             self.assertEqual(saved['passage'], PASSAGE)
+            self.assertEqual(len(saved['exercises']), 1)
+            self.assertEqual(saved['exercises'][0]['exerciseType'], 'generalized')
+            self.assertTrue(saved['exercises'][0]['questions'])
+            self.assertTrue(saved['exercises'][0]['correctAnswers'])
+            self.assertTrue(saved['exercises'][0]['userAnswers'])
+            self.assertTrue(saved['exercises'][0]['evaluationResults'])
             self.assertNotIn(PASSAGE, json.dumps(tx.all('attempts')))
 
     def test_continue_generates_once_and_replay_does_not(self):

@@ -76,8 +76,16 @@ class SkillFlowTests(unittest.TestCase):
             saved = tx.get('blocks', listening['id'])['generatedContent']
             self.assertEqual(saved['kind'], 'listening-transcripts')
             self.assertTrue(saved['transcripts'][0]['transcript'])
+            self.assertEqual(len(saved['exercises']), 10)
+            self.assertEqual(saved['exercises'][0]['exerciseType'], 'generalized')
+            self.assertTrue(saved['exercises'][0]['questions'])
+            self.assertTrue(saved['exercises'][0]['correctAnswers'])
         listening = self.submit(listening, 'goodbye')
         self.assertEqual(listening['phase'], 'feedback')
+        with self.service.store.transaction() as tx:
+            saved = tx.get('blocks', listening['id'])['generatedContent']
+            self.assertTrue(saved['exercises'][0]['userAnswers'])
+            self.assertTrue(saved['exercises'][0]['evaluationResults'])
 
         vocabulary = self.plan('vocabulary')
         vocabulary = self.submit(vocabulary, 'generated answer')

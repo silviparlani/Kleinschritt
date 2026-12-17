@@ -466,6 +466,69 @@ class LearningService:
         ordered = matched + [blueprint for blueprint in self.pool if blueprint not in matched]
         return ordered[:10]
 
+    @staticmethod
+    def generated_exercise_type(context):
+        return 'topic-specific' if (context or {}).get('mode') == 'topic' else 'generalized'
+
+    def reading_generated_exercises(self, content_id, reading, now):
+        context = reading.get('context', {})
+        questions, correct_answers = [], []
+        for blueprint_id, blueprint in reading['blueprints'].items():
+            question = blueprint['content']['questions'][0]
+            server_only = blueprint['content'].get('serverOnly', {})
+            questions.append({'questionId': blueprint_id, 'prompt': question['prompt']})
+            correct_answers.append({'questionId': blueprint_id,
+                'answers': list(server_only.get('acceptedAnswers', [])),
+                'evidence': server_only.get('evidence')})
+        return [{
+            'exerciseId': content_id,
+            'exerciseType': self.generated_exercise_type(context),
+            'generatedAt': now.isoformat(),
+            'promptVersion': 'reading-v2',
+            'questions': questions,
+            'correctAnswers': correct_answers,
+            'userAnswers': [],
+            'evaluationResults': [],
+        }]
+
+    def listening_generated_exercises(self, content_id, generated, now):
+        context = generated.get('context', {})
+        exercises = []
+        for blueprint in generated['blueprints']:
+            blueprint_id = blueprint['id']
+            question = blueprint['content']['questions'][0]
+            question_id = f'{content_id}:{blueprint_id}'
+            exercises.append({
+                'exerciseId': question_id,
+                'exerciseType': self.generated_exercise_type(context),
+                'generatedAt': now.isoformat(),
+                'promptVersion': 'practice-v1',
+                'questions': [{'questionId': blueprint_id, 'prompt': question['prompt']}],
+                'correctAnswers': [{'questionId': blueprint_id,
+                    'answers': list(question.get('acceptedAnswers', []))}],
+                'userAnswers': [],
+                'evaluationResults': [],
+            })
+        return exercises
+
+    def save_generated_result(self, block, blueprint, answers, rows, now, feedback=None):
+        content = block.get('generatedContent')
+        if not content:
+            return
+        exercises = content.get('exercises', [])
+        question_id = blueprint['id']
+        exercise = next((item for item in exercises
+                         if any(question.get('questionId') == question_id for question in item.get('questions', []))), None)
+        if not exercise:
+            return
+        exercise.setdefault('userAnswers', []).append({
+            'questionId': question_id, 'answers': dict(answers), 'submittedAt': now.isoformat()})
+        result = {'questionId': question_id, 'outcomes': [dict(row) for row in rows],
+                  'evaluatedAt': now.isoformat()}
+        if feedback:
+            result['feedback'] = feedback
+        exercise.setdefault('evaluationResults', []).append(result)
+
     def new_block(self, tx, session_id=None, reading=None):
         ids, reason = self.pick(tx)
         now, bid = self.now(), str(uuid4())
@@ -484,7 +547,8 @@ class LearningService:
                 'id': content_id, 'kind': 'reading-passage', 'skill': 'reading',
                 'topicId': reading.get('topicId') or context.get('topicId'),
                 'topicTitle': context.get('topicTitle'), 'level': reading.get('level', context.get('level', 'A1')),
-                'title': reading['title'], 'passage': reading['passage'], 'createdAt': now.isoformat()}
+                'title': reading['title'], 'passage': reading['passage'], 'createdAt': now.isoformat(),
+                'exercises': self.reading_generated_exercises(content_id, reading, now)}
         tx.put('blocks', bid, block)
         profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
         profile['currentBlockId'] = bid
@@ -522,7 +586,8 @@ class LearningService:
                     'topicId': topic_id or context.get('topicId'), 'topicTitle': context.get('topicTitle'),
                     'level': generated['level'], 'title': generated['title'],
                     'transcripts': [{'blueprintId': bp['id'], 'transcript': bp['content']['serverOnly']['generatedAudioText']}
-                                    for bp in generated['blueprints']], 'createdAt': now.isoformat()}
+                                    for bp in generated['blueprints']], 'createdAt': now.isoformat(),
+                    'exercises': self.listening_generated_exercises(content_id, generated, now)}
         if topic_id:
             block['topicId'] = topic_id
         if skill == 'listening' and not generated:
@@ -837,6 +902,8 @@ class LearningService:
                 state['state'] = 'secure-for-now' if mastered_target(state) else 'practising'
             events.append({'targetKey': key, 'reason': reason})
             tx.put('targets', key, state)
+        self.save_generated_result(block, bp, answers, rows, now,
+                                   model_assessment.get('feedback') if model_assessment else None)
         tx.put('attempts', attempt_id, {'id': attempt_id, 'ownerId': self.owner_id, 'blueprintId': bp['id'],
             'objectiveId': bp['objectiveId'], 'curriculumVersion': block['curriculumVersion'],
             'createdAt': now.isoformat(), 'observations': rows, 'reviewEvents': events,
