@@ -202,9 +202,9 @@ function App({ signOut }: { signOut?: () => Promise<void> }) {
       if (!(e instanceof ApiError) || !['CONNECTION', 'STORE_CONFLICT', 'READING_UNAVAILABLE'].includes(e.code)) pending.current = null
     } finally { setBusy(false); busyRef.current = false }
   }
-  function start(regenerate = false) { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID(), regenerate, ...(block?.topicId ? { topicId: block.topicId } : {}) }, destination: 'lesson' }) }
+  function start(regenerate = false) { void perform({ path: '/reading/plan', body: { requestId: crypto.randomUUID(), regenerate, level: block?.reading?.level || topicLevel, ...(block?.topicId ? { topicId: block.topicId } : {}) }, destination: 'lesson' }) }
   function startSkill(skill: string, regenerate = false) {
-    void perform({ path: `/practice/${skill}/plan`, body: { requestId: crypto.randomUUID(), regenerate }, destination: 'lesson' })
+    void perform({ path: `/practice/${skill}/plan`, body: { requestId: crypto.randomUUID(), regenerate, level: block?.practiceLevel || topicLevel, ...(block?.topicId ? { topicId: block.topicId } : {}) }, destination: 'lesson' })
   }
   function restartCurrent() {
     if (!block || block.skill === 'reading') start()

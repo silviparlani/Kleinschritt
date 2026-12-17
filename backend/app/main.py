@@ -34,6 +34,7 @@ class PlanRequest(BaseModel):
     requestId: UUID
     regenerate: bool = False
     topicId: str | None = Field(default=None, max_length=160)
+    level: Literal['A1', 'A2', 'B1'] = 'A1'
 
 
 class CompleteIntroductionRequest(PlanRequest):

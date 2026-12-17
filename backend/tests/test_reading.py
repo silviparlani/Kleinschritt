@@ -14,7 +14,7 @@ from backend.app.reading import ReadingUnavailable, validate_reading
 
 PASSAGE = '''Am Montag geht Nila in einen Deutschkurs. Vor der Tür trifft sie Alex. Er wartet auch auf den Kurs. „Hallo! Ich heiße Alex. Wie heißt du?“, fragt er. „Ich heiße Nila. Nila wohnt in Bonn. Ich komme aus Indien“, antwortet Nila. Sie spricht Hindi und ein bisschen Deutsch.
 
-Alex fragt: „Wie geht es dir?“ Nila sagt: „Gut, danke.“ Dann kommt die Lehrerin. Sie fragt Alex: „Wie heißen Sie?“ Alex antwortet leise. Die Lehrerin spricht sehr schnell. Nila sagt: „Bitte langsamer.“ Jetzt versteht Nila die Frage. Nach dem Kurs trinken Nila und Alex einen Tee. Sie sprechen über die nächste Stunde. Dann sagt Alex: „Tschüs!“'''
+Alex fragt: „Wie geht es dir?“ Nila sagt: „Gut, danke.“ Dann kommt die Lehrerin. Sie fragt Alex: „Wie heißen Sie?“ Alex antwortet leise. Die Lehrerin spricht sehr schnell. Nila sagt: „Bitte langsamer.“ Jetzt versteht Nila die Frage. Auf dem Blatt steht der Name. Die Nummer ist null, eins, zwei, zwei, eins, null. Die Adresse ist mila Punkt rao at example Punkt com. Nach dem Kurs trinken Nila und Alex einen Tee. Sie sprechen über die nächste Stunde. Dann sagt Alex: „Tschüs!“'''
 PAIRS = {
     'greet-read': ('Which expression ends the exchange?', 'Tschüs', 'Dann sagt Alex: „Tschüs!“'),
     'residence-read': ('Where does Nila live?', 'Bonn', 'Nila wohnt in Bonn.'),
@@ -23,6 +23,9 @@ PAIRS = {
     'register-read': ('Which question addresses Alex formally?', 'Wie heißen Sie?', 'Sie fragt Alex: „Wie heißen Sie?“'),
     'reference-read': ('Who does sie refer to in the second sentence?', 'Nila', 'Vor der Tür trifft sie Alex.'),
     'repair-read': ('What does Nila say to ask for slower speech?', 'Bitte langsamer', 'Nila sagt: „Bitte langsamer.“'),
+    'phone-read': ('Which number appears?', 'null, eins, zwei, zwei, eins, null', 'Die Nummer ist null, eins, zwei, zwei, eins, null.'),
+    'email-read': ('Which address appears?', 'mila Punkt rao at example Punkt com', 'Die Adresse ist mila Punkt rao at example Punkt com.'),
+    'labels-read': ('Which label appears?', 'der Name', 'Auf dem Blatt steht der Name.'),
 }
 
 

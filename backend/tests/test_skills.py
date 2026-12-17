@@ -1,4 +1,5 @@
 import base64
+from copy import deepcopy
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -27,6 +28,19 @@ class SkillFlowTests(unittest.TestCase):
                 for row in blueprint['targetRubrics']]}
         self.service.assessment_generator = Mock(side_effect=assessment)
         self.service.audio_assessment_generator = Mock(side_effect=assessment)
+        def practice(blueprints, skill, context):
+            generated = []
+            for index, source in enumerate(blueprints):
+                bp = deepcopy(source)
+                bp['content']['prompt'] = f'Generated {skill} prompt {index}'
+                if skill in {'listening', 'vocabulary'}:
+                    bp['content']['questions'][0]['acceptedAnswers'] = ['generated answer']
+                bp['content']['serverOnly'] = {'generatedAudioText': 'Generated German audio.'}
+                if skill == 'speaking':
+                    bp['content']['tutorPrompts'] = ['Generated tutor audio.']
+                generated.append(bp)
+            return {'title': f'Generated {skill}', 'blueprints': generated, 'level': context['level']}
+        self.service.practice_generator = Mock(side_effect=practice)
 
     def tearDown(self):
         self.client.close()
@@ -62,7 +76,7 @@ class SkillFlowTests(unittest.TestCase):
         self.assertEqual(listening['phase'], 'feedback')
 
         vocabulary = self.plan('vocabulary')
-        vocabulary = self.submit(vocabulary, 'die')
+        vocabulary = self.submit(vocabulary, 'generated answer')
         self.assertEqual(vocabulary['feedback']['tone'], 'success')
         self.assertGreaterEqual(self.client.get('/api/home').json()['practiced'], 2)
 

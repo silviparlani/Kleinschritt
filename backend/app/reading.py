@@ -1,6 +1,5 @@
 """One bounded generation call for an original passage and scoped questions."""
 import json
-import hashlib
 import logging
 import re
 from copy import deepcopy
@@ -22,47 +21,6 @@ LEVEL_GUIDES = {
     'B1': {'minWords': 170, 'maxWords': 220,
            'instruction': 'Use clear connected prose, common subordinate clauses and everyday opinion or reason language without specialist vocabulary.'},
 }
-
-
-def fallback_reading(blueprints, context=None):
-    """Return a safe authored passage when provider JSON cannot be validated."""
-    passage = ('Am Montag geht Nila in einen Deutschkurs in Berlin. Vor der Tür trifft sie Alex. '
-               'Sie sagt: „Hallo! Ich heiße Nila.“ Nila wohnt in Bonn und kommt aus Indien. '
-               'Nila spricht Hindi und ein bisschen Deutsch. Alex fragt: „Wie geht es dir?“ '
-               'Nila antwortet: „Gut, danke.“ Die Lehrerin fragt Alex: „Wie heißen Sie?“ '
-               'Nila sagt: „Bitte langsamer.“ Für das Formular notiert Alex die Telefonnummer '
-               'null, eins, zwei, zwei, eins, null und die E-Mail-Adresse mila Punkt rao at example Punkt com. '
-               'Auf dem Blatt steht: der Name. Nach dem Kurs sagt Alex: „Tschüs!“')
-    variants = [
-        ' Am Ende schreibt Nila die neuen Wörter in ihr Heft.',
-        ' Danach trinken Nila und Alex zusammen einen Kaffee.',
-        ' Vor dem Heimweg verabschieden sich beide freundlich.',
-    ]
-    seed = str((context or {}).get('variantSeed', ''))
-    if seed:
-        digest = hashlib.sha256(seed.encode()).digest()
-        passage += variants[int.from_bytes(digest[:2], 'big') % len(variants)]
-    records = {
-        'greet-read': ('', 'Tschüs', 'Nach dem Kurs sagt Alex: „Tschüs!“'),
-        'residence-read': ('Nila', 'Bonn', 'Nila wohnt in Bonn und kommt aus Indien.'),
-        'language-read': ('Nila', 'Deutsch', 'Nila spricht Hindi und ein bisschen Deutsch.'),
-        'wellbeing-read': ('Nila', 'Gut', 'Nila antwortet: „Gut, danke.“'),
-        'register-read': ('', 'Wie heißen Sie?', 'Die Lehrerin fragt Alex: „Wie heißen Sie?“'),
-        'reference-read': ('', 'Alex', 'Vor der Tür trifft sie Alex.'),
-        'phone-read': ('', 'null, eins, zwei, zwei, eins, null', 'Alex die Telefonnummer null, eins, zwei, zwei, eins, null'),
-        'email-read': ('', 'mila Punkt rao at example Punkt com', 'die E-Mail-Adresse mila Punkt rao at example Punkt com'),
-        'labels-read': ('', 'der Name', 'Auf dem Blatt steht: der Name.'),
-        'repair-read': ('', 'Bitte langsamer', 'Nila sagt: „Bitte langsamer.“'),
-    }
-    questions = []
-    for bp in blueprints:
-        content_id = bp['content']['id']
-        person, answer, evidence = records.get(content_id, ('', 'Hallo', 'Vor der Tür sagt Nila: „Hallo!“'))
-        questions.append({'blueprintId': bp['id'], 'person': person, 'answer': answer, 'evidence': evidence})
-    title = 'Im Deutschkurs'
-    if seed:
-        title += f' · Set {int.from_bytes(seed.encode()[:2], "little") % 3 + 1}'
-    return validate_reading({'title': title, 'passage': passage, 'questions': questions}, blueprints, context)
 
 
 def validate_reading(data, blueprints, context=None):
@@ -221,14 +179,6 @@ def generate_reading(blueprints, context=None):
         result['model'] = config['GEMINI_MODEL']
         result['usage'] = {k: v for k, v in response.get('usageMetadata', {}).items() if k.endswith('TokenCount') and type(v) is int}
         return result
-    except (ValueError, KeyError, IndexError, TypeError) as error:
+    except (ValueError, KeyError, IndexError, TypeError, json.JSONDecodeError) as error:
         LOGGER.warning('Generated reading rejected by bounded validation: %s', error)
-        # No raw provider response, secret, or generated answer key is exposed.
-        # Keep the learner moving with a bounded authored passage instead of
-        # turning one malformed provider response into a dead end.
-        try:
-            fallback = fallback_reading(blueprints, context)
-            fallback['fallback'] = True
-            return fallback
-        except (ValueError, KeyError, IndexError, TypeError):
-            raise ReadingUnavailable('The passage did not pass the exercise checks. Your progress is safe. Try again.') from None
+        raise ReadingUnavailable('Gemini could not create this reading set. Please try again.') from None

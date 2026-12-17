@@ -13,6 +13,7 @@ from backend.app.learning import introduced, readiness, schedule, study_day, mas
 from backend.app.reading import ReadingUnavailable, generate_reading
 from backend.app.introductions import IntroductionUnavailable, generate_introduction, answer_introduction_question
 from backend.app.assessment import AssessmentUnavailable, grade_audio_response, grade_open_response
+from backend.app.practice_generation import PracticeGenerationUnavailable, generate_practice
 
 OWNER = 'local-preview'
 TEACHING = {
@@ -85,6 +86,7 @@ class LearningService:
         self.reading_generator = generate_reading
         self.assessment_generator = grade_open_response
         self.audio_assessment_generator = grade_audio_response
+        self.practice_generator = generate_practice
         self.generation_lock = Lock()
         self.owner_id = owner_id
         self.store = store
@@ -231,12 +233,14 @@ class LearningService:
         titles = {'reading': 'Reading practice', 'listening': 'Listening practice',
                   'writing': 'Writing practice', 'speaking': 'Speaking practice',
                   'vocabulary': 'Vocabulary practice'}
-        result.update(total=len(block['blueprintIds']), title=titles.get(skill, 'Practice'), skill=skill, estimatedMinutes=5,
+        result.update(total=len(block['blueprintIds']), title=block.get('generatedTitle', titles.get(skill, 'Practice')), skill=skill, estimatedMinutes=5,
                       completed=block['cursor'] + (1 if block['phase'] == 'feedback' else 0), feedback=block.get('feedback'),
                       hasMore=block['cursor'] + 1 < len(block['blueprintIds']))
         if block.get('topicId'):
             topic, _ = self.introduction_topic(block['topicId'])
             result.update(practiceTopic=topic['label'], practiceLevel=topic['level'])
+        elif block.get('practiceLevel'):
+            result['practiceLevel'] = block['practiceLevel']
         reading = block.get('reading')
         if reading and block['status'] not in {'finished', 'expired'}:
             result['title'] = reading['title']
@@ -247,14 +251,9 @@ class LearningService:
             if not result['task'].get('responseKeys'):
                 result['task']['responseKeys'] = ['answer']
             if bp['skill'] == 'listening':
-                stage = block.get('audioStage', 0)
-                variants = LISTENING_AUDIO.get(bp['content']['id'])
-                result['task']['audioText'] = variants[stage] if variants else bp['content']['stimulus']
-                result['task']['audioStage'] = stage
+                result['task']['audioText'] = bp['content'].get('serverOnly', {}).get('generatedAudioText') or bp['content'].get('stimulus')
             if bp['skill'] == 'speaking':
-                # The authored two-turn tutor side forms a short, natural prompt.
-                # The learner still controls when to play it and when to answer.
-                result['task']['tutorPrompt'] = ' '.join(bp['content']['tutorPrompts'])
+                result['task']['tutorPrompt'] = bp['content'].get('serverOnly', {}).get('generatedAudioText') or ' '.join(bp['content'].get('tutorPrompts', []))
             result['opportunityId'] = f'{block["id"]}:{block["cursor"]}'
             teaching = None
             if bp['content']['id'] in TEACHING:
@@ -269,7 +268,11 @@ class LearningService:
 
     def blueprint(self, block):
         bid = block['blueprintIds'][block['cursor']]
-        return block['reading']['blueprints'][bid] if block.get('reading') else self.bps[bid]
+        if block.get('reading'):
+            return block['reading']['blueprints'][bid]
+        if block.get('generatedBlueprints'):
+            return block['generatedBlueprints'][bid]
+        return self.bps[bid]
 
     def introduce_targets(self, tx, bp):
         for rule in bp['targetRubrics']:
@@ -413,11 +416,16 @@ class LearningService:
         tx.put('profiles', self.owner_id, profile)
         return block
 
-    def new_skill_block(self, tx, skill, topic_id=None):
+    def new_skill_block(self, tx, skill, topic_id=None, generated=None):
         # A normal lesson is a meaningful practice set. The UI can still use
         # “Make lesson shorter” to trim it to three items when needed.
         count = 10
         ids, reason = self.pick_skill(tx, skill, count, topic_id=topic_id)
+        if generated:
+            generated_bps = generated['blueprints']
+            ids = [bp['id'] for bp in generated_bps]
+            if skill == 'writing':
+                ids = ids[:1]
         if not ids:
             raise AppError('PRACTICE_NOT_READY', 'This practice section has no exercises yet.')
         now, bid = self.now(), str(uuid4())
@@ -426,16 +434,14 @@ class LearningService:
             'version': 1, 'status': 'active', 'phase': 'answering', 'draft': '', 'assisted': False,
             'reason': reason, 'kind': 'skill-practice', 'skill': skill,
             'createdAt': now.isoformat(), 'expiresAt': (now + timedelta(hours=24)).isoformat()}
+        if generated:
+            block['generatedBlueprints'] = {bp['id']: bp for bp in generated['blueprints']}
+            block['generatedTitle'] = generated['title']
+            block['practiceLevel'] = generated['level']
         if topic_id:
             block['topicId'] = topic_id
-        if skill == 'listening':
-            listening_ids = {bp['id'] for bp in self.skill_pools['listening']}
-            completed = sum(attempt['blueprintId'] in listening_ids for attempt in tx.all('attempts'))
-            difficulty_stage = 0 if completed < 4 else 1 if completed < 10 else 2
-            # Avoid replaying the identical opening clip on every new block;
-            # difficulty still rises with practice, while the authored
-            # variants rotate within that level.
-            block['audioStage'] = min(2, max(difficulty_stage, int(bid.replace('-', '')[:4], 16) % 3))
+        if skill == 'listening' and not generated:
+            raise AppError('PRACTICE_GENERATION_FAILED', 'Generated listening content is required.')
         self.introduce_targets(tx, self.blueprint(block))
         tx.put('blocks', bid, block)
         profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
@@ -485,16 +491,42 @@ class LearningService:
         if skill not in self.skill_pools:
             raise AppError('NOT_FOUND', 'This practice section is not available.', 404)
         payload = dict(body, skill=skill)
-        return self._mutate('plan-skill', payload)
+        return self.mutate('plan-skill', payload)
 
     def mutate(self, operation, body, bid=None):
-        generated = operation == 'plan-reading'
+        generated = operation in {'plan-reading', 'plan-skill'}
         requested_topic_id = body.get('topicId')
         if operation == 'continue':
             with self.store.transaction() as tx:
                 previous_block = self.get_block(tx, bid)
                 generated = previous_block.get('kind') == 'generated-reading'
                 requested_topic_id = previous_block.get('topicId')
+        if operation == 'plan-skill':
+            if not self.generation_lock.acquire(blocking=False):
+                raise AppError('PRACTICE_GENERATION_BUSY', 'Another practice set is being prepared. Please try again shortly.')
+            try:
+                with self.store.transaction() as tx:
+                    self.cleanup(tx)
+                    current = self.current(tx)
+                    if (current and not body.get('regenerate') and current.get('kind') == 'skill-practice'
+                            and current.get('skill') == body['skill'] and current.get('topicId') == requested_topic_id):
+                        return self.public_block(current)
+                    ids, _ = self.pick_skill(tx, body['skill'], 1 if body['skill'] == 'writing' else 10,
+                                             topic_id=requested_topic_id)
+                    if not ids:
+                        raise AppError('PRACTICE_NOT_READY', 'No exercises are available for this practice set.')
+                    context = {'mode': 'topic' if requested_topic_id else 'general', 'level': body.get('level', 'A1'),
+                               'topicTitle': 'Everyday German', 'variantSeed': body['requestId']}
+                    if requested_topic_id:
+                        topic, _ = self.introduction_topic(requested_topic_id)
+                        context.update(level=topic['level'], topicId=topic['id'], topicTitle=topic['label'])
+                blueprints = [self.bps[exercise_id] for exercise_id in ids]
+                practice = self.practice_generator(blueprints, body['skill'], context)
+                return self._mutate(operation, body, bid, practice=practice)
+            except PracticeGenerationUnavailable as error:
+                raise AppError('PRACTICE_GENERATION_FAILED', str(error), 503) from None
+            finally:
+                self.generation_lock.release()
         if not generated:
             if operation == 'submit' and bid:
                 payload_hash = self.request_hash(operation, body, bid)
@@ -558,7 +590,7 @@ class LearningService:
                     ids = [blueprint['id'] for blueprint in topic_blueprints]
                 else:
                     ids, _ = self.pick(tx, count=5)
-            context = {'mode': 'topic' if requested_topic_id else 'general', 'level': 'A1',
+            context = {'mode': 'topic' if requested_topic_id else 'general', 'level': body.get('level', 'A1'),
                        'topicTitle': 'Everyday introductions', 'variantSeed': body['requestId']}
             if requested_topic_id:
                 topic, _ = self.introduction_topic(requested_topic_id)
@@ -590,7 +622,7 @@ class LearningService:
     def request_hash(operation, body, bid):
         return hashlib.sha256(json.dumps({'operation': operation, 'block': bid, 'body': body}, sort_keys=True).encode()).hexdigest()
 
-    def _mutate(self, operation, body, bid=None, reading=None, model_assessment=None):
+    def _mutate(self, operation, body, bid=None, reading=None, model_assessment=None, practice=None):
         request_id = body['requestId']
         payload_hash = self.request_hash(operation, body, bid)
         with self.store.transaction() as tx:
@@ -613,7 +645,7 @@ class LearningService:
                     tx.put('blocks', block['id'], block)
                     block = None
                 if not block:
-                    block = self.new_mastery_test(tx, body['topicId']) if operation == 'plan-mastery' else self.new_skill_block(tx, body['skill'], body.get('topicId')) if operation == 'plan-skill' else self.new_block(tx, reading=reading)
+                    block = self.new_mastery_test(tx, body['topicId']) if operation == 'plan-mastery' else self.new_skill_block(tx, body['skill'], body.get('topicId'), generated=practice) if operation == 'plan-skill' else self.new_block(tx, reading=reading)
                 if block['status'] == 'paused':
                     block.update(status='active', version=block['version']+1)
             else:
