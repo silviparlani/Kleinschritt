@@ -61,9 +61,11 @@ def mastered_target(state):
     learner can reach 100% as soon as the evidence threshold is met; review
     intervals only decide when future practice is recommended.
     """
-    if not state or not readiness(state.get('evidence', [])):
+    if not state or state.get('review', {}).get('stage', -1) < 1 or not readiness(state.get('evidence', [])):
         return False
     evidence = state.get('evidence', [])
+    if sum(bool(e.get('reviewApplied')) for e in evidence) < 2:
+        return False
     recent = sorted((e for e in evidence if not e['assisted'] and e['outcome'] not in {'uncertain', 'notObserved'}),
                     key=lambda e: e['createdAt'], reverse=True)
     # Two recent failures need renewed practice, even when early practice did

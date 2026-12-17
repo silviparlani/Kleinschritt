@@ -115,13 +115,13 @@ class LearningService:
         # Every A1 unit is now eligible for generated practice. The original
         # authored blueprints remain unchanged; generated topic blueprints are
         # additive wrappers used only to declare assessment targets.
-        def is_a1(bp):
-            return bp['id'].startswith('a1-generated-') or bp['id'].startswith('a1-contact-')
+        def is_authored_a1(bp):
+            return bp['id'].startswith('a1-contact-')
         self.pool = [bp for bp in self.bps.values()
-                     if is_a1(bp) and bp['kind'] == 'practice' and bp['skill'] == 'reading']
+                     if is_authored_a1(bp) and bp['kind'] == 'practice' and bp['skill'] == 'reading']
         self.skill_pools = {
             skill: [bp for bp in self.bps.values()
-                    if is_a1(bp) and bp['kind'] == 'practice' and bp['skill'] == skill]
+                    if is_authored_a1(bp) and bp['kind'] == 'practice' and bp['skill'] == skill]
             for skill in ('listening', 'writing', 'speaking')
         }
         self.skill_pools['vocabulary'] = [self.bps[bid] for bid in (
@@ -170,9 +170,10 @@ class LearningService:
         and let every A1 topic use the same generated lesson pipeline.
         """
         a1_topics = [topic for topic in self.inventory['topics'] if topic.get('level') == 'A1']
-        templates = {skill: next(bp for bp in self.course['blueprints']
-                                 if bp['skill'] == skill and bp['kind'] == 'practice')
-                     for skill in ('reading', 'listening', 'writing', 'speaking')}
+        templates = {skill: (self.bps['a1-contact-noun-gender'] if skill == 'vocabulary' else
+                             next(bp for bp in self.course['blueprints']
+                                  if bp['skill'] == skill and bp['kind'] == 'practice'))
+                     for skill in ('reading', 'listening', 'writing', 'speaking', 'vocabulary')}
         for topic in a1_topics:
             target_ids = list(topic.get('targetIds', []))
             if not target_ids:
@@ -182,37 +183,35 @@ class LearningService:
                 self.targets[target_id] = {'id': target_id, 'kind': 'communication',
                     'facets': ['meaning', 'production'], 'label': topic['label'],
                     'scope': topic.get('scope', ''), 'sourceIds': [], 'mappingType': 'editorial'}
-            for skill in ('reading', 'listening', 'writing', 'speaking'):
-                existing = [bp for bp in self.bps.values() if bp.get('skill') == skill and
-                            any(rule['targetId'] in target_ids for rule in bp.get('targetRubrics', []))]
-                if existing and topic['unitId'] == 'a1-contact':
-                    continue
-                template = deepcopy(templates[skill])
-                key = f"{topic['id']}-{skill}"
-                template['id'] = f'a1-generated-{key}'
-                template['unitId'] = topic['unitId']
-                template['objectiveId'] = f"{topic['unitId']}-generated-{skill}"
-                template['variantFamilyId'] = f'a1-generated-{topic["id"]}-{skill}'
-                template['kind'] = 'practice'
-                template['content']['id'] = f'generated-{key}'
-                template['content']['prompt'] = f'Practise {topic["label"]}.'
-                template['content']['stimulus'] = None
-                template['content']['learnerVisibleFields'] = ['prompt']
-                facet = 'meaning' if skill in {'reading', 'listening'} else 'production'
-                template['targetRubrics'] = [{'targetId': target_ids[0], 'facet': facet,
-                    'criterion': f'Communicate about {topic["label"]}.',
-                    'anchors': {'correctWhen': f'The learner communicates appropriately about {topic["label"]}.'},
-                    'results': ['correct', 'partial', 'incorrect', 'uncertain', 'notObserved'],
-                    'authoringTargetId': topic['id'], 'itemKey': None}]
-                if skill in {'listening', 'vocabulary'}:
-                    template['assessment'] = 'deterministic'
-                    template['content']['questions'] = [{'id': 'q1', 'prompt': template['content']['prompt'],
-                        'targetId': target_ids[0], 'facet': facet, 'responseKey': 'answer',
-                        'acceptedAnswers': [], 'normalisation': 'text', 'unmatchedOutcome': 'uncertain'}]
-                else:
-                    template['assessment'] = 'model'
-                self.bps[template['id']] = template
-                self.course['blueprints'].append(template)
+            for skill in ('reading', 'listening', 'writing', 'speaking', 'vocabulary'):
+                variant_count = 1 if skill == 'writing' else 10
+                for variant in range(variant_count):
+                    template = deepcopy(templates[skill])
+                    key = f"{topic['id']}-{skill}-{variant + 1:02d}"
+                    template['id'] = f'a1-generated-{key}'
+                    template['unitId'] = topic['unitId']
+                    template['objectiveId'] = f"{topic['unitId']}-generated-{skill}"
+                    template['variantFamilyId'] = f'a1-generated-{topic["id"]}-{skill}-{variant + 1:02d}'
+                    template['kind'] = 'practice'
+                    template['content']['id'] = f'generated-{key}'
+                    template['content']['prompt'] = f'Practise {topic["label"]}.'
+                    template['content']['stimulus'] = None
+                    template['content']['learnerVisibleFields'] = ['prompt']
+                    facet = 'meaning' if skill in {'reading', 'listening'} else 'production'
+                    template['targetRubrics'] = [{'targetId': target_ids[0], 'facet': facet,
+                        'criterion': f'Communicate about {topic["label"]}.',
+                        'anchors': {'correctWhen': f'The learner communicates appropriately about {topic["label"]}.'},
+                        'results': ['correct', 'partial', 'incorrect', 'uncertain', 'notObserved'],
+                        'authoringTargetId': topic['id'], 'itemKey': None}]
+                    if skill in {'listening', 'vocabulary'}:
+                        template['assessment'] = 'deterministic'
+                        template['content']['questions'] = [{'id': 'q1', 'prompt': template['content']['prompt'],
+                            'targetId': target_ids[0], 'facet': facet, 'responseKey': 'answer',
+                            'acceptedAnswers': [], 'normalisation': 'text', 'unmatchedOutcome': 'uncertain'}]
+                    else:
+                        template['assessment'] = 'model'
+                    self.bps[template['id']] = template
+                    self.course['blueprints'].append(template)
 
     def cleanup(self, tx):
         now = self.now()
@@ -374,6 +373,8 @@ class LearningService:
         return selected, reason
 
     def pick_skill(self, tx, skill, count, topic_id=None):
+        if skill == 'writing':
+            count = 1
         full_pool = self.skill_pools[skill]
         pool = full_pool
         if topic_id:
@@ -381,9 +382,14 @@ class LearningService:
             if not topic:
                 raise AppError('NOT_FOUND', 'This topic could not be found.', 404)
             targets = set(topic.get('targetIds', []))
-            scoped = [bp for bp in pool if any(rule['targetId'] in targets for rule in bp['targetRubrics'])]
-            if scoped:
-                pool = scoped
+            generated = [bp for bp in self.bps.values()
+                         if bp['id'].startswith(f"a1-generated-{topic_id}-{skill}-")]
+            if generated:
+                pool = generated
+            else:
+                scoped = [bp for bp in pool if any(rule['targetId'] in targets for rule in bp['targetRubrics'])]
+                if scoped:
+                    pool = scoped
         profile = tx.get('profiles', self.owner_id) or {}
         attempts = tx.all('attempts')
         practiced = {attempt['blueprintId'] for attempt in attempts}
@@ -447,6 +453,10 @@ class LearningService:
 
     def topic_reading_blueprints(self, topic):
         targets = set(topic.get('targetIds', []))
+        generated = [blueprint for blueprint in self.bps.values()
+                     if blueprint['id'].startswith(f"a1-generated-{topic['id']}-reading-")]
+        if len(generated) >= 10:
+            return generated[:10]
         matched = [blueprint for blueprint in self.pool
                    if any(rule['targetId'] in targets for rule in blueprint['targetRubrics'])]
         # A few introductory topics use a curriculum alias (for example
@@ -775,10 +785,10 @@ class LearningService:
                 elif operation == 'smaller':
                     if block['phase'] not in {'reading', 'teaching', 'answering', 'feedback'}:
                         raise AppError('INVALID_STEP', 'This block is already complete.')
-                    # Keep the shortened lesson predictable: three questions
+                    # Keep the shortened lesson predictable: one question
                     # total, while preserving the current question if the
                     # learner already started the set.
-                    block['blueprintIds'] = block['blueprintIds'][:max(3, block['cursor'] + 1)]
+                    block['blueprintIds'] = block['blueprintIds'][:max(1, block['cursor'] + 1)]
                 elif operation == 'hint':
                     if block['phase'] != 'answering':
                         raise AppError('INVALID_STEP', 'Hints are available while answering.')

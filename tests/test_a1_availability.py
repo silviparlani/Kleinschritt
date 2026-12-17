@@ -19,6 +19,24 @@ class A1AvailabilityTests(unittest.TestCase):
                 self.assertTrue(any(bp['id'] for bp in service.topic_reading_blueprints(topic)
                                     if any(rule['targetId'] in topic['targetIds'] for rule in bp['targetRubrics'])))
 
+            topic = next(topic for topic in service.inventory['topics'] if topic['level'] == 'A1')
+            with service.store.transaction() as tx:
+                reading = service.topic_reading_blueprints(topic)
+                listening, _ = service.pick_skill(tx, 'listening', 10, topic['id'])
+                speaking, _ = service.pick_skill(tx, 'speaking', 10, topic['id'])
+                writing, _ = service.pick_skill(tx, 'writing', 10, topic['id'])
+                vocabulary, _ = service.pick_skill(tx, 'vocabulary', 10, topic['id'])
+            self.assertEqual(len(reading), 10)
+            self.assertEqual(len(listening), 10)
+            self.assertEqual(len(speaking), 10)
+            self.assertEqual(len(writing), 1)
+            self.assertEqual(len(vocabulary), 10)
+            self.assertTrue(all(topic['id'] in blueprint['id'] for blueprint in reading))
+            self.assertTrue(all(topic['id'] in blueprint_id for blueprint_id in listening))
+            self.assertTrue(all(topic['id'] in blueprint_id for blueprint_id in speaking))
+            self.assertTrue(all(topic['id'] in blueprint_id for blueprint_id in writing))
+            self.assertTrue(all(topic['id'] in blueprint_id for blueprint_id in vocabulary))
+
 
 if __name__ == '__main__':
     unittest.main()
