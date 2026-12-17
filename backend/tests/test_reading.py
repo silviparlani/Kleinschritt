@@ -167,6 +167,7 @@ class ReadingTests(unittest.TestCase):
         for mutate in (lambda d: d['questions'][0].update(answer='invented'),
                        lambda d: d['questions'][0].update(blueprintId='unapproved'),
                        lambda d: d.update(passage='Hallo!'),
+                       lambda d: d.update(passage=d['passage'] + ' 550e8400-e29b-41d4-a716-446655440000'),
                        lambda d: d['questions'].pop(),
                        lambda d: d.update(mastery='B2')):
             data = fixture(bps)

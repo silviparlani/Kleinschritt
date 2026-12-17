@@ -34,7 +34,8 @@ def validate_reading(data, blueprints, context=None):
     # than discarding an otherwise coherent passage and wasting another call.
     minimum, maximum = ((max(60, guide['minWords'] - 20), guide['maxWords'] + 20)
                         if guide else (80, 220))
-    if not isinstance(passage, str) or not minimum <= len(passage.split()) <= maximum or len(passage) > 3000:
+    if (not isinstance(passage, str) or not minimum <= len(passage.split()) <= maximum or len(passage) > 3000
+            or re.search(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b', passage, re.I)):
         raise ValueError('Passage must be a short complete text')
     questions = data['questions']
     if not isinstance(questions, list) or len(questions) != len(blueprints):
