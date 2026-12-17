@@ -111,14 +111,17 @@ class LearningService:
                 pass
         self.bps = {b['id']: b for b in self.course['blueprints']}
         self.targets = {t['id']: t for t in self.course['targets']}
-        # Keep the authored teaching subset for inline explanations, but make
-        # the reading practice pool use every A1 reading exercise. This gives
-        # generated passages enough distinct assessment slots for a full lesson.
-        self.pool = [bp for bp in self.course['blueprints']
-                     if bp['id'].startswith('a1-contact-') and bp['kind'] == 'practice' and bp['skill'] == 'reading']
+        self.expand_a1_practice()
+        # Every A1 unit is now eligible for generated practice. The original
+        # authored blueprints remain unchanged; generated topic blueprints are
+        # additive wrappers used only to declare assessment targets.
+        def is_a1(bp):
+            return bp['id'].startswith('a1-generated-') or bp['id'].startswith('a1-contact-')
+        self.pool = [bp for bp in self.bps.values()
+                     if is_a1(bp) and bp['kind'] == 'practice' and bp['skill'] == 'reading']
         self.skill_pools = {
-            skill: [bp for bp in self.course['blueprints']
-                    if bp['id'].startswith('a1-contact-') and bp['kind'] == 'practice' and bp['skill'] == skill]
+            skill: [bp for bp in self.bps.values()
+                    if is_a1(bp) and bp['kind'] == 'practice' and bp['skill'] == skill]
             for skill in ('listening', 'writing', 'speaking')
         }
         self.skill_pools['vocabulary'] = [self.bps[bid] for bid in (
@@ -157,6 +160,59 @@ class LearningService:
             clone['content']['serverOnly']['acceptedAnswers'] = clone['content']['questions'][0]['acceptedAnswers']
             self.bps[clone['id']] = clone
             self.skill_pools['vocabulary'].append(clone)
+
+    def expand_a1_practice(self):
+        """Create target/rubric declarations for every A1 inventory topic.
+
+        The curriculum already contains the A1 topic inventory, but only the
+        contact unit has authored exercises. Gemini supplies the learner-facing
+        wording; these small declarations supply stable assessment identities
+        and let every A1 topic use the same generated lesson pipeline.
+        """
+        a1_topics = [topic for topic in self.inventory['topics'] if topic.get('level') == 'A1']
+        templates = {skill: next(bp for bp in self.course['blueprints']
+                                 if bp['skill'] == skill and bp['kind'] == 'practice')
+                     for skill in ('reading', 'listening', 'writing', 'speaking')}
+        for topic in a1_topics:
+            target_ids = list(topic.get('targetIds', []))
+            if not target_ids:
+                target_id = f"a1-topic-{topic['id'].encode('utf-8').hex()}"
+                target_ids = [target_id]
+                topic['targetIds'] = target_ids
+                self.targets[target_id] = {'id': target_id, 'kind': 'communication',
+                    'facets': ['meaning', 'production'], 'label': topic['label'],
+                    'scope': topic.get('scope', ''), 'sourceIds': [], 'mappingType': 'editorial'}
+            for skill in ('reading', 'listening', 'writing', 'speaking'):
+                existing = [bp for bp in self.bps.values() if bp.get('skill') == skill and
+                            any(rule['targetId'] in target_ids for rule in bp.get('targetRubrics', []))]
+                if existing and topic['unitId'] == 'a1-contact':
+                    continue
+                template = deepcopy(templates[skill])
+                key = f"{topic['id']}-{skill}"
+                template['id'] = f'a1-generated-{key}'
+                template['unitId'] = topic['unitId']
+                template['objectiveId'] = f"{topic['unitId']}-generated-{skill}"
+                template['variantFamilyId'] = f'a1-generated-{topic["id"]}-{skill}'
+                template['kind'] = 'practice'
+                template['content']['id'] = f'generated-{key}'
+                template['content']['prompt'] = f'Practise {topic["label"]}.'
+                template['content']['stimulus'] = None
+                template['content']['learnerVisibleFields'] = ['prompt']
+                facet = 'meaning' if skill in {'reading', 'listening'} else 'production'
+                template['targetRubrics'] = [{'targetId': target_ids[0], 'facet': facet,
+                    'criterion': f'Communicate about {topic["label"]}.',
+                    'anchors': {'correctWhen': f'The learner communicates appropriately about {topic["label"]}.'},
+                    'results': ['correct', 'partial', 'incorrect', 'uncertain', 'notObserved'],
+                    'authoringTargetId': topic['id'], 'itemKey': None}]
+                if skill in {'listening', 'vocabulary'}:
+                    template['assessment'] = 'deterministic'
+                    template['content']['questions'] = [{'id': 'q1', 'prompt': template['content']['prompt'],
+                        'targetId': target_ids[0], 'facet': facet, 'responseKey': 'answer',
+                        'acceptedAnswers': [], 'normalisation': 'text', 'unmatchedOutcome': 'uncertain'}]
+                else:
+                    template['assessment'] = 'model'
+                self.bps[template['id']] = template
+                self.course['blueprints'].append(template)
 
     def cleanup(self, tx):
         now = self.now()
@@ -397,7 +453,8 @@ class LearningService:
         # “greeting” versus the authored farewell target). Do not strand the
         # learner behind a perpetual “being prepared” screen: prioritize any
         # matching exercises, then complete a normal ten-question reading set.
-        return matched + [blueprint for blueprint in self.pool if blueprint not in matched]
+        ordered = matched + [blueprint for blueprint in self.pool if blueprint not in matched]
+        return ordered[:10]
 
     def new_block(self, tx, session_id=None, reading=None):
         ids, reason = self.pick(tx)
@@ -995,5 +1052,5 @@ class LearningService:
                 topics.append({'id': topic['id'], 'label': topic['label'], 'kind': topic['kind'], 'checked': checked,
                     'state': 'mastered' if checked else 'practising' if any(s.get('evidence') for s in matched) else 'introduced' if matched or topic['id'] in introductions else 'not-started'})
             units.append({'id': unit['id'], 'title': unit['title'], 'goal': unit['goal'], 'level': unit['level'],
-                'available': unit['id'] == 'a1-contact', 'topics': topics})
-        return {'units': units, 'note': 'A draft learning path. Practice in this preview covers a small part of Unit 1; no CEFR level has been awarded.'}
+                'available': unit['level'] == 'A1', 'topics': topics})
+        return {'units': units, 'note': 'A1 is available with Gemini-generated introductions and practice. A2 and B1 remain planned; no CEFR level has been awarded.'}

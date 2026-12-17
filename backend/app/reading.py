@@ -42,7 +42,8 @@ def validate_reading(data, blueprints, context=None):
     expected = {b['id']: b for b in blueprints}
     seen, adapted = set(), {}
     for question_index, q in enumerate(questions):
-        if not isinstance(q, dict) or set(q) != {'blueprintId', 'person', 'answer', 'evidence'}:
+        if not isinstance(q, dict) or set(q) not in ({'blueprintId', 'person', 'answer', 'evidence'},
+                                                        {'blueprintId', 'person', 'answer', 'evidence', 'prompt'}):
             raise ValueError('Invalid question fields')
         if not all(isinstance(v, str) for v in q.values()) or not all(q[k].strip() for k in ('blueprintId', 'answer', 'evidence')):
             raise ValueError('Invalid question values')
@@ -111,7 +112,9 @@ def validate_reading(data, blueprints, context=None):
         elif content_id == 'labels-read':
             prompt = 'Which label or short written detail appears in the passage?'
         else:
-            raise ValueError('Unsupported reading target')
+            prompt = q.get('prompt')
+            if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 800:
+                raise ValueError('Generated reading question prompt is missing')
         bp = deepcopy(expected[bid])
         # Keep canonical target/facet and variant-family identities. Model output
         # cannot introduce targets, award mastery or inflate family diversity.
@@ -135,7 +138,7 @@ def generate_reading(blueprints, context=None):
     config = local_config()
     if not config.get('GEMINI_API_KEY') or not config.get('GEMINI_MODEL'):
         raise ReadingUnavailable('Reading generation needs the Gemini key and model configured on this Mac.')
-    question_schema = {'type': 'object', 'properties': {name: {'type': 'string'} for name in ('blueprintId', 'person', 'answer', 'evidence')},
+    question_schema = {'type': 'object', 'properties': {name: {'type': 'string'} for name in ('blueprintId', 'person', 'answer', 'evidence', 'prompt')},
                        'required': ['blueprintId', 'person', 'answer', 'evidence'], 'additionalProperties': False}
     question_count = len(blueprints)
     if not 1 <= question_count <= 10:
@@ -160,6 +163,7 @@ def generate_reading(blueprints, context=None):
         'For a pronoun question use singular sie, and state the relevant person unambiguously. Quote multiple consecutive sentences if needed so evidence contains BOTH the person name and the pronoun. '
         'For slower-speech questions specifically use a request to slow down, not repeat. '
         'For residence explicitly state a named person wohnt in a city, not where they walk or visit. For language explicitly state a named person speaks ein bisschen of a language. For wellbeing explicitly quote how a named person says they feel. Set person to that name, also present in evidence. Other records can use an empty person string. For formal address, answer must be a full question with Sie or Ihnen. '
+        'For any supplied generic topic criterion, include a concise learner-facing English question in prompt. '
         'Do not add lessons, translations, slogans, advice or progress judgments. Refer to only one person with singular sie in the pronoun evidence. Ensure the passage contains every required fact before producing records.')
     constraints = [{'blueprintId': b['id'], 'criterion': b['targetRubrics'][0]['criterion'],
                     'exampleQuestionType': b['content']['prompt']} for b in blueprints]
