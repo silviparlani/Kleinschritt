@@ -112,7 +112,9 @@ class ReadingTests(unittest.TestCase):
         finished = self.change(block, 'finish')
         self.assertNotIn('reading', finished)
         with self.service.store.transaction() as tx:
-            self.assertNotIn(PASSAGE, json.dumps(tx.all('blocks')))
+            saved = tx.get('blocks', block['id'])['generatedContent']
+            self.assertEqual(saved['kind'], 'reading-passage')
+            self.assertEqual(saved['passage'], PASSAGE)
             self.assertNotIn(PASSAGE, json.dumps(tx.all('attempts')))
 
     def test_continue_generates_once_and_replay_does_not(self):

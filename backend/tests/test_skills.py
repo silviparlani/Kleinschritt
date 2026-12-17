@@ -72,6 +72,10 @@ class SkillFlowTests(unittest.TestCase):
     def test_listening_and_vocabulary_grade_and_advance(self):
         listening = self.plan('listening')
         self.assertGreaterEqual(len(listening['task']['audioText'].split()), 2)
+        with self.service.store.transaction() as tx:
+            saved = tx.get('blocks', listening['id'])['generatedContent']
+            self.assertEqual(saved['kind'], 'listening-transcripts')
+            self.assertTrue(saved['transcripts'][0]['transcript'])
         listening = self.submit(listening, 'goodbye')
         self.assertEqual(listening['phase'], 'feedback')
 

@@ -410,6 +410,14 @@ class LearningService:
             block.update(reading=reading, kind='generated-reading', phase='reading', blueprintIds=list(reading['blueprints']))
             if reading.get('topicId'):
                 block['topicId'] = reading['topicId']
+            context = reading.get('context', {})
+            content_id = str(uuid4())
+            block['generatedContentId'] = content_id
+            block['generatedContent'] = {
+                'id': content_id, 'kind': 'reading-passage', 'skill': 'reading',
+                'topicId': reading.get('topicId') or context.get('topicId'),
+                'topicTitle': context.get('topicTitle'), 'level': reading.get('level', context.get('level', 'A1')),
+                'title': reading['title'], 'passage': reading['passage'], 'createdAt': now.isoformat()}
         tx.put('blocks', bid, block)
         profile = tx.get('profiles', self.owner_id) or {'ownerId': self.owner_id, 'completedTasks': 0}
         profile['currentBlockId'] = bid
@@ -438,6 +446,16 @@ class LearningService:
             block['generatedBlueprints'] = {bp['id']: bp for bp in generated['blueprints']}
             block['generatedTitle'] = generated['title']
             block['practiceLevel'] = generated['level']
+            if skill == 'listening':
+                content_id = str(uuid4())
+                context = generated.get('context', {})
+                block['generatedContentId'] = content_id
+                block['generatedContent'] = {
+                    'id': content_id, 'kind': 'listening-transcripts', 'skill': skill,
+                    'topicId': topic_id or context.get('topicId'), 'topicTitle': context.get('topicTitle'),
+                    'level': generated['level'], 'title': generated['title'],
+                    'transcripts': [{'blueprintId': bp['id'], 'transcript': bp['content']['serverOnly']['generatedAudioText']}
+                                    for bp in generated['blueprints']], 'createdAt': now.isoformat()}
         if topic_id:
             block['topicId'] = topic_id
         if skill == 'listening' and not generated:
@@ -755,7 +773,8 @@ class LearningService:
         tx.put('attempts', attempt_id, {'id': attempt_id, 'ownerId': self.owner_id, 'blueprintId': bp['id'],
             'objectiveId': bp['objectiveId'], 'curriculumVersion': block['curriculumVersion'],
             'createdAt': now.isoformat(), 'observations': rows, 'reviewEvents': events,
-            'assessmentKind': 'model' if bp['assessment'] == 'model' else 'deterministic'})
+            'assessmentKind': 'model' if bp['assessment'] == 'model' else 'deterministic',
+            'lessonId': block['id'], 'generatedContentId': block.get('generatedContentId')})
         profile = tx.get('profiles', self.owner_id)
         profile['completedTasks'] += 1
         tx.put('profiles', self.owner_id, profile)
