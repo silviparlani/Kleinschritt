@@ -118,3 +118,17 @@ class MasteryTests(unittest.TestCase):
             row = next(item for item in service.course_view()['units'][0]['topics'] if item['id'] == topic['id'])
             self.assertTrue(row['checked'])
             self.assertEqual(row['state'], 'mastered')
+
+    def test_generated_topic_listening_evidence_updates_listening_meter(self):
+        with tempfile.TemporaryDirectory() as folder:
+            service = create_app(folder + '/test.sqlite3', testing=True).state.service
+            topic = next(item for item in service.inventory['topics'] if item['id'] == 'a1-contact-grammar-01')
+            target = topic['targetIds'][0]
+            self.assertTrue(any(bp['id'].startswith(f'a1-generated-{topic["id"]}-listening-')
+                                for bp in service.bps.values()))
+            state = secure_state(target, 'meaning', 'listening')
+            with service.store.transaction() as tx:
+                tx.put('targets', state['id'], state)
+            listening = next(item for item in service.introduction(topic['id'])['progress'] if item['skill'] == 'listening')
+            self.assertEqual(listening['percent'], 100)
+            self.assertEqual(listening['state'], 'in-progress')

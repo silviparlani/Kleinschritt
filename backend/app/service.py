@@ -1112,6 +1112,13 @@ class LearningService:
         progress_pools = {'reading': self.pool, **{skill: self.skill_pools[skill]
                           for skill in ('listening', 'writing', 'speaking')}}
         for skill, pool in progress_pools.items():
+            # Topic practice may use generated blueprints that are stored in
+            # self.bps but are intentionally not part of the authored pool.
+            # Include them when deriving the topic's skill meter, otherwise
+            # valid generated listening evidence is invisible to progress.
+            generated_pool = [bp for bp in self.bps.values()
+                              if bp['id'].startswith(f'a1-generated-{topic["id"]}-{skill}-')]
+            pool = list(pool) + generated_pool
             relevant = [rule for bp in pool for rule in bp['targetRubrics']
                         if rule['targetId'] in topic_targets or any(alias and alias in ''.join(character for character in bp['id'].lower() if character.isalnum()) for alias in topic_aliases)]
             keys = {identity(rule['targetId'], rule['facet'], skill) for rule in relevant}
