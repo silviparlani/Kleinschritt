@@ -107,3 +107,14 @@ class MasteryTests(unittest.TestCase):
             self.assertFalse(checked())
             with service.store.transaction() as tx:
                 self.assertEqual(len(tx.get('targets', state['id'])['evidence']), 5)
+
+    def test_maintenance_topic_is_checked_after_mastery_progress_is_compacted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            service = create_app(folder + '/test.sqlite3', testing=True).state.service
+            topic = service.inventory['topics'][0]
+            with service.store.transaction() as tx:
+                tx.put('profiles', service.owner_id, {'ownerId': service.owner_id,
+                      'completedTasks': 0, 'maintenanceTopics': [topic['id']]})
+            row = next(item for item in service.course_view()['units'][0]['topics'] if item['id'] == topic['id'])
+            self.assertTrue(row['checked'])
+            self.assertEqual(row['state'], 'mastered')

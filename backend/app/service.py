@@ -1253,6 +1253,8 @@ class LearningService:
             states = tx.all('targets')
             by_requirement = {(s['targetId'], s['facet'], s['skill']): s for s in states}
             introductions = {intro['topicId'] for intro in tx.all('topicIntroductions')}
+            profile = tx.get('profiles', self.owner_id) or {}
+            maintenance_topics = set(profile.get('maintenanceTopics', []))
         units = []
         for unit in self.course['units']:
             topics = []
@@ -1260,7 +1262,10 @@ class LearningService:
                 if topic['unitId'] != unit['id']:
                     continue
                 matched = [s for s in states if s['targetId'] in topic['targetIds']]
-                checked = topic_mastery(topic, by_requirement)
+                # A completed mastery check is moved to maintenanceTopics and
+                # its rolling topicProgress record is removed. Keep that
+                # canonical state visible on the curriculum checklist.
+                checked = topic['id'] in maintenance_topics or topic_mastery(topic, by_requirement)
                 topics.append({'id': topic['id'], 'label': topic['label'], 'kind': topic['kind'], 'checked': checked,
                     'state': 'mastered' if checked else 'practising' if any(s.get('evidence') for s in matched) else 'introduced' if matched or topic['id'] in introductions else 'not-started'})
             units.append({'id': unit['id'], 'title': unit['title'], 'goal': unit['goal'], 'level': unit['level'],
