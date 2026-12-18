@@ -36,6 +36,8 @@ def _validate(data, blueprints, skill, context):
         accepted = item['acceptedAnswer'] if item['acceptedAnswer'] is None else _text(item['acceptedAnswer'], 'accepted answer', 300)
         if skill in {'listening', 'speaking'} and not audio:
             raise ValueError('Generated audio script is missing.')
+        if skill == 'listening' and audio.casefold() in prompt.casefold():
+            raise ValueError('Listening prompt must not reveal the audio transcript.')
         if skill in {'listening', 'vocabulary'} and not accepted:
             raise ValueError('Generated accepted answer is missing.')
         if skill == 'writing' and stimulus:
@@ -67,7 +69,11 @@ def generate_practice(blueprints, skill, context):
     if skill == 'writing':
         instruction = 'Create one short beginner German writing task. The learner must produce an original response; do not include a model answer or fixed stimulus.'
     elif skill == 'listening':
-        instruction = 'Create a short natural German audio script and one question for each exercise. The script must contain the answer and must be suitable for browser text-to-speech.'
+        instruction = ('Create a short natural German audio script and one question for each exercise. '
+                       'The learner sees only the question and hears the separate audio script. '
+                       'Write the question as a brief task instruction only; never paste, quote, translate, '
+                       'summarize or append the audio script or its answer in prompt. The script must contain '
+                       'the answer and must be suitable for browser text-to-speech.')
     elif skill == 'speaking':
         instruction = 'Create a short natural German role-play prompt and audio tutor prompt for each exercise. The learner must produce an original spoken response.'
     else:
