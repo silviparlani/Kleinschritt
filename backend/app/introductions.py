@@ -8,6 +8,9 @@ class IntroductionUnavailable(Exception):
     pass
 
 
+INTRO_PROMPT_VERSION = 'intro-v2'
+
+
 def validate_introduction(data):
     if not isinstance(data, dict) or set(data) != {'introduction', 'usage', 'examples', 'notes'}:
         raise ValueError('Invalid introduction fields')

@@ -11,7 +11,8 @@ from tools.compile_unit import ROOT, compile_unit
 from tools.lesson_runtime import grade_fixed, learner_payload
 from backend.app.learning import introduced, readiness, schedule, study_day, mastered_target, topic_mastery
 from backend.app.reading import ReadingUnavailable, generate_reading
-from backend.app.introductions import IntroductionUnavailable, generate_introduction, answer_introduction_question
+from backend.app.introductions import (INTRO_PROMPT_VERSION, IntroductionUnavailable,
+                                        answer_introduction_question, generate_introduction)
 from backend.app.assessment import (AssessmentUnavailable, grade_audio_response, grade_mastery_text_responses,
                                     grade_open_response)
 from backend.app.practice_generation import PracticeGenerationUnavailable, generate_practice
@@ -1154,7 +1155,8 @@ class LearningService:
                 previous = tx.get('introRequests', request_id)
                 if previous and previous['payloadHash'] != fingerprint:
                     raise AppError('REQUEST_CONFLICT', 'This request was already used for a different change.')
-                if tx.get('introLessons', topic_id):
+                existing_lesson = tx.get('introLessons', topic_id)
+                if existing_lesson and existing_lesson.get('promptVersion') == INTRO_PROMPT_VERSION:
                     tx.put('introRequests', request_id, {'payloadHash': fingerprint, 'topicId': topic_id})
                     return self.introduction_view(tx, topic, unit)
                 if previous:
@@ -1165,20 +1167,21 @@ class LearningService:
                     content = self.store.shared_get('introductions', topic_id)
                 except Exception:
                     content = None
-            if content and content.get('topicId') == topic_id:
+            if content and content.get('topicId') == topic_id and content.get('promptVersion') == INTRO_PROMPT_VERSION:
                 content = {key: content[key] for key in ('introduction', 'usage', 'examples', 'notes') if key in content}
             else:
                 content = self.introduction_generator(topic, unit)
                 if getattr(self.store, 'is_cloud', False):
                     try:
                         self.store.shared_put('introductions', topic_id, dict(content, topicId=topic_id,
-                            curriculumVersion=self.course['version']))
+                            curriculumVersion=self.course['version'], promptVersion=INTRO_PROMPT_VERSION))
                     except Exception:
                         # User progress must still succeed if the shared cache
                         # is temporarily unavailable.
                         pass
             now = self.now()
             lesson = dict(content, id=str(uuid4()), topicId=topic_id, ownerId=self.owner_id,
+                          promptVersion=INTRO_PROMPT_VERSION,
                           createdAt=now.isoformat())
             with self.store.transaction() as tx:
                 tx.put('introLessons', topic_id, lesson)
