@@ -12,7 +12,8 @@ from tools.lesson_runtime import grade_fixed, learner_payload
 from backend.app.learning import introduced, readiness, schedule, study_day, mastered_target, topic_mastery
 from backend.app.reading import ReadingUnavailable, generate_reading
 from backend.app.introductions import IntroductionUnavailable, generate_introduction, answer_introduction_question
-from backend.app.assessment import AssessmentUnavailable, grade_audio_response, grade_open_response
+from backend.app.assessment import (AssessmentUnavailable, grade_audio_response, grade_mastery_text_responses,
+                                    grade_open_response)
 from backend.app.practice_generation import PracticeGenerationUnavailable, generate_practice
 
 OWNER = 'local-preview'
@@ -86,6 +87,7 @@ class LearningService:
         self.reading_generator = generate_reading
         self.assessment_generator = grade_open_response
         self.audio_assessment_generator = grade_audio_response
+        self.mastery_assessment_generator = grade_mastery_text_responses
         self.practice_generator = generate_practice
         self.generation_lock = Lock()
         self.owner_id = owner_id
@@ -289,7 +291,7 @@ class LearningService:
                   'writing': 'Writing practice', 'speaking': 'Speaking practice',
                   'vocabulary': 'Vocabulary practice'}
         result.update(total=len(block['blueprintIds']), title=block.get('generatedTitle', titles.get(skill, 'Practice')), skill=skill, estimatedMinutes=5,
-                      completed=block['cursor'] + (1 if block['phase'] == 'feedback' else 0), feedback=block.get('feedback'),
+                      completed=len(block['blueprintIds']) if block['phase'] == 'complete' else block['cursor'] + (1 if block['phase'] == 'feedback' else 0), feedback=block.get('feedback'),
                       hasMore=block['cursor'] + 1 < len(block['blueprintIds']))
         if block.get('topicId'):
             topic, _ = self.introduction_topic(block['topicId'])
@@ -621,7 +623,13 @@ class LearningService:
                 matches = list(pool)
             if matches:
                 matched_skills.add(skill)
-            selected.extend(bp['id'] for bp in matches[:3])
+            # A topic may have only one directly tagged exercise.  Keep the
+            # mastery check substantial by filling the remaining slots from
+            # the same skill pool instead of silently shrinking to one item.
+            chosen = list(matches[:3])
+            chosen_ids = {bp['id'] for bp in chosen}
+            chosen.extend(bp for bp in pool if bp['id'] not in chosen_ids and len(chosen) < 3)
+            selected.extend(bp['id'] for bp in chosen)
         if matched_skills != {'reading', 'listening', 'writing', 'speaking'}:
             raise AppError('PRACTICE_NOT_READY', 'This mastery test is not ready yet.')
         bid = str(uuid4()); now = self.now()
@@ -689,6 +697,8 @@ class LearningService:
                     candidate = self.get_block(tx, bid)
                     bp = self.blueprint(candidate)
                     needs_assessment = bp['assessment'] == 'model'
+                    is_mastery = candidate.get('kind') == 'mastery-test'
+                    mastery_final = is_mastery and candidate['cursor'] + 1 == len(candidate['blueprintIds'])
                 if needs_assessment:
                     if (candidate['version'] != body.get('expectedVersion') or candidate['phase'] != 'answering'
                             or body.get('opportunityId') != f'{candidate["id"]}:{candidate["cursor"]}'):
@@ -698,15 +708,39 @@ class LearningService:
                     try:
                         answer = body.get('answers', {}).get('answer', '')
                         if bp['skill'] == 'speaking' and body.get('audioBase64'):
-                            assessment = self.audio_assessment_generator(
+                            audio_assessment = self.audio_assessment_generator(
                                 bp, body['audioBase64'], body.get('audioMimeType', ''))
+                            if is_mastery:
+                                if mastery_final:
+                                    return self._mutate(operation, body, bid,
+                                                        mastery_assessments=self._mastery_batch_assessments(
+                                                            candidate, body, audio_assessment))
+                                return self._mutate(operation, body, bid,
+                                                    mastery_collect=True,
+                                                    mastery_audio_assessment=audio_assessment)
+                            assessment = audio_assessment
                         else:
+                            if is_mastery and not mastery_final:
+                                return self._mutate(operation, body, bid, mastery_collect=True)
+                            if is_mastery and mastery_final:
+                                return self._mutate(operation, body, bid,
+                                                    mastery_assessments=self._mastery_batch_assessments(candidate, body))
                             assessment = self.assessment_generator(bp, answer)
                         return self._mutate(operation, body, bid, model_assessment=assessment)
                     except AssessmentUnavailable as error:
                         raise AppError('ASSESSMENT_UNAVAILABLE', str(error), 503) from None
                     finally:
                         self.generation_lock.release()
+            if operation == 'submit' and bid:
+                with self.store.transaction() as tx:
+                    candidate = self.get_block(tx, bid)
+                if candidate.get('kind') == 'mastery-test':
+                    if candidate['phase'] != 'answering' or candidate['cursor'] + 1 >= len(candidate['blueprintIds']):
+                        # The final deterministic item is committed together
+                        # with any deferred model assessments below.
+                        return self._mutate(operation, body, bid,
+                                            mastery_assessments=self._mastery_batch_assessments(candidate, body))
+                    return self._mutate(operation, body, bid, mastery_collect=True)
             return self._mutate(operation, body, bid)
         # Only one generation in flight for this local learner. Network I/O is
         # outside the database transaction so reads and saves stay responsive.
@@ -772,7 +806,31 @@ class LearningService:
     def request_hash(operation, body, bid):
         return hashlib.sha256(json.dumps({'operation': operation, 'block': bid, 'body': body}, sort_keys=True).encode()).hexdigest()
 
-    def _mutate(self, operation, body, bid=None, reading=None, model_assessment=None, practice=None):
+    @staticmethod
+    def _mastery_response(bp, body, assessment=None):
+        answers = dict(body.get('answers') or {})
+        return {'blueprintId': bp['id'], 'answers': answers,
+                'audio': bool(body.get('audioBase64')), 'assessment': assessment}
+
+    def _mastery_batch_assessments(self, block, body, current_audio_assessment=None):
+        """Build the final mastery assessment map without touching storage."""
+        responses = list(block.get('masteryAnswers', []))
+        bp = self.blueprint(block)
+        responses.append(self._mastery_response(bp, body, current_audio_assessment))
+        text_items, assessments = [], {}
+        for response in responses:
+            exercise = self.bps[response['blueprintId']]
+            if response.get('assessment'):
+                assessments[exercise['id']] = response['assessment']
+            elif exercise['assessment'] == 'model':
+                answer = response.get('answers', {}).get('answer', '')
+                text_items.append({'blueprint': exercise, 'answer': answer})
+        if text_items:
+            assessments.update(self.mastery_assessment_generator(text_items))
+        return assessments
+
+    def _mutate(self, operation, body, bid=None, reading=None, model_assessment=None, practice=None,
+                mastery_collect=False, mastery_audio_assessment=None, mastery_assessments=None):
         request_id = body['requestId']
         payload_hash = self.request_hash(operation, body, bid)
         with self.store.transaction() as tx:
@@ -859,7 +917,11 @@ class LearningService:
                         raise AppError('INVALID_STEP', 'Hints are available while answering.')
                     block['assisted'] = True
                 elif operation == 'submit':
-                    self.submit(tx, block, body, model_assessment)
+                    if block.get('kind') == 'mastery-test':
+                        self.submit_mastery(tx, block, body, mastery_collect,
+                                            mastery_audio_assessment, mastery_assessments or {})
+                    else:
+                        self.submit(tx, block, body, model_assessment)
                 else:
                     raise AppError('UNKNOWN_ACTION', 'This action is not available.', 404)
                 block['version'] += 1
@@ -868,6 +930,69 @@ class LearningService:
             tx.put('blocks', block['id'], block)
             tx.put('requests', request_id, {'ownerId': self.owner_id, 'payloadHash': payload_hash, 'blockId': block['id']})
             return self.public_block(block)
+
+    def submit_mastery(self, tx, block, body, collect, audio_assessment, assessments):
+        if block['phase'] != 'answering' or body.get('opportunityId') != f'{block["id"]}:{block["cursor"]}':
+            raise AppError('ALREADY_ANSWERED', 'This question is no longer waiting for an answer.')
+        bp = self.blueprint(block)
+        answers = body.get('answers') or {}
+        if not any(value.strip() for value in answers.values()) and not body.get('audioBase64'):
+            raise AppError('EMPTY_ANSWER', 'Write a short answer, or pause here.', 422)
+        response = self._mastery_response(bp, body, audio_assessment)
+        final = block['cursor'] + 1 == len(block['blueprintIds'])
+        if collect and not final:
+            block.setdefault('masteryAnswers', []).append(response)
+            block['cursor'] += 1
+            block.update(phase='answering', feedback=None, draft='', assisted=False)
+            self.introduce_targets(tx, self.blueprint(block))
+            return
+        if not final:
+            raise AppError('ASSESSMENT_REQUIRED', 'This mastery answer still needs to be assessed. Try again.', 503)
+
+        responses = list(block.get('masteryAnswers', [])) + [response]
+        if len(responses) != len(block['blueprintIds']):
+            raise AppError('MASTERY_INCOMPLETE', 'The mastery test is incomplete. Reload it and try again.', 409)
+        for item in responses:
+            exercise = self.bps[item['blueprintId']]
+            item_assessment = item.get('assessment') or assessments.get(exercise['id'])
+            if exercise['assessment'] == 'model' and not item_assessment:
+                raise AppError('ASSESSMENT_REQUIRED', 'The mastery test still needs assessment. Try again.', 503)
+            rows = (item_assessment['observations'] if item_assessment else
+                    grade_fixed(exercise, item['answers'], assisted=False))
+            self.record_attempt(tx, block, exercise, item['answers'], rows, item_assessment)
+        block.pop('masteryAnswers', None)
+        block.update(cursor=len(block['blueprintIds']) - 1, phase='complete', feedback=None, draft='', assisted=False)
+
+    def record_attempt(self, tx, block, bp, answers, rows, model_assessment=None):
+        """Persist one mastery or regular attempt using the same ledger shape."""
+        now = self.now()
+        attempt_id = f'{block["id"]}:{block["blueprintIds"].index(bp["id"])}'
+        events = []
+        for row in rows:
+            key = identity(row['targetId'], row['facet'], row['skill'])
+            state = tx.get('targets', key)
+            if not state:
+                state = {'id': key, 'ownerId': self.owner_id, 'targetId': row['targetId'],
+                         'facet': row['facet'], 'skill': row['skill'],
+                         'introducedAt': now.isoformat(), 'review': introduced(now),
+                         'state': 'introduced', 'evidence': []}
+            observation = dict(row, attemptId=attempt_id, createdAt=now.isoformat(), studyDay=study_day(now),
+                               variantFamilyId=bp['variantFamilyId'], rubricVersion='1')
+            state['review'], reason = schedule(state['review'], row['outcome'], row['assisted'], now)
+            observation['reviewApplied'] = reason == 'applied'
+            if row['outcome'] not in {'uncertain', 'notObserved'}:
+                state['evidence'] = (state['evidence'] + [observation])[-100:]
+                state['state'] = 'secure-for-now' if mastered_target(state) else 'practising'
+            events.append({'targetKey': key, 'reason': reason})
+            tx.put('targets', key, state)
+        tx.put('attempts', attempt_id, {'id': attempt_id, 'ownerId': self.owner_id, 'blueprintId': bp['id'],
+            'objectiveId': bp['objectiveId'], 'curriculumVersion': block['curriculumVersion'],
+            'createdAt': now.isoformat(), 'observations': rows, 'reviewEvents': events,
+            'assessmentKind': 'model' if bp['assessment'] == 'model' else 'deterministic',
+            'lessonId': block['id'], 'generatedContentId': block.get('generatedContentId')})
+        profile = tx.get('profiles', self.owner_id)
+        profile['completedTasks'] += 1
+        tx.put('profiles', self.owner_id, profile)
 
     def submit(self, tx, block, body, model_assessment=None):
         if block['phase'] != 'answering' or body.get('opportunityId') != f'{block["id"]}:{block["cursor"]}':
@@ -923,6 +1048,13 @@ class LearningService:
             'message': feedback_message,
             'example': answer, 'assisted': block['assisted'],
             'reviewNote': 'Saved as practice. Your next review time stays the same.' if all(e['reason'] != 'applied' for e in events) else 'Saved. This will return in a later review.'})
+        # A mastery check is a single atomic assessment.  Do not leave its
+        # final answer waiting for a second client-side /advance request:
+        # that request could be lost while the learner is still looking at
+        # the success feedback, leaving the test neither complete nor scored
+        # in topic progress.
+        if block.get('kind') == 'mastery-test' and block['cursor'] + 1 == len(block['blueprintIds']):
+            block.update(phase='complete', feedback=None, draft='')
 
     def block(self, bid):
         with self.store.transaction() as tx:
