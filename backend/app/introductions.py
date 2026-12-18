@@ -46,15 +46,21 @@ def generate_introduction(topic, unit):
             'required': ['german', 'english', 'note'], 'additionalProperties': False}}},
         'required': ['introduction', 'usage', 'examples', 'notes'], 'additionalProperties': False}
     instructions = (
-        'Write a short introductory German lesson for the supplied topic and CEFR level. '
-        'Use clear English explanations and original German examples with English translations. '
-        'Teach the actual topic: what it means, when and how to use it, and useful rules or pitfalls. '
-        'Use approximately 180–300 English words total plus 2–4 short German examples. '
-        'For grammar include the relevant forms and word order; for vocabulary include articles and plurals '
-        'when applicable; for communication teach practical phrases and register. '
-        'Explain the purpose of each example in its note. Match the level and unit context. '
-        'Avoid motivational filler, quizzes, fabricated citations, claims of mastery, or claims to quote an official course. '
-        'Return only introduction, usage, examples and notes in the specified JSON structure.')
+        'Write a focused but genuinely explanatory introduction to the supplied German topic at the supplied CEFR level. '
+        'This is reference material the learner should be able to study from, not a welcome message. Use clear English '
+        'to explain the topic’s core meaning or grammatical idea, how it works in German, when native speakers use it, '
+        'and what the learner must notice to use it accurately. Build a small mental model rather than listing vague tips. '
+        'Use original German examples with natural English translations. Make the examples do teaching work: vary context, '
+        'show the relevant form or word order, and explain the important detail in each note. '
+        'For grammar, include the useful forms, agreement or word order and the most important exception or contrast. '
+        'For vocabulary, include gender/articles, plural or inflection when relevant, collocations and a common false friend '
+        'or usage distinction when useful. For communication topics, include register, politeness, realistic phrase patterns '
+        'and what would sound unnatural. Use approximately 260–420 English words total plus 3–4 short German examples; '
+        'spend words on explanation, not encouragement or repetition. The usage list must contain practical situations; '
+        'the notes list must contain precise pitfalls, contrasts or background the learner needs. Match the CEFR level and '
+        'unit context, and do not teach beyond it without labeling the extra detail. Avoid motivational filler, quizzes, '
+        'fabricated citations, claims of mastery, or claims to quote an official course. Return only introduction, usage, '
+        'examples and notes in the specified JSON structure.')
     context = {'topic': topic['label'], 'level': topic['level'], 'unit': unit['title'], 'kind': topic['kind']}
     body = {'systemInstruction': {'parts': [{'text': instructions}]},
             'contents': [{'role': 'user', 'parts': [{'text': instructions + '\n\n' + json.dumps(context, ensure_ascii=False)}]}],

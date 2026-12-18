@@ -176,6 +176,10 @@ class IntroductionTests(unittest.TestCase):
         response = lambda data: {'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': json.dumps(data)}]}}]}
         with patch('backend.app.introductions.local_config', return_value={'GEMINI_MODEL': 'test', 'GEMINI_API_KEY': 'fake'}), patch('backend.app.introductions.send_request', return_value=response(CONTENT)) as send:
             self.assertEqual(generate_introduction(topic, unit), CONTENT)
+            prompt = send.call_args.args[2]['systemInstruction']['parts'][0]['text']
+            self.assertIn('genuinely explanatory introduction', prompt)
+            self.assertIn('260–420 English words', prompt)
+            self.assertIn('false friend', prompt)
             send.return_value = response({'answer': 'A short explanation.'})
             self.assertEqual(answer_introduction_question(topic, CONTENT, [], 'Why?'), 'A short explanation.')
             send.side_effect = ValueError('secret provider detail')
